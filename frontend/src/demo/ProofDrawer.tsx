@@ -28,6 +28,7 @@ type ProofDrawerProps = {
   reviewRequested?: boolean;
 };
 
+// @uxid frontend/src/demo/ProofDrawer::ProofDrawer
 export function ProofDrawer({
   open,
   onClose,
@@ -49,13 +50,13 @@ export function ProofDrawer({
 
   return (
     <>
-      <div
+      <div /* @uxid frontend/src/demo/ProofDrawer::ProofDrawer.div */
         onClick={onClose}
         className="fixed inset-0 z-40 bg-ink/40"
         aria-hidden="true"
         data-testid="proof-drawer-backdrop"
       />
-      <aside
+      <aside /* @uxid frontend/src/demo/ProofDrawer::ProofDrawer.aside */
         role="dialog"
         aria-modal="true"
         aria-label="Proof record"
@@ -69,7 +70,7 @@ export function ProofDrawer({
             </div>
             <h3 className="text-lg font-bold text-ink leading-tight">{handles.matter_title}</h3>
           </div>
-          <button
+          <button /* @uxid frontend/src/demo/ProofDrawer::ProofDrawer.button */
             type="button"
             onClick={onClose}
             aria-label="Close"
@@ -171,6 +172,7 @@ export function ProofDrawer({
   );
 }
 
+// @uxid frontend/src/demo/ProofDrawer::Section
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-6">
@@ -180,6 +182,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+// @uxid frontend/src/demo/ProofDrawer::Fact
 function Fact({
   label,
   value,

@@ -34,6 +34,7 @@ export function useAuth(): AuthState {
   return ctx;
 }
 
+// @uxid frontend/src/auth/AuthProvider::AuthProvider
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [loading, setLoading] = useState(!HOSTED_ACCESS_DISABLED);

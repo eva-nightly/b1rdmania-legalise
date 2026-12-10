@@ -21,6 +21,7 @@ function posture(p: string): RailPosture {
   return { label: postureLabel(p), dot: postureDot(p) };
 }
 
+// @uxid frontend/src/ui/Sidebar::AccountBlock
 function AccountBlock({
   user,
   onSignOut,
@@ -49,7 +50,7 @@ function AccountBlock({
   return (
     <div className="relative border-t border-rule px-2 py-2" data-account-block>
       {open && (
-        <div
+        <div /* @uxid frontend/src/ui/Sidebar::AccountBlock.div */
           role="menu"
           className="absolute bottom-full left-2 right-2 mb-1 bg-paper border border-rule rounded-item flex flex-col text-sm shadow-panel overflow-hidden"
         >
@@ -57,15 +58,15 @@ function AccountBlock({
             <div className="text-[10px] uppercase tracking-widest text-muted mb-0.5">Signed in as</div>
             <div className="text-ink truncate">{user.email}</div>
           </div>
-          <a href="/settings/profile" className="px-3 py-2 text-ink hover:bg-panel-hover" role="menuitem">
+          <a /* @uxid frontend/src/ui/Sidebar::AccountBlock.link */ href="/settings/profile" className="px-3 py-2 text-ink hover:bg-panel-hover" role="menuitem">
             Account settings
           </a>
-          <button type="button" onClick={onSignOut} className="px-3 py-2 text-left text-seal hover:bg-panel-hover" role="menuitem">
+          <button /* @uxid frontend/src/ui/Sidebar::AccountBlock.button */ type="button" onClick={onSignOut} className="px-3 py-2 text-left text-seal hover:bg-panel-hover" role="menuitem">
             Sign out
           </button>
         </div>
       )}
-      <button
+      <button /* @uxid frontend/src/ui/Sidebar::AccountBlock.button-2 */
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center gap-2 px-2 py-2 rounded-item hover:bg-panel-hover transition-colors"
@@ -84,6 +85,7 @@ function AccountBlock({
   );
 }
 
+// @uxid frontend/src/ui/Sidebar::Sidebar
 export function Sidebar({
   route,
   matter,
@@ -215,7 +217,7 @@ export function Sidebar({
   ];
 
   return (
-    <SidebarView
+    <SidebarView /* @uxid frontend/src/ui/Sidebar::Sidebar.sidebarview */
       brandHref="/matters"
       newHref="/matters/new"
       globalItems={globalItems}
@@ -229,7 +231,7 @@ export function Sidebar({
       onClose={onClose}
       account={
         auth.user ? (
-          <AccountBlock
+          <AccountBlock /* @uxid frontend/src/ui/Sidebar::Sidebar.accountblock */
             user={auth.user}
             onSignOut={() => {
               // Navigate to the public landing page BEFORE clearing the

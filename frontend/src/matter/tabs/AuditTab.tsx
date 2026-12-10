@@ -39,6 +39,7 @@ function shortTimestamp(iso: string): string {
   return `${Number(m[3])} ${SHORT_MONTHS[month - 1]}, ${m[4]}:${m[5]}`;
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::AuditTab
 export function AuditTab({ audit, matter }: { audit: AuditEntry[] | null; matter?: Matter | null }) {
   const [moduleFilter, setModuleFilter] = useState<string>("");
   const [showTechnical, setShowTechnical] = useState(false);
@@ -93,22 +94,22 @@ export function AuditTab({ audit, matter }: { audit: AuditEntry[] | null; matter
     <div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 border-b border-t border-rule bg-paper text-[11px]">
         <span className="text-muted uppercase tracking-[0.18em] text-[10px]">Filter</span>
-        <select
+        <select /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.select */
           value={moduleFilter}
           onChange={(e) => setModuleFilter(e.target.value)}
           className="bg-paper rounded-item border border-rule px-2 py-1 text-ink tech-token"
         >
-          <option value="">All activity</option>
+          <option /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.option */ value="">All activity</option>
           {modules.map((m) => (
-            <option key={m} value={m}>
+            <option /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.option-2 */ key={m} value={m}>
               {m} ({audit.filter((e) => e.module === m).length})
             </option>
           ))}
-          <option value="__http__">http (middleware) ({technicalCount})</option>
+          <option /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.option-3 */ value="__http__">http (middleware) ({technicalCount})</option>
         </select>
         {moduleFilter !== "__http__" && (
-          <label className="flex items-center gap-2 text-muted select-none cursor-pointer">
-            <input
+          <label /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.label */ className="flex items-center gap-2 text-muted select-none cursor-pointer">
+            <input /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.checkbox */
               type="checkbox"
               checked={showTechnical}
               onChange={(e) => setShowTechnical(e.target.checked)}
@@ -140,7 +141,7 @@ export function AuditTab({ audit, matter }: { audit: AuditEntry[] | null; matter
             const isLast = i === visible.length - 1;
             return (
               <li key={e.id} className="relative">
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.button */
                   type="button"
                   onClick={() => setSelectedId(e.id)}
                   className={
@@ -194,7 +195,7 @@ export function AuditTab({ audit, matter }: { audit: AuditEntry[] | null; matter
       )}
 
       {selected && (
-        <AuditDetailDrawer entry={selected} matter={matter ?? null} onClose={() => setSelectedId(null)} />
+        <AuditDetailDrawer /* @uxid frontend/src/matter/tabs/AuditTab::AuditTab.auditdetaildrawer */ entry={selected} matter={matter ?? null} onClose={() => setSelectedId(null)} />
       )}
     </div>
   );
@@ -211,6 +212,7 @@ function humanTimestamp(iso: string): string {
   return `${Number(m[3])} ${DRAWER_MONTHS[month - 1]} ${m[1]}, ${m[4]}:${m[5]}`;
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer
 function AuditDetailDrawer({
   entry,
   matter,
@@ -229,12 +231,12 @@ function AuditDetailDrawer({
 
   return (
     <>
-      <div
+      <div /* @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer.div */
         onClick={onClose}
         className="fixed inset-0 z-40 bg-ink/40"
         aria-hidden="true"
       />
-      <aside
+      <aside /* @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer.aside */
         role="dialog"
         aria-modal="true"
         aria-label="Audit entry detail"
@@ -247,7 +249,7 @@ function AuditDetailDrawer({
               {entry.action}
             </h3>
           </div>
-          <button
+          <button /* @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer.button */
             type="button"
             onClick={onClose}
             aria-label="Close"
@@ -272,8 +274,8 @@ function AuditDetailDrawer({
         </dl>
 
         {/* The complete technical material — present, never leading. */}
-        <details className="border-t border-rule pt-4">
-          <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
+        <details /* @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer.details */ className="border-t border-rule pt-4">
+          <summary /* @uxid frontend/src/matter/tabs/AuditTab::AuditDetailDrawer.summary */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
             Technical record
           </summary>
           <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-3 gap-x-4 tech-token text-[12px]">
@@ -300,6 +302,7 @@ function AuditDetailDrawer({
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::PlainRow
 function PlainRow({ label, value }: { label: string; value: string }) {
   return (
     <>
@@ -309,6 +312,7 @@ function PlainRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::Row
 function Row({
   label,
   value,
@@ -330,12 +334,14 @@ function Row({
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::RowLabel
 function RowLabel({ label }: { label: string }) {
   return (
     <dt className="text-muted uppercase tracking-track2 text-[9px] self-center">{label}</dt>
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::CopyButton
 function CopyButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   const onClick = () => {
@@ -348,7 +354,7 @@ function CopyButton({ value }: { value: string }) {
     }
   };
   return (
-    <button
+    <button /* @uxid frontend/src/matter/tabs/AuditTab::CopyButton.button */
       type="button"
       onClick={onClick}
       className="text-xs text-muted hover:text-seal transition-colors"
@@ -359,6 +365,7 @@ function CopyButton({ value }: { value: string }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::UuidValue
 function UuidValue({ value }: { value: string }) {
   return (
     <span className="inline-flex items-center gap-2 break-all">
@@ -370,6 +377,7 @@ function UuidValue({ value }: { value: string }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::ActorRow
 function ActorRow({ actor }: { actor: string | null | undefined }) {
   if (!actor) {
     return (
@@ -397,6 +405,7 @@ function ActorRow({ actor }: { actor: string | null | undefined }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::ResourceRow
 function ResourceRow({ entry }: { entry: AuditEntry }) {
   const type = entry.resource_type;
   const id = entry.resource_id;
@@ -430,6 +439,7 @@ function ResourceRow({ entry }: { entry: AuditEntry }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/AuditTab::MatterIdRow
 function MatterIdRow({
   matterId,
   matter,

@@ -68,7 +68,7 @@ export function mountChat(overrides?: {
     getParentRoute: () => root,
     path: "/matters/$slug/assistant",
     component: () => (
-      <AssistantTab
+      <AssistantTab /* @uxid frontend/src/matter/tabs/AssistantTab.test-utils::mountChat.assistanttab */
         matter={mounted}
         docs={docs}
         chronology={[]}

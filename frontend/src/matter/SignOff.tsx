@@ -76,6 +76,7 @@ function signoffErrorMessage(err: unknown): string {
 // blocks signing (a hard block would be false precision for legacy and
 // non-document outputs). Surfaces zero-sources and quote-not-found as
 // cautions to review before signing.
+// @uxid frontend/src/matter/SignOff::SignoffCoverage
 function SignoffCoverage({ payload }: { payload: Record<string, unknown> }) {
   const anchors = Array.isArray(payload.source_anchors)
     ? (payload.source_anchors as Array<Record<string, unknown>>)
@@ -113,6 +114,7 @@ function SignoffCoverage({ payload }: { payload: Record<string, unknown> }) {
   );
 }
 
+// @uxid frontend/src/matter/SignOff::SignOff
 export function SignOff({ slug, artifactId }: { slug: string; artifactId: string }) {
   const nav = useNavigate();
   const [artifact, setArtifact] = useState<ArtifactRead | null>(null);
@@ -208,7 +210,7 @@ export function SignOff({ slug, artifactId }: { slug: string; artifactId: string
 
             <div className="mt-3 space-y-2">
               {DECISIONS.map((d) => (
-                <label
+                <label /* @uxid frontend/src/matter/SignOff::SignOff.label */
                   key={d.value}
                   className={
                     "block cursor-pointer border p-3 text-sm " +
@@ -216,7 +218,7 @@ export function SignOff({ slug, artifactId }: { slug: string; artifactId: string
                   }
                 >
                   <span className="flex items-center gap-2">
-                    <input
+                    <input /* @uxid frontend/src/matter/SignOff::SignOff.radio */
                       type="radio"
                       name="decision"
                       value={d.value}
@@ -232,10 +234,10 @@ export function SignOff({ slug, artifactId }: { slug: string; artifactId: string
             </div>
 
             <div className="mt-4">
-              <label className="text-[10px] uppercase tracking-[0.18em] text-muted">
+              <label /* @uxid frontend/src/matter/SignOff::SignOff.label-2 */ className="text-[10px] uppercase tracking-[0.18em] text-muted">
                 Reasoning {reasoningNeeded ? "(required)" : "(optional)"}
               </label>
-              <textarea
+              <textarea /* @uxid frontend/src/matter/SignOff::SignOff.textarea */
                 value={reasoning}
                 onChange={(e) => setReasoning(e.target.value)}
                 rows={4}
@@ -247,8 +249,8 @@ export function SignOff({ slug, artifactId }: { slug: string; artifactId: string
 
             <SignoffCoverage payload={artifact.payload} />
 
-            <label className="mt-4 flex items-start gap-2 text-sm">
-              <input
+            <label /* @uxid frontend/src/matter/SignOff::SignOff.label-3 */ className="mt-4 flex items-start gap-2 text-sm">
+              <input /* @uxid frontend/src/matter/SignOff::SignOff.checkbox */
                 type="checkbox"
                 checked={affirmed}
                 onChange={(e) => setAffirmed(e.target.checked)}
@@ -261,7 +263,7 @@ export function SignOff({ slug, artifactId }: { slug: string; artifactId: string
               </span>
             </label>
 
-            <button
+            <button /* @uxid frontend/src/matter/SignOff::SignOff.button */
               type="button"
               onClick={submit}
               disabled={!canSubmit}

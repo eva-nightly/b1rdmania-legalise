@@ -87,6 +87,7 @@ type DocumentCanvasMode = "page" | "wide";
 type OriginalImportState = "idle" | "loading" | "ready" | "error";
 const SHARED_DRAFT_POLL_MS = 15_000;
 
+// @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor
 export function DocumentRichEditor({
   documentId,
   filename,
@@ -633,7 +634,7 @@ export function DocumentRichEditor({
         className="sticky top-0 z-10 border-b border-rule bg-paper/95 backdrop-blur-sm"
         data-testid="document-editor-command-bar"
       >
-        <CommandBarRow
+        <CommandBarRow /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.commandbarrow */
           canvasMode={canvasMode}
           onSetCanvasMode={setCanvasMode}
           formatOpen={formatOpen}
@@ -667,7 +668,7 @@ export function DocumentRichEditor({
           onReset={reset}
         />
         {formatOpen && (
-          <FormatToolbar
+          <FormatToolbar /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.formattoolbar */
             editor={editor}
             imageInputRef={imageInputRef}
             uploadingImage={uploadingImage}
@@ -677,7 +678,7 @@ export function DocumentRichEditor({
           />
         )}
         {(findOpen || findQuery.trim()) && (
-          <FindPanel
+          <FindPanel /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.findpanel */
             documentId={documentId}
             findInputRef={findInputRef}
             findQuery={findQuery}
@@ -690,7 +691,7 @@ export function DocumentRichEditor({
           />
         )}
         {redlinesVisible && proposedEdits.length > 0 && (
-          <RedlinesPanel
+          <RedlinesPanel /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.redlinespanel */
             proposedEditCount={proposedEdits.length}
             anchoredProposedEditCount={anchoredProposedEditCount}
             trackNotice={trackNotice}
@@ -710,7 +711,7 @@ export function DocumentRichEditor({
         </p>
       )}
       {selectedQuote && (
-        <SelectionRibbon
+        <SelectionRibbon /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.selectionribbon */
           selectedQuote={selectedQuote}
           onCopySelectedQuote={copySelectedQuote}
           onFindInDocument={() => setFindQuery(selectedQuote)}
@@ -718,7 +719,7 @@ export function DocumentRichEditor({
           onRunSkillFromSelection={onRunSkillFromSelection}
         />
       )}
-      <DraftNotices
+      <DraftNotices /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.draftnotices */
         draftSaveError={draftSaveState === "error"}
         draftConflict={draftConflict}
         onReloadAfterError={() =>
@@ -758,14 +759,14 @@ export function DocumentRichEditor({
         </p>
       )}
       {noteAnchorSummaries.length > 0 && (
-        <ReviewMapPanel
+        <ReviewMapPanel /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.reviewmappanel */
           noteAnchorSummaries={noteAnchorSummaries}
           locatedNoteCount={locatedNoteCount}
           onJumpToNote={setFindQuery}
         />
       )}
       <div className="grid min-h-[620px] lg:grid-cols-[240px_minmax(0,1fr)]">
-        <EditorSideRail
+        <EditorSideRail /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.editorsiderail */
           sourceHighlight={sourceHighlight}
           sourceLocated={Boolean(sourceRange)}
           selectedQuote={selectedQuote}
@@ -782,7 +783,7 @@ export function DocumentRichEditor({
         >
           <div className={`mx-auto ${canvasMaxWidth}`}>
             {editor && (
-              <SelectionBubbleMenu
+              <SelectionBubbleMenu /* @uxid frontend/src/modules/document_edit/DocumentRichEditor::DocumentRichEditor.selectionbubblemenu */
                 editor={editor}
                 onCopyEditorSelection={copyEditorSelection}
                 onHighlightSelection={highlightEditorSelection}

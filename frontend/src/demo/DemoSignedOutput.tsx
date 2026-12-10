@@ -6,11 +6,12 @@
 
 import { LedgerRow, SectionRule } from "../ui/certificate";
 
+// @uxid frontend/src/demo/DemoSignedOutput::DemoSignedOutput
 export function DemoSignedOutput() {
   return (
     <div className="mx-auto max-w-[820px]" data-testid="demo-signed-output">
       <div className="mb-6">
-        <a
+        <a /* @uxid frontend/src/demo/DemoSignedOutput::DemoSignedOutput.link */
           href="/demo/assistant"
           className="text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
@@ -72,7 +73,7 @@ export function DemoSignedOutput() {
           <LedgerRow label="Date">2026-04-06</LedgerRow>
         </dl>
         <p className="mt-4 text-xs text-muted">
-          <a
+          <a /* @uxid frontend/src/demo/DemoSignedOutput::DemoSignedOutput.link-2 */
             href="/demo/audit"
             className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
@@ -84,7 +85,7 @@ export function DemoSignedOutput() {
         <p className="mt-6 border-t border-rule pt-4 text-sm text-prose" data-testid="demo-capture-line">
           Supervise work product in a real firm? Tell me where this breaks,
           twenty minutes:{" "}
-          <a
+          <a /* @uxid frontend/src/demo/DemoSignedOutput::DemoSignedOutput.link-3 */
             href="mailto:andrew@legalise.dev"
             className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >

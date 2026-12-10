@@ -12,6 +12,7 @@ import remarkGfm from "remark-gfm";
 // restrained margins, disc/decimal lists, quiet bordered tables. Sizes are
 // em-relative so the compact demo bubbles inherit the caller's text size.
 
+// @uxid frontend/src/matter/AssistantMarkdown::AssistantMarkdownModuleScope
 type MdProps<T extends keyof React.JSX.IntrinsicElements> =
   ComponentPropsWithoutRef<T>;
 
@@ -48,7 +49,7 @@ const components = {
     <blockquote className="mb-3 border-l-2 border-rule pl-3 text-prose" {...props} />
   ),
   a: (props: MdProps<"a">) => (
-    <a
+    <a /* @uxid frontend/src/matter/AssistantMarkdown::AssistantMarkdownModuleScope.link */
       className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
       target="_blank"
       rel="noreferrer"
@@ -81,6 +82,7 @@ const components = {
   hr: (props: MdProps<"hr">) => <hr className="my-4 border-rule" {...props} />,
 };
 
+// @uxid frontend/src/matter/AssistantMarkdown::AssistantMarkdown
 export default function AssistantMarkdown({ content }: { content: string }) {
   return (
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>

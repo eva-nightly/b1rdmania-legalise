@@ -50,6 +50,7 @@ def _translate_status_error(provider: str, exc: APIStatusError) -> ProviderUpstr
     )
 
 
+# @uxid backend/app/providers/anthropic_provider::AnthropicProvider
 class AnthropicProvider:
     name = "anthropic"
 
@@ -62,6 +63,7 @@ class AnthropicProvider:
         # when the caller didn't pass one.
         self.default_model = default_model or settings.default_model_id
 
+    # @uxid backend/app/providers/anthropic_provider::AnthropicProvider.call
     async def call(
         self, prompt: str, *, system: str | None = None, **kwargs
     ) -> tuple[str, int, int]:

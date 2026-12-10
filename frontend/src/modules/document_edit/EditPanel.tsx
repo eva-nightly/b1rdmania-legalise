@@ -53,6 +53,7 @@ type EditPanelProps = {
   showTimeline?: boolean;
 };
 
+// @uxid frontend/src/modules/document_edit/EditPanel::EditPanel
 export function EditPanel({
   documentId,
   filename,
@@ -103,7 +104,7 @@ export function EditPanel({
           Editing <span className="font-medium text-ink">{filename}</span>
         </div>
         {onClose && (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.button */
             onClick={onClose}
             className="tech-token uppercase tracking-track2 text-[10px] text-muted hover:text-ink"
           >
@@ -114,7 +115,7 @@ export function EditPanel({
 
       <div className="grid grid-cols-2 gap-2">
         {PRESETS.map((p) => (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.button-2 */
             key={p.label}
             onClick={() => applyPreset(p)}
             disabled={busy}
@@ -125,7 +126,7 @@ export function EditPanel({
         ))}
       </div>
 
-      <textarea
+      <textarea /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.textarea */
         value={instruction}
         onChange={(e) => setInstruction(e.target.value)}
         rows={4}
@@ -135,22 +136,22 @@ export function EditPanel({
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="tech-token uppercase tracking-track2 text-[10px] text-muted">
+        <label /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.label */ className="tech-token uppercase tracking-track2 text-[10px] text-muted">
           Mode
         </label>
-        <select
+        <select /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.select */
           value={mode}
           onChange={(e) => setMode(e.target.value as EditMode)}
           disabled={busy}
           className="bg-paper border border-rule px-2 py-1.5 text-[12px] focus:border-ink focus:outline-hidden tech-token text-ink"
         >
-          <option value="free-text">free-text</option>
-          <option value="tighten">tighten</option>
-          <option value="rewrite">rewrite</option>
-          <option value="summarise">summarise</option>
-          <option value="uk-jurisdiction-sweep">uk-jurisdiction-sweep</option>
+          <option /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.option */ value="free-text">free-text</option>
+          <option /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.option-2 */ value="tighten">tighten</option>
+          <option /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.option-3 */ value="rewrite">rewrite</option>
+          <option /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.option-4 */ value="summarise">summarise</option>
+          <option /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.option-5 */ value="uk-jurisdiction-sweep">uk-jurisdiction-sweep</option>
         </select>
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.button-3 */
           onClick={submit}
           disabled={disabled}
           className="bg-ink text-paper px-4 py-2 hover:bg-black transition-colors text-sm font-medium disabled:opacity-40 ml-auto"
@@ -172,7 +173,7 @@ export function EditPanel({
       )}
 
       {result && showResult && (
-        <TrackedChangesView
+        <TrackedChangesView /* @uxid frontend/src/modules/document_edit/EditPanel::EditPanel.trackedchangesview */
           result={result}
           onResolved={() => {
             setTimelineKey((k) => k + 1);

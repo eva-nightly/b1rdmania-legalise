@@ -238,6 +238,7 @@ async def review_contract(
 
     # 5. Provider call over real document content.
     prompt = _build_prompt(document, document_text)
+    # @uxid examples/modules/contract_review/capability::review_contract.system
     system = (
         "You are a UK contract review assistant. Identify clauses "
         "that warrant a solicitor's attention. Return STRICT JSON: "

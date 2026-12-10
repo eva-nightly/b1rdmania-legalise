@@ -207,6 +207,7 @@ function readinessFor(opts: {
   };
 }
 
+// @uxid frontend/src/matter/GrantsPanel::GrantsPanel
 export function GrantsPanel({
   slug,
   defaultModelId,
@@ -564,7 +565,7 @@ export function GrantsPanel({
                 {item.granted}/{item.required} permissions enabled on this matter.
               </p>
               {item.status === "needs_permissions" && (
-                <button
+                <button /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.button */
                   type="button"
                   onClick={() => {
                     setSelectedModule(item.moduleId);
@@ -627,12 +628,12 @@ export function GrantsPanel({
         </div>
       )}
 
-      <details
+      <details /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.details */
         className="mt-6 rounded-md border border-line p-4"
         open={setupOpen}
         onToggle={(e) => setSetupOpen(e.currentTarget.open)}
       >
-        <summary className="cursor-pointer text-xs uppercase tracking-widest text-muted">
+        <summary /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.summary */ className="cursor-pointer text-xs uppercase tracking-widest text-muted">
           Permissions and setup
         </summary>
         <p className="mt-2 text-sm text-muted">
@@ -681,7 +682,7 @@ export function GrantsPanel({
                       {g.granted_at ? g.granted_at.slice(0, 19).replace("T", " ") : "—"}
                     </td>
                     <td className="px-3 py-2 text-right">
-                      <button
+                      <button /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.button-2 */
                         type="button"
                         onClick={() => onRevoke(g.id)}
                         disabled={
@@ -727,9 +728,9 @@ export function GrantsPanel({
         )}
         {catalog.status === "ready" && moduleOptions.length > 0 && (
           <div className="mt-3 flex flex-wrap items-end gap-3">
-            <label className="flex flex-col text-xs text-muted">
+            <label /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.label */ className="flex flex-col text-xs text-muted">
               <span className="mb-1">Skill</span>
-              <select
+              <select /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.select */
                 value={selectedModule}
                 onChange={(e) => {
                   setSelectedModule(e.target.value);
@@ -738,17 +739,17 @@ export function GrantsPanel({
                 }}
                 className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-ink"
               >
-                <option value="">— select —</option>
+                <option /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.option */ value="">— select —</option>
                 {moduleOptions.map((m) => (
-                  <option key={m.module_id} value={m.module_id}>
+                  <option /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.option-2 */ key={m.module_id} value={m.module_id}>
                     {manifestName(m)} ({m.module_id})
                   </option>
                 ))}
               </select>
             </label>
-            <label className="flex flex-col text-xs text-muted">
+            <label /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.label-2 */ className="flex flex-col text-xs text-muted">
               <span className="mb-1">Permission</span>
-              <select
+              <select /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.select-2 */
                 value={selectedCap}
                 onChange={(e) => {
                   setSelectedCap(e.target.value);
@@ -757,16 +758,16 @@ export function GrantsPanel({
                 disabled={!selectedModule}
                 className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-ink disabled:opacity-50"
               >
-                <option value="">— select —</option>
+                <option /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.option-3 */ value="">— select —</option>
                 {capOptions.map((c) => (
-                  <option key={c.id} value={c.id}>
+                  <option /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.option-4 */ key={c.id} value={c.id}>
                     {c.id}
                     {c.scope ? ` · ${c.scope}` : ""}
                   </option>
                 ))}
               </select>
             </label>
-            <button
+            <button /* @uxid frontend/src/matter/GrantsPanel::GrantsPanel.button-3 */
               type="button"
               onClick={onAdd}
               disabled={

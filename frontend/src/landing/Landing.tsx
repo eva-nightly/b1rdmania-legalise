@@ -1,3 +1,4 @@
+// @uxid frontend/src/landing/Landing::Landing
 export function Landing() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-page flex-col sm:min-h-[calc(100vh-80px)]">
@@ -26,7 +27,7 @@ export function Landing() {
           <p className="mt-7 max-w-xl text-base leading-relaxed text-prose md:text-lg">
             Human sign-off. Tamper-evident records. Offline verification.
           </p>
-          <a
+          <a /* @uxid frontend/src/landing/Landing::Landing.link */
             href="https://github.com/b1rdmania/legalise"
             target="_blank"
             rel="noreferrer"

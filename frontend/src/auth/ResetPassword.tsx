@@ -4,6 +4,7 @@ import { resetPassword } from "../lib/api";
 import { AuthCard, LedgerField } from "./AuthCard";
 import { ErrorCallout, inputCls, primaryBtn } from "../ui/primitives";
 
+// @uxid frontend/src/auth/ResetPassword::ResetPassword
 export function ResetPassword({ token }: { token: string | null }) {
   const [password, setPassword] = useState("");
   const [done, setDone] = useState(false);
@@ -34,7 +35,7 @@ export function ResetPassword({ token }: { token: string | null }) {
         heading="Missing token"
         intro="This page expects a one-time token from the reset email link."
       >
-        <a href="/auth/forgot" className="text-sm text-muted hover:text-seal">
+        <a /* @uxid frontend/src/auth/ResetPassword::ResetPassword.link */ href="/auth/forgot" className="text-sm text-muted hover:text-seal">
           Request a new reset link
         </a>
       </AuthCard>
@@ -47,7 +48,7 @@ export function ResetPassword({ token }: { token: string | null }) {
         heading="Password updated"
         intro="Your new password is set. Sign in to continue."
       >
-        <a href="/auth/signin" className={primaryBtn + " inline-block"}>
+        <a /* @uxid frontend/src/auth/ResetPassword::ResetPassword.link-2 */ href="/auth/signin" className={primaryBtn + " inline-block"}>
           Sign in
         </a>
       </AuthCard>
@@ -59,9 +60,9 @@ export function ResetPassword({ token }: { token: string | null }) {
       heading="Choose a new password"
       intro="At least 8 characters. The reset link expires soon, so finish here."
     >
-      <form className="flex flex-col gap-6" onSubmit={submit}>
+      <form /* @uxid frontend/src/auth/ResetPassword::ResetPassword.form */ className="flex flex-col gap-6" onSubmit={submit}>
         <LedgerField label="New password">
-          <input
+          <input /* @uxid frontend/src/auth/ResetPassword::ResetPassword.password */
             type="password"
             autoComplete="new-password"
             required
@@ -72,7 +73,7 @@ export function ResetPassword({ token }: { token: string | null }) {
           />
         </LedgerField>
         {error && <ErrorCallout message={error} />}
-        <button type="submit" disabled={busy} className={primaryBtn}>
+        <button /* @uxid frontend/src/auth/ResetPassword::ResetPassword.button */ type="submit" disabled={busy} className={primaryBtn}>
           {busy ? "Updating…" : "Update password"}
         </button>
       </form>

@@ -9,6 +9,7 @@
 import type { ReactNode } from "react";
 import { PageHeader } from "../ui/primitives";
 
+// @uxid frontend/src/help/Help::HelpModuleScope
 const QA: { q: string; a: ReactNode }[] = [
   {
     q: "What is a matter?",
@@ -35,7 +36,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
       <>
         On{" "}
-        <a
+        <a /* @uxid frontend/src/help/Help::HelpModuleScope.link */
           href="https://github.com/b1rdmania/legalise/issues"
           target="_blank"
           rel="noreferrer"
@@ -49,6 +50,7 @@ const QA: { q: string; a: ReactNode }[] = [
   },
 ];
 
+// @uxid frontend/src/help/Help::Help
 export function Help() {
   return (
     <div className="page-shell">

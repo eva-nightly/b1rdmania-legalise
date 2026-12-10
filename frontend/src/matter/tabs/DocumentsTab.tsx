@@ -59,6 +59,7 @@ const TAG_OPTIONS = [
 
 const ACCEPTED_TYPES = ".pdf,.docx,.txt";
 
+// @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab
 export function DocumentsTab({
   slug,
   docs,
@@ -172,12 +173,12 @@ export function DocumentsTab({
           Every document in this matter. Add one below, then click a file to open it.
         </p>
       </div>
-      <details className="mb-8 rounded-card border border-rule bg-paper" open={!docs || docs.length === 0}>
-        <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">
+      <details /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.details */ className="mb-8 rounded-card border border-rule bg-paper" open={!docs || docs.length === 0}>
+        <summary /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.summary */ className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">
           Add documents
         </summary>
         <div className="grid gap-px border-t border-rule bg-rule md:grid-cols-[1.4fr_1fr]">
-          <label
+          <label /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.label */
             onDragOver={(e) => {
               e.preventDefault();
               setDragging(true);
@@ -194,7 +195,7 @@ export function DocumentsTab({
             <span className="mt-4 text-base font-medium text-ink">
               Drop files here, or click to browse
             </span>
-            <input
+            <input /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.file */
               type="file"
               className="hidden"
               onChange={onFile}
@@ -205,22 +206,22 @@ export function DocumentsTab({
           </label>
           <div className="bg-paper p-5">
             <div className="grid gap-3">
-              <label className="text-xs uppercase tracking-widest text-muted">
+              <label /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.label-2 */ className="text-xs uppercase tracking-widest text-muted">
                 Tag
-                <select
+                <select /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.select */
                   value={tag}
                   onChange={(e) => setTag(e.target.value)}
                   className={`${inputCls} mt-1 w-full normal-case tracking-normal`}
                 >
                   {TAG_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
+                    <option /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.option */ key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
                   ))}
                 </select>
               </label>
-              <label className="flex items-start gap-2 text-sm text-ink">
-                <input
+              <label /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.label-3 */ className="flex items-start gap-2 text-sm text-ink">
+                <input /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.checkbox */
                   type="checkbox"
                   checked={fromDisclosure}
                   onChange={(e) => setFromDisclosure(e.target.checked)}
@@ -286,8 +287,8 @@ export function DocumentsTab({
             className="mb-4 mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]"
             data-testid="document-library-controls"
           >
-            <label className="sr-only" htmlFor="document-search">Search documents</label>
-            <input
+            <label /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.label-4 */ className="sr-only" htmlFor="document-search">Search documents</label>
+            <input /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.input */
                 id="document-search"
                 value={documentQuery}
                 onChange={(event) => setDocumentQuery(event.target.value)}
@@ -300,7 +301,7 @@ export function DocumentsTab({
                 ["disclosure", "Disclosure"],
                 ["notes", "With notes"],
               ].map(([value, label]) => (
-                <button
+                <button /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.button */
                   key={value}
                   type="button"
                   onClick={() =>
@@ -365,7 +366,7 @@ export function DocumentsTab({
                       >
                         Open →
                       </Link>
-                      <button
+                      <button /* @uxid frontend/src/matter/tabs/DocumentsTab::DocumentsTab.button-2 */
                         type="button"
                         onClick={() => onDelete(d)}
                         className="hit text-sm text-muted hover:text-seal"

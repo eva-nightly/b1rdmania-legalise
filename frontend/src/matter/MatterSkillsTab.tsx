@@ -74,6 +74,7 @@ function friendlyCapabilitySummary(values: string[]): string {
   return `${list.slice(0, 2).join(", ")} +${list.length - 2} more`;
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::MatterSkillsTab
 export function MatterSkillsTab({ slug }: Props) {
   const [modules, setModules] = useState<V2ManifestEntry[]>([]);
   const [installed, setInstalled] = useState<Map<string, InstalledModule>>(
@@ -199,7 +200,7 @@ export function MatterSkillsTab({ slug }: Props) {
             />
           ))}
           {setupOnlyModules.map((m) => (
-            <EnabledModuleRow
+            <EnabledModuleRow /* @uxid frontend/src/matter/MatterSkillsTab::MatterSkillsTab.enabledmodulerow */
               key={m.module_id}
               slug={slug}
               entry={m}
@@ -237,7 +238,7 @@ export function MatterSkillsTab({ slug }: Props) {
         ) : (
           <div className="mt-3 grid grid-cols-1 gap-3">
             {availableModules.map((m) => (
-              <AvailableModuleRow
+              <AvailableModuleRow /* @uxid frontend/src/matter/MatterSkillsTab::MatterSkillsTab.availablemodulerow */
                 key={m.module_id}
                 entry={m}
                 onEnable={() => setEnableTarget(m)}
@@ -256,7 +257,7 @@ export function MatterSkillsTab({ slug }: Props) {
       </p>
 
       {enableTarget && (
-        <EnableSkillModal
+        <EnableSkillModal /* @uxid frontend/src/matter/MatterSkillsTab::MatterSkillsTab.enableskillmodal */
           slug={slug}
           entry={enableTarget}
           installed={installed.get(enableTarget.module_id) ?? null}
@@ -271,6 +272,7 @@ export function MatterSkillsTab({ slug }: Props) {
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::SectionHeader
 function SectionHeader({
   title,
   hint,
@@ -288,6 +290,7 @@ function SectionHeader({
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::EnabledModuleRow
 function EnabledModuleRow({
   slug,
   entry,
@@ -334,7 +337,7 @@ function EnabledModuleRow({
             {entry.module_id}
           </p>
         </div>
-        <button
+        <button /* @uxid frontend/src/matter/MatterSkillsTab::EnabledModuleRow.button */
           type="button"
           onClick={onRevoke}
           disabled={revoking}
@@ -353,6 +356,7 @@ function EnabledModuleRow({
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::AvailableModuleRow
 function AvailableModuleRow({
   entry,
   onEnable,
@@ -386,7 +390,7 @@ function AvailableModuleRow({
             {entry.module_id}
           </p>
         </div>
-        <button
+        <button /* @uxid frontend/src/matter/MatterSkillsTab::AvailableModuleRow.button */
           type="button"
           onClick={onEnable}
           disabled={enableDisabled}
@@ -414,6 +418,7 @@ function AvailableModuleRow({
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::Meta
 function Meta({
   label,
   value,
@@ -441,6 +446,7 @@ function Meta({
 // reason). Any grant failure aborts the rest, keeps the modal open,
 // and surfaces the real error.
 
+// @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal
 function EnableSkillModal({
   slug,
   entry,
@@ -487,7 +493,7 @@ function EnableSkillModal({
   };
 
   return (
-    <div
+    <div /* @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal.div */
       role="dialog"
       aria-modal="true"
       aria-labelledby="enable-skill-title"
@@ -507,8 +513,8 @@ function EnableSkillModal({
 
         {/* Step 3 — document scope */}
         <Block label="Documents this skill will see">
-          <label className="flex items-start gap-2 text-sm">
-            <input
+          <label /* @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal.label */ className="flex items-start gap-2 text-sm">
+            <input /* @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal.radio */
               type="radio"
               checked
               readOnly
@@ -561,7 +567,7 @@ function EnableSkillModal({
         )}
 
         <div className="mt-5 flex items-center justify-end gap-2">
-          <button
+          <button /* @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal.button */
             type="button"
             onClick={onClose}
             disabled={busy}
@@ -569,7 +575,7 @@ function EnableSkillModal({
           >
             Cancel
           </button>
-          <button
+          <button /* @uxid frontend/src/matter/MatterSkillsTab::EnableSkillModal.button-2 */
             type="button"
             onClick={() => void onSubmit()}
             disabled={busy || matterCaps.length === 0}
@@ -584,6 +590,7 @@ function EnableSkillModal({
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::Block
 function Block({
   label,
   children,
@@ -601,6 +608,7 @@ function Block({
   );
 }
 
+// @uxid frontend/src/matter/MatterSkillsTab::Pair
 function Pair({ label, value }: { label: string; value: string }) {
   return (
     <div>

@@ -76,6 +76,7 @@ function sourceRef(row: InstalledModule): { label: string; href: string } | null
   };
 }
 
+// @uxid frontend/src/modules-v2/CounselRegister::CounselRegister
 export function CounselRegister() {
   const auth = useAuth();
   const [q, setQ] = useState<Query>({ status: "loading" });
@@ -155,6 +156,7 @@ export function CounselRegister() {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/modules-v2/CounselRegister::Certificate
 function Certificate({ row, index }: { row: InstalledModule; index: number }) {
   const reads = capList(row, "reads");
   const writes = capList(row, "writes");
@@ -285,6 +287,7 @@ function Certificate({ row, index }: { row: InstalledModule; index: number }) {
 // (docs/spec/SUPERVISION_LEGIBILITY_M13.md).
 const TRACK_RECORD_HONEST_N = 30;
 
+// @uxid frontend/src/modules-v2/CounselRegister::TrackRecord
 export function TrackRecord({
   record,
   medianReviewSeconds = null,
@@ -337,6 +340,7 @@ export function TrackRecord({
   );
 }
 
+// @uxid frontend/src/modules-v2/CounselRegister::Band
 function Band({ label, values }: { label: string; values: string[] }) {
   return (
     <div className="flex items-baseline gap-3">

@@ -84,6 +84,7 @@ const STORY_LABEL: Record<RowClass, string> = {
   advice: "Advice boundary checked",
   model: "Model used",
   module: "Skill ran",
+  // @uxid frontend/src/matter/ReconstructionView::STORY_LABEL.system
   system: "System activity",
 };
 
@@ -109,6 +110,7 @@ function sourceTone(source: ReconstructionSource): string {
   }
 }
 
+// @uxid frontend/src/matter/ReconstructionView::ReconstructionView
 export function ReconstructionView({ slug }: { slug: string }) {
   const search = matterAuditRoute.useSearch();
   const invocationFilter = search.invocation_id ?? null;
@@ -276,13 +278,13 @@ export function ReconstructionView({ slug }: { slug: string }) {
           /* Cross-links, not actions — as a bordered pair with one dark
              they read as a view toggle. Quiet links match what they are. */
           <div className="flex flex-wrap items-center gap-4 text-sm">
-            <a
+            <a /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.link */
               href={`/matters/${encodeURIComponent(slug)}/artifacts`}
               className="hit text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
             >
               Outputs →
             </a>
-            <a
+            <a /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.link-2 */
               href={`/matters/${encodeURIComponent(slug)}/lifecycle`}
               className="hit text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
             >
@@ -365,7 +367,7 @@ export function ReconstructionView({ slug }: { slug: string }) {
               {Array.from(storyCounts.entries())
                 .filter(([key]) => key !== "system")
                 .map(([key, count]) => (
-                  <button
+                  <button /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.button */
                     key={key}
                     type="button"
                     onClick={() => setClassFilter(classFilter === key ? null : key)}
@@ -426,7 +428,7 @@ export function ReconstructionView({ slug }: { slug: string }) {
               {/* Background activity — collapsed by default (ratified Q3) */}
               {lanes.backgroundRows.length > 0 && (
                 <div className="mt-6">
-                  <button
+                  <button /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.button-2 */
                     type="button"
                     onClick={() => setShowBackground((v) => !v)}
                     className="hit text-xs uppercase tracking-widest text-muted hover:text-seal"
@@ -450,7 +452,7 @@ export function ReconstructionView({ slug }: { slug: string }) {
               )}
             </div>
           )}
-          <AdvancedDetails
+          <AdvancedDetails /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.advanceddetails */
             sources={sources}
             onToggleSource={toggleSource}
             classFilter={classFilter}
@@ -459,7 +461,7 @@ export function ReconstructionView({ slug }: { slug: string }) {
           />
           {fetchState.nextCursor && (
             <div className="mt-6">
-              <button
+              <button /* @uxid frontend/src/matter/ReconstructionView::ReconstructionView.button-3 */
                 type="button"
                 onClick={() => {
                   setFetchState((prev) =>
@@ -484,6 +486,7 @@ export function ReconstructionView({ slug }: { slug: string }) {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/matter/ReconstructionView::EmptyState
 function EmptyState({ filtersActive }: { filtersActive: boolean }) {
   // Substrate filters before paginating, so an empty filtered page
   // is substrate-truthful. No partial-page disclaimer needed.
@@ -504,6 +507,7 @@ function EmptyState({ filtersActive }: { filtersActive: boolean }) {
   );
 }
 
+// @uxid frontend/src/matter/ReconstructionView::FilterChip
 function FilterChip({
   label,
   value,
@@ -517,7 +521,7 @@ function FilterChip({
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-sunken px-3 py-1 text-xs">
       <span className="tech-token text-muted">{label}=</span>
       <span className="tech-token text-ink">{value}</span>
-      <a
+      <a /* @uxid frontend/src/matter/ReconstructionView::FilterChip-2.link */
         href={clearHref}
         className="text-muted hover:text-seal"
         title={`Clear ${label} filter`}
@@ -533,6 +537,7 @@ function FilterChip({
 // decision). The artifact output node is resolved from a review row's
 // artifact_id (AT-1 artifactIdOf); if none resolves, the chain renders
 // without an output node — never invents one.
+// @uxid frontend/src/matter/ReconstructionView::InvocationChain
 function InvocationChain({
   slug,
   invocationId,
@@ -557,7 +562,7 @@ function InvocationChain({
       className="rounded-md border border-line p-3"
       data-testid={`chain-${invocationId}`}
     >
-      <button
+      <button /* @uxid frontend/src/matter/ReconstructionView::InvocationChain.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-3 text-left"
@@ -584,7 +589,7 @@ function InvocationChain({
           {artifactId && (
             <li className="text-xs" data-testid="chain-output-node">
               <span className="uppercase tracking-widest text-muted">Output</span>{" "}
-              <a
+              <a /* @uxid frontend/src/matter/ReconstructionView::InvocationChain.link */
                 href={`/matters/${encodeURIComponent(slug)}/artifacts/${encodeURIComponent(artifactId)}`}
                 className="tech-token underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
               >
@@ -598,6 +603,7 @@ function InvocationChain({
   );
 }
 
+// @uxid frontend/src/matter/ReconstructionView::AdvancedDetails
 function AdvancedDetails({
   sources,
   onToggleSource,
@@ -612,8 +618,8 @@ function AdvancedDetails({
   deepLinked: boolean;
 }) {
   return (
-    <details className="mt-8 rounded-md border border-line bg-paper-sunken p-3">
-      <summary className="cursor-pointer text-xs uppercase tracking-widest text-muted">
+    <details /* @uxid frontend/src/matter/ReconstructionView::AdvancedDetails.details */ className="mt-8 rounded-md border border-line bg-paper-sunken p-3">
+      <summary /* @uxid frontend/src/matter/ReconstructionView::AdvancedDetails.summary */ className="cursor-pointer text-xs uppercase tracking-widest text-muted">
         Advanced details
       </summary>
       <p className="mt-3 text-xs text-muted">
@@ -628,7 +634,7 @@ function AdvancedDetails({
         {ALL_RECONSTRUCTION_SOURCES.map((s) => {
           const active = sources.includes(s);
           return (
-            <button
+            <button /* @uxid frontend/src/matter/ReconstructionView::AdvancedDetails.button */
               key={s}
               type="button"
               onClick={() => onToggleSource(s)}
@@ -655,7 +661,7 @@ function AdvancedDetails({
           {CLASS_CHIPS.map((c) => {
             const active = classFilter === c.key;
             return (
-              <button
+              <button /* @uxid frontend/src/matter/ReconstructionView::AdvancedDetails.button-2 */
                 key={c.key}
                 type="button"
                 onClick={() => onClassFilter(active ? null : c.key)}
@@ -683,6 +689,7 @@ function AdvancedDetails({
   );
 }
 
+// @uxid frontend/src/matter/ReconstructionView::TimelineRow
 function TimelineRow({ entry }: { entry: TimelineEntry }) {
   const [expanded, setExpanded] = useState(false);
   const auth = useAuth();
@@ -699,7 +706,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
       data-testid={`timeline-row-${entry.source_row_id}`}
       data-row-class={rowClass}
     >
-      <button
+      <button /* @uxid frontend/src/matter/ReconstructionView::TimelineRow-2.button */
         type="button"
         className="flex w-full items-start justify-between gap-3 text-left"
         onClick={() => setExpanded((v) => !v)}
@@ -768,6 +775,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
   );
 }
 
+// @uxid frontend/src/matter/ReconstructionView::ExpandedBlock
 function ExpandedBlock({
   label,
   data,

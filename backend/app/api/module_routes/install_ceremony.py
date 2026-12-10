@@ -13,6 +13,7 @@ router = APIRouter()
     response_model=CeremonyResponse,
     status_code=status.HTTP_201_CREATED,
 )
+# @uxid backend/app/api/module_routes/install_ceremony::start_install_endpoint
 async def start_install_endpoint(
     body: StartInstallRequest,
     session: AsyncSession = Depends(get_session),
@@ -122,6 +123,7 @@ async def start_install_endpoint(
     "/install/{ceremony_id}/advance",
     response_model=CeremonyResponse,
 )
+# @uxid backend/app/api/module_routes/install_ceremony::advance_install_endpoint
 async def advance_install_endpoint(
     ceremony_id: UUID,
     body: AdvanceCeremonyRequest,
@@ -200,6 +202,7 @@ async def advance_install_endpoint(
     "/install/{ceremony_id}",
     response_model=CeremonyResponse,
 )
+# @uxid backend/app/api/module_routes/install_ceremony::get_install_endpoint
 async def get_install_endpoint(
     ceremony_id: UUID,
     user: User = Depends(current_user),

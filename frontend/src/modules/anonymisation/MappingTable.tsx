@@ -20,6 +20,7 @@ type Props = {
 
 const VISIBLE_LIMIT = 200;
 
+// @uxid frontend/src/modules/anonymisation/MappingTable::MappingTable
 export function MappingTable({ documentId, data: initial }: Props) {
   const [data, setData] = useState<MappingRead | null>(initial ?? null);
   const [loading, setLoading] = useState(!initial);
@@ -51,7 +52,7 @@ export function MappingTable({ documentId, data: initial }: Props) {
   }, [documentId, initial]);
 
   if (loading) return <p>Loading mapping…</p>;
-  if (error) return <p role="alert" style={{ color: "crimson" }}>{error}</p>;
+  if (error) return <p /* @uxid frontend/src/modules/anonymisation/MappingTable::MappingTable.p */ role="alert" style={{ color: "crimson" }}>{error}</p>;
   if (!data) return <p>No mapping available.</p>;
 
   const tokens: TokenMapping[] = data.tokens;

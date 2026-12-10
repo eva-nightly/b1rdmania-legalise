@@ -47,6 +47,7 @@ function outputLabel(kind: string): string {
 
 // Small-caps sign-off mark for the ledger's right column. Signed states
 // read in ink; rejected carries the seal; unsigned drafts stay muted.
+// @uxid frontend/src/matter/ArtifactsList::SignoffMark
 function SignoffMark({
   id,
   decision,
@@ -78,6 +79,7 @@ function SignoffMark({
   );
 }
 
+// @uxid frontend/src/matter/ArtifactsList::ArtifactsList
 export function ArtifactsList({ slug }: { slug: string }) {
   const [q, setQ] = useState<Query>({ status: "loading" });
   const [signoffs, setSignoffs] = useState<SignoffMap>(new Map());

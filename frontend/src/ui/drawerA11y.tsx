@@ -69,6 +69,7 @@ export function useDrawerA11y({
  * Tabbing onto it wraps focus to the opposite end of the panel, so Tab and
  * Shift+Tab cycle within the open drawer.
  */
+// @uxid frontend/src/ui/drawerA11y::FocusSentinel
 export function FocusSentinel({
   panelRef,
   edge,
@@ -77,7 +78,7 @@ export function FocusSentinel({
   edge: "start" | "end";
 }) {
   return (
-    <div
+    <div /* @uxid frontend/src/ui/drawerA11y::FocusSentinel.div */
       tabIndex={0}
       data-focus-sentinel
       onFocus={() => {

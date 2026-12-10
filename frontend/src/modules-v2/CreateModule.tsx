@@ -36,6 +36,7 @@ type Result =
   | { kind: "validated"; result: ValidateManifestResult }
   | { kind: "error"; message: string };
 
+// @uxid frontend/src/modules-v2/CreateModule::CreateModule
 export function CreateModule() {
   const [text, setText] = useState("");
   const [result, setResult] = useState<Result>({ kind: "idle" });
@@ -60,7 +61,7 @@ export function CreateModule() {
   return (
     <div className="page-shell">
       <p className="mb-6">
-        <a
+        <a /* @uxid frontend/src/modules-v2/CreateModule::CreateModule.link */
           href="/skills"
           className="text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
@@ -103,7 +104,7 @@ export function CreateModule() {
 
       <section className="mt-8">
         <SectionRule label="Validate a manifest" />
-        <textarea
+        <textarea /* @uxid frontend/src/modules-v2/CreateModule::CreateModule.textarea */
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={12}
@@ -112,7 +113,7 @@ export function CreateModule() {
           className="mt-3 w-full rounded-md border border-rule bg-paper px-3 py-2 tech-token text-xs"
           data-testid="manifest-input"
         />
-        <button
+        <button /* @uxid frontend/src/modules-v2/CreateModule::CreateModule.button */
           type="button"
           onClick={onValidate}
           disabled={result.kind === "busy" || !text.trim()}

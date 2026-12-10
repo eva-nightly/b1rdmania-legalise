@@ -34,6 +34,7 @@ const FALLBACK_MODEL_ID = "claude-sonnet-5";
 
 // Ledger-label form field (DESIGN.md P27): labels carry the 0.18em
 // clerk's-ledger tier rather than the generic eyebrow-sm.
+// @uxid frontend/src/matter/NewMatter::Field
 function Field({
   label,
   hint,
@@ -44,7 +45,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label className="flex flex-col gap-2">
+    <label /* @uxid frontend/src/matter/NewMatter::Field.label */ className="flex flex-col gap-2">
       <span className="text-[10px] uppercase tracking-[0.18em] text-muted">
         {label}
         {hint && (
@@ -58,6 +59,7 @@ function Field({
   );
 }
 
+// @uxid frontend/src/matter/NewMatter::NewMatter
 export function NewMatter() {
   const { user } = useAuth();
   // A matter's model is fixed at creation. Pre-fill from the account's
@@ -138,7 +140,7 @@ export function NewMatter() {
   return (
     <div className="page-shell">
       <p className="mb-6">
-        <a
+        <a /* @uxid frontend/src/matter/NewMatter::NewMatter.link */
           href="/matters"
           className="text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
@@ -147,9 +149,9 @@ export function NewMatter() {
       </p>
       <PageHeader title="New matter." />
 
-      <form onSubmit={submit} className="space-y-6">
+      <form /* @uxid frontend/src/matter/NewMatter::NewMatter.form */ onSubmit={submit} className="space-y-6">
         <Field label="Title" hint="becomes the slug">
-          <input
+          <input /* @uxid frontend/src/matter/NewMatter::NewMatter.input */
             required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -159,7 +161,7 @@ export function NewMatter() {
         </Field>
 
         <Field label="Matter type">
-          <select
+          <select /* @uxid frontend/src/matter/NewMatter::NewMatter.select */
             value={form.matter_type}
             onChange={(e) => {
               const nextType = e.target.value;
@@ -179,7 +181,7 @@ export function NewMatter() {
             className={inputCls}
           >
             {MATTER_TYPES.map((t) => (
-              <option key={t.value} value={t.value}>
+              <option /* @uxid frontend/src/matter/NewMatter::NewMatter.option */ key={t.value} value={t.value}>
                 {t.label}
               </option>
             ))}
@@ -187,7 +189,7 @@ export function NewMatter() {
         </Field>
 
         <Field label="Cause">
-          <input
+          <input /* @uxid frontend/src/matter/NewMatter::NewMatter.input-2 */
             value={form.cause}
             onChange={(e) => setForm({ ...form, cause: e.target.value })}
             className={inputCls}
@@ -201,14 +203,14 @@ export function NewMatter() {
           {models === null ? (
             <div className={inputCls + " flex items-center text-muted"}>Loading models…</div>
           ) : models.length === 0 ? (
-            <input
+            <input /* @uxid frontend/src/matter/NewMatter::NewMatter.input-3 */
               value={form.default_model_id}
               onChange={(e) => setForm({ ...form, default_model_id: e.target.value })}
               placeholder={FALLBACK_MODEL_ID}
               className={inputCls + " tech-token"}
             />
           ) : (
-            <select
+            <select /* @uxid frontend/src/matter/NewMatter::NewMatter.select-2 */
               value={form.default_model_id}
               onChange={(e) => setForm({ ...form, default_model_id: e.target.value })}
               className={inputCls}
@@ -217,7 +219,7 @@ export function NewMatter() {
                 const needsKey = m.requires_key && !m.key_configured;
                 const provider = m.provider ? providerLabel(m.provider) : "";
                 return (
-                  <option key={m.id} value={m.id} disabled={needsKey}>
+                  <option /* @uxid frontend/src/matter/NewMatter::NewMatter.option-2 */ key={m.id} value={m.id} disabled={needsKey}>
                     {m.label}
                     {needsKey ? ` (needs ${provider || "provider"} key — add in Settings)` : ""}
                   </option>
@@ -234,7 +236,7 @@ export function NewMatter() {
           {selectedNeedsKey && (
             <p className="text-xs text-muted">
               This model needs a provider key you haven't added.{" "}
-              <a
+              <a /* @uxid frontend/src/matter/NewMatter::NewMatter.link-2 */
                 href="/settings/keys"
                 className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
               >
@@ -246,7 +248,7 @@ export function NewMatter() {
         </Field>
 
         <Field label="Case theory" hint="optional">
-          <textarea
+          <textarea /* @uxid frontend/src/matter/NewMatter::NewMatter.textarea */
             rows={4}
             value={form.case_theory}
             onChange={(e) => setForm({ ...form, case_theory: e.target.value })}
@@ -255,7 +257,7 @@ export function NewMatter() {
         </Field>
 
         <Field label="Key fact" hint="optional">
-          <input
+          <input /* @uxid frontend/src/matter/NewMatter::NewMatter.input-4 */
             value={form.pivot_fact}
             onChange={(e) => setForm({ ...form, pivot_fact: e.target.value })}
             placeholder="The single fact the matter turns on"
@@ -266,7 +268,7 @@ export function NewMatter() {
         {error && <ErrorCallout message={error} />}
 
         <div className="flex items-center gap-4 pt-2">
-          <button
+          <button /* @uxid frontend/src/matter/NewMatter::NewMatter.button */
             type="submit"
             disabled={submitting || !form.title}
             className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px] disabled:opacity-40 disabled:cursor-not-allowed"

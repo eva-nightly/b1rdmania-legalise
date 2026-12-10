@@ -10,6 +10,7 @@ import { ErrorCallout, LoadingLine, primaryBtn } from "../ui/primitives";
  * proves email ownership and logs in — creating the account first if the
  * email is new. See ADR-012.
  */
+// @uxid frontend/src/auth/MagicLink::MagicLink
 export function MagicLink({ token }: { token: string | null }) {
   const { refresh } = useAuth();
   const [status, setStatus] = useState<"pending" | "ok" | "error">("pending");
@@ -57,7 +58,7 @@ export function MagicLink({ token }: { token: string | null }) {
   if (status === "ok") {
     return (
       <AuthCard heading="You're in" intro="Open your workspace to get started.">
-        <a href="/matters" className={primaryBtn + " inline-block"}>
+        <a /* @uxid frontend/src/auth/MagicLink::MagicLink.link */ href="/matters" className={primaryBtn + " inline-block"}>
           Open workspace
         </a>
       </AuthCard>
@@ -68,7 +69,7 @@ export function MagicLink({ token }: { token: string | null }) {
     <AuthCard eyebrow="The workspace" heading="Sign-in failed">
       {error && <ErrorCallout message={error} />}
       <p className="text-sm text-muted mt-6">
-        <a href="/auth/login" className="hover:text-seal underline">
+        <a /* @uxid frontend/src/auth/MagicLink::MagicLink.link-2 */ href="/auth/login" className="hover:text-seal underline">
           Back to sign in
         </a>
       </p>

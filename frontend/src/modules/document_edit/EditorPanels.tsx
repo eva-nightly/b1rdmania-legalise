@@ -15,6 +15,7 @@ import {
 import type { DocumentNoteHighlight } from "./reviewNotes";
 import { renderWorkingDiffParts, type WorkingDiffPart } from "./editorChrome";
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel
 export function FindPanel({
   documentId,
   findInputRef,
@@ -41,13 +42,13 @@ export function FindPanel({
       className="flex flex-wrap items-center gap-3 border-t border-rule bg-paper px-4 py-2.5"
       data-testid="document-editor-find-panel"
     >
-      <label
+      <label /* @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel.label */
         htmlFor={`find-${documentId}`}
         className="text-xs font-semibold uppercase tracking-track2 text-muted"
       >
         Find
       </label>
-      <input
+      <input /* @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel.search */
         ref={findInputRef}
         id={`find-${documentId}`}
         type="search"
@@ -62,7 +63,7 @@ export function FindPanel({
           ? `${matchCount} match${matchCount === 1 ? "" : "es"}`
           : "Type 3+ characters"}
       </span>
-      <button
+      <button /* @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel.button */
         type="button"
         onClick={() => moveFind(-1)}
         disabled={matchCount === 0}
@@ -70,7 +71,7 @@ export function FindPanel({
       >
         Previous
       </button>
-      <button
+      <button /* @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel.button-2 */
         type="button"
         onClick={() => moveFind(1)}
         disabled={matchCount === 0}
@@ -84,7 +85,7 @@ export function FindPanel({
         </span>
       )}
       {findQuery && (
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::FindPanel.button-3 */
           type="button"
           onClick={() => setFindQuery("")}
           className="text-xs text-muted underline underline-offset-4 hover:text-ink"
@@ -104,6 +105,7 @@ export function FindPanel({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::RedlinesPanel
 export function RedlinesPanel({
   proposedEditCount,
   anchoredProposedEditCount,
@@ -133,7 +135,7 @@ export function RedlinesPanel({
         {trackNotice ? ` · ${trackNotice}` : ""}
       </span>
       <span className="ml-auto flex items-center gap-1.5">
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::RedlinesPanel.button */
           type="button"
           onClick={() => void onResolveAll("accept")}
           disabled={trackBusy || !canResolve}
@@ -141,7 +143,7 @@ export function RedlinesPanel({
         >
           {trackBusy ? "Working…" : "Accept all"}
         </button>
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::RedlinesPanel.button-2 */
           type="button"
           onClick={() => void onResolveAll("reject")}
           disabled={trackBusy || !canResolve}
@@ -154,6 +156,7 @@ export function RedlinesPanel({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::SelectionRibbon
 export function SelectionRibbon({
   selectedQuote,
   onCopySelectedQuote,
@@ -179,14 +182,14 @@ export function SelectionRibbon({
         <p className="mt-1 max-w-3xl truncate text-sm text-muted">{selectedQuote}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionRibbon.button */
           type="button"
           onClick={() => void onCopySelectedQuote()}
           className="border border-rule px-3 py-2 text-xs font-semibold text-ink hover:border-ink"
         >
           Copy
         </button>
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionRibbon.button-2 */
           type="button"
           onClick={onFindInDocument}
           className="border border-rule px-3 py-2 text-xs font-semibold text-ink hover:border-ink"
@@ -194,7 +197,7 @@ export function SelectionRibbon({
           Find in document
         </button>
         {onCreateNoteFromSelection && (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionRibbon.button-3 */
             type="button"
             onClick={onCreateNoteFromSelection}
             className="border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-seal"
@@ -203,7 +206,7 @@ export function SelectionRibbon({
           </button>
         )}
         {onRunSkillFromSelection && (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionRibbon.button-4 */
             type="button"
             onClick={onRunSkillFromSelection}
             className="border border-ink bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-paper-sunken"
@@ -216,6 +219,7 @@ export function SelectionRibbon({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::DraftNotices
 export function DraftNotices({
   draftSaveError,
   draftConflict,
@@ -248,7 +252,7 @@ export function DraftNotices({
             {draftConflict ??
               "Shared draft could not be saved. The browser copy is preserved locally; try saving again before leaving this file."}
           </span>
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::DraftNotices.button */
             type="button"
             onClick={onReloadAfterError}
             className="border border-amber-900 bg-paper px-3 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-100"
@@ -263,7 +267,7 @@ export function DraftNotices({
           data-testid="document-remote-draft-notice"
         >
           <span>{remoteDraftNotice}</span>
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::DraftNotices.button-2 */
             type="button"
             onClick={onReloadAfterNotice}
             className="border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:border-ink"
@@ -303,14 +307,14 @@ export function DraftNotices({
             {new Date(localDraft.savedAt).toLocaleString()}. Restore it or discard it.
           </span>
           <span className="flex gap-2">
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/EditorPanels::DraftNotices.button-3 */
               type="button"
               onClick={onRestoreLocalDraft}
               className="border border-ink bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:bg-ink hover:text-paper"
             >
               Restore draft
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/EditorPanels::DraftNotices.button-4 */
               type="button"
               onClick={onDiscardLocalDraft}
               className="border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-muted hover:border-ink hover:text-ink"
@@ -324,6 +328,7 @@ export function DraftNotices({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::WorkingDiffPanel
 export function WorkingDiffPanel({
   workingDiffParts,
   insertedChars,
@@ -362,8 +367,8 @@ export function WorkingDiffPanel({
           </div>
         </dl>
       </div>
-      <details className="mt-3 border border-rule bg-paper-sunken">
-        <summary className="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">
+      <details /* @uxid frontend/src/modules/document_edit/EditorPanels::WorkingDiffPanel.details */ className="mt-3 border border-rule bg-paper-sunken">
+        <summary /* @uxid frontend/src/modules/document_edit/EditorPanels::WorkingDiffPanel.summary */ className="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">
           Preview redline before saving
         </summary>
         <div className="max-h-[260px] overflow-auto border-t border-rule bg-paper p-4 text-sm leading-7">
@@ -376,6 +381,7 @@ export function WorkingDiffPanel({
 
 export type NoteAnchorSummary = DocumentNoteHighlight & { located: boolean };
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::ReviewMapPanel
 export function ReviewMapPanel({
   noteAnchorSummaries,
   locatedNoteCount,
@@ -406,7 +412,7 @@ export function ReviewMapPanel({
       </div>
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {noteAnchorSummaries.map((note) => (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::ReviewMapPanel.button */
             key={note.id}
             type="button"
             onClick={() => onJumpToNote(note.quote)}
@@ -430,6 +436,7 @@ export function ReviewMapPanel({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail
 export function EditorSideRail({
   sourceHighlight,
   sourceLocated,
@@ -462,7 +469,7 @@ export function EditorSideRail({
             <p className="mt-2 text-sm leading-6 text-muted">
               {sourceLocated ? "Located in this version." : "Not located in this version."}
             </p>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail.button */
               type="button"
               onClick={() => onFind(sourceHighlight)}
               className="mt-2 text-xs font-medium text-ink underline underline-offset-4 hover:text-muted"
@@ -487,7 +494,7 @@ export function EditorSideRail({
             <p className="mt-2 max-h-28 overflow-hidden text-xs leading-5 text-muted">
               {selectedQuote}
             </p>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail.button-2 */
               type="button"
               onClick={() => void onCopySelectedQuote()}
               className="mt-3 w-full border border-rule px-3 py-2 text-xs font-semibold text-ink hover:border-ink"
@@ -495,7 +502,7 @@ export function EditorSideRail({
               Copy passage
             </button>
             {onCreateNoteFromSelection && (
-              <button
+              <button /* @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail.button-3 */
                 type="button"
                 onClick={onCreateNoteFromSelection}
                 className="mt-2 w-full border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-seal"
@@ -513,7 +520,7 @@ export function EditorSideRail({
           {noteHighlights.length > 0 ? (
             <div className="mt-2 space-y-2" data-testid="document-editor-note-rail">
               {noteHighlights.map((note) => (
-                <button
+                <button /* @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail.button-4 */
                   key={note.id}
                   type="button"
                   onClick={() => onFind(note.quote)}
@@ -534,7 +541,7 @@ export function EditorSideRail({
           {outlineItems.length > 0 ? (
             <nav className="mt-2 space-y-1" aria-label="Document outline-solid">
               {outlineItems.map((item) => (
-                <button
+                <button /* @uxid frontend/src/modules/document_edit/EditorPanels::EditorSideRail.button-5 */
                   key={item.id}
                   type="button"
                   onClick={() => onFind(item.query)}
@@ -553,6 +560,7 @@ export function EditorSideRail({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu
 export function SelectionBubbleMenu({
   editor,
   onCopyEditorSelection,
@@ -580,21 +588,21 @@ export function SelectionBubbleMenu({
         className="flex items-center gap-1 border border-ink bg-paper px-1.5 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.12)]"
         data-testid="document-editor-selection-menu"
       >
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu.button */
           type="button"
           onClick={() => void onCopyEditorSelection()}
           className="px-2 py-1 text-xs font-semibold text-ink hover:bg-paper-sunken"
         >
           Copy
         </button>
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu.button-2 */
           type="button"
           onClick={onHighlightSelection}
           className="px-2 py-1 text-xs font-semibold text-ink hover:bg-paper-sunken"
         >
           Highlight
         </button>
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu.button-3 */
           type="button"
           onClick={onSetLink}
           className="px-2 py-1 text-xs font-semibold text-ink hover:bg-paper-sunken"
@@ -602,7 +610,7 @@ export function SelectionBubbleMenu({
           Link
         </button>
         {onCreateNoteFromSelection && (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu.button-4 */
             type="button"
             onClick={onCreateNoteFromSelection}
             className="bg-ink px-2 py-1 text-xs font-semibold text-paper hover:bg-seal"
@@ -611,7 +619,7 @@ export function SelectionBubbleMenu({
           </button>
         )}
         {onRunSkillFromSelection && (
-          <button
+          <button /* @uxid frontend/src/modules/document_edit/EditorPanels::SelectionBubbleMenu.button-5 */
             type="button"
             onClick={onRunSkillFromSelection}
             className="px-2 py-1 text-xs font-semibold text-ink hover:bg-paper-sunken"

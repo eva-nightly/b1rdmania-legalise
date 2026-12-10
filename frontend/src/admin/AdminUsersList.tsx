@@ -36,6 +36,7 @@ type Query =
 
 type SuperuserFilter = "" | "true" | "false";
 
+// @uxid frontend/src/admin/AdminUsersList::AdminUsersList
 export function AdminUsersList() {
   const auth = useAuth();
   const [roleFilter, setRoleFilter] = useState<UserRole | "">("");
@@ -93,29 +94,29 @@ export function AdminUsersList() {
       />
 
       <div className="mt-6 flex flex-wrap items-end gap-4">
-        <label className="flex flex-col text-muted">
+        <label /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.label */ className="flex flex-col text-muted">
           <span className="mb-1 text-[10px] uppercase tracking-[0.18em]">
             Role
           </span>
-          <select
+          <select /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.select */
             data-testid="role-filter"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value as UserRole | "")}
             className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-ink"
           >
-            <option value="">— any —</option>
+            <option /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.option */ value="">— any —</option>
             {ALLOWED_ROLES.map((r) => (
-              <option key={r} value={r}>
+              <option /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.option-2 */ key={r} value={r}>
                 {r}
               </option>
             ))}
           </select>
         </label>
-        <label className="flex flex-col text-muted">
+        <label /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.label-2 */ className="flex flex-col text-muted">
           <span className="mb-1 text-[10px] uppercase tracking-[0.18em]">
             Superuser
           </span>
-          <select
+          <select /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.select-2 */
             data-testid="superuser-filter"
             value={superFilter}
             onChange={(e) =>
@@ -123,9 +124,9 @@ export function AdminUsersList() {
             }
             className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-ink"
           >
-            <option value="">— any —</option>
-            <option value="true">superusers only</option>
-            <option value="false">non-superusers only</option>
+            <option /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.option-3 */ value="">— any —</option>
+            <option /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.option-4 */ value="true">superusers only</option>
+            <option /* @uxid frontend/src/admin/AdminUsersList::AdminUsersList.option-5 */ value="false">non-superusers only</option>
           </select>
         </label>
       </div>
@@ -191,6 +192,7 @@ export function AdminUsersList() {
   );
 }
 
+// @uxid frontend/src/admin/AdminUsersList::AdminRequiredShell
 function AdminRequiredShell() {
   return (
     <div className="page-shell">

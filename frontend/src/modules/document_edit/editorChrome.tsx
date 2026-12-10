@@ -18,6 +18,7 @@ export const EDITOR_TEXT_COLORS = [
   { label: "Blue text", value: "#245B8A" },
 ] as const;
 
+// @uxid frontend/src/modules/document_edit/editorChrome::ToolbarButton
 export function ToolbarButton({
   active,
   children,
@@ -32,7 +33,7 @@ export function ToolbarButton({
   disabled?: boolean;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/modules/document_edit/editorChrome::ToolbarButton.button */
       type="button"
       aria-label={label}
       title={label}
@@ -49,6 +50,7 @@ export function ToolbarButton({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/editorChrome::ToolbarGroup
 export function ToolbarGroup({
   label,
   children,
@@ -66,6 +68,7 @@ export function ToolbarGroup({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/editorChrome::ColorButton
 export function ColorButton({
   active,
   color,
@@ -78,7 +81,7 @@ export function ColorButton({
   onClick: () => void;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/modules/document_edit/editorChrome::ColorButton.button */
       type="button"
       aria-label={label}
       title={label}
@@ -96,6 +99,7 @@ export function ColorButton({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/editorChrome::ViewModeButton
 export function ViewModeButton({
   active,
   children,
@@ -106,7 +110,7 @@ export function ViewModeButton({
   onClick: () => void;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/modules/document_edit/editorChrome::ViewModeButton.button */
       type="button"
       onClick={onClick}
       className={`inline-flex h-8 items-center rounded-item border px-3 text-xs ${
@@ -146,6 +150,7 @@ export function renderWorkingDiffParts(parts: WorkingDiffPart[]) {
   });
 }
 
+// @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar
 export function FormatToolbar({
   editor,
   imageInputRef,
@@ -166,14 +171,14 @@ export function FormatToolbar({
       {editor && (
         <>
           <ToolbarGroup label="Style">
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton */
               label="Heading 2"
               active={editor.isActive("heading", { level: 2 })}
               onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
             >
               H2
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-2 */
               label="Heading 3"
               active={editor.isActive("heading", { level: 3 })}
               onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
@@ -182,42 +187,42 @@ export function FormatToolbar({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarGroup label="Text">
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-3 */
               label="Bold"
               active={editor.isActive("bold")}
               onClick={() => editor.chain().focus().toggleBold().run()}
             >
               B
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-4 */
               label="Italic"
               active={editor.isActive("italic")}
               onClick={() => editor.chain().focus().toggleItalic().run()}
             >
               I
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-5 */
               label="Underline"
               active={editor.isActive("underline")}
               onClick={() => editor.chain().focus().toggleUnderline().run()}
             >
               U
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-6 */
               label="Highlight"
               active={editor.isActive("highlight")}
               onClick={() => editor.chain().focus().toggleHighlight().run()}
             >
               H
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-7 */
               label="Link"
               active={editor.isActive("link")}
               onClick={onSetLink}
             >
               Link
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-8 */
               label="Remove link"
               disabled={!editor.isActive("link")}
               onClick={() =>
@@ -229,7 +234,7 @@ export function FormatToolbar({
           </ToolbarGroup>
           <ToolbarGroup label="Colour">
             {EDITOR_TEXT_COLORS.map((color) => (
-              <ColorButton
+              <ColorButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.colorbutton */
                 key={color.value}
                 label={color.label}
                 color={color.value}
@@ -237,7 +242,7 @@ export function FormatToolbar({
                 onClick={() => editor.chain().focus().setColor(color.value).run()}
               />
             ))}
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-9 */
               label="Remove text colour"
               disabled={!editor.isActive("textStyle")}
               onClick={() => editor.chain().focus().unsetColor().run()}
@@ -246,21 +251,21 @@ export function FormatToolbar({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarGroup label="Align">
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-10 */
               label="Align left"
               active={editor.isActive({ textAlign: "left" })}
               onClick={() => editor.chain().focus().setTextAlign("left").run()}
             >
               L
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-11 */
               label="Align centre"
               active={editor.isActive({ textAlign: "center" })}
               onClick={() => editor.chain().focus().setTextAlign("center").run()}
             >
               C
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-12 */
               label="Align right"
               active={editor.isActive({ textAlign: "right" })}
               onClick={() => editor.chain().focus().setTextAlign("right").run()}
@@ -269,21 +274,21 @@ export function FormatToolbar({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarGroup label="Lists">
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-13 */
               label="Bullet list"
               active={editor.isActive("bulletList")}
               onClick={() => editor.chain().focus().toggleBulletList().run()}
             >
               •
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-14 */
               label="Numbered list"
               active={editor.isActive("orderedList")}
               onClick={() => editor.chain().focus().toggleOrderedList().run()}
             >
               1.
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-15 */
               label="Checklist"
               active={editor.isActive("taskList")}
               onClick={() => editor.chain().focus().toggleTaskList().run()}
@@ -292,7 +297,7 @@ export function FormatToolbar({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarGroup label="Media">
-            <input
+            <input /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.file */
               ref={imageInputRef}
               data-testid="document-image-upload-input"
               type="file"
@@ -300,14 +305,14 @@ export function FormatToolbar({
               className="hidden"
               onChange={(event) => void onImageUpload(event)}
             />
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-16 */
               label={uploadingImage ? "Uploading image" : "Upload image"}
               disabled={uploadingImage}
               onClick={() => imageInputRef.current?.click()}
             >
               Up
             </ToolbarButton>
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-17 */
               label="Insert image URL"
               onClick={onInsertImageUrl}
             >
@@ -315,7 +320,7 @@ export function FormatToolbar({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarGroup label="Table">
-            <ToolbarButton
+            <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-18 */
               label="Insert table"
               active={editor.isActive("table")}
               onClick={() =>
@@ -330,31 +335,31 @@ export function FormatToolbar({
             </ToolbarButton>
             {editor.isActive("table") && (
               <>
-                <ToolbarButton
+                <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-19 */
                   label="Add row"
                   onClick={() => editor.chain().focus().addRowAfter().run()}
                 >
                   +R
                 </ToolbarButton>
-                <ToolbarButton
+                <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-20 */
                   label="Add column"
                   onClick={() => editor.chain().focus().addColumnAfter().run()}
                 >
                   +C
                 </ToolbarButton>
-                <ToolbarButton
+                <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-21 */
                   label="Delete row"
                   onClick={() => editor.chain().focus().deleteRow().run()}
                 >
                   -R
                 </ToolbarButton>
-                <ToolbarButton
+                <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-22 */
                   label="Delete column"
                   onClick={() => editor.chain().focus().deleteColumn().run()}
                 >
                   -C
                 </ToolbarButton>
-                <ToolbarButton
+                <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-23 */
                   label="Delete table"
                   onClick={() => editor.chain().focus().deleteTable().run()}
                 >
@@ -363,7 +368,7 @@ export function FormatToolbar({
               </>
             )}
             {!editor.isActive("table") && (
-              <ToolbarButton
+              <ToolbarButton /* @uxid frontend/src/modules/document_edit/editorChrome::FormatToolbar.toolbarbutton-24 */
                 label="Add row"
                 disabled
                 onClick={() => editor.chain().focus().addRowAfter().run()}
@@ -379,6 +384,7 @@ export function FormatToolbar({
   );
 }
 
+// @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow
 export function CommandBarRow({
   canvasMode,
   onSetCanvasMode,
@@ -435,14 +441,14 @@ export function CommandBarRow({
         aria-label="Document view"
         data-testid="document-editor-view-mode"
       >
-        <ViewModeButton active={canvasMode === "page"} onClick={() => onSetCanvasMode("page")}>
+        <ViewModeButton /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.viewmodebutton */ active={canvasMode === "page"} onClick={() => onSetCanvasMode("page")}>
           Page
         </ViewModeButton>
-        <ViewModeButton active={canvasMode === "wide"} onClick={() => onSetCanvasMode("wide")}>
+        <ViewModeButton /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.viewmodebutton-2 */ active={canvasMode === "wide"} onClick={() => onSetCanvasMode("wide")}>
           Wide
         </ViewModeButton>
       </div>
-      <button
+      <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button */
         type="button"
         onClick={onToggleFormat}
         aria-expanded={formatOpen}
@@ -450,7 +456,7 @@ export function CommandBarRow({
       >
         Format
       </button>
-      <button
+      <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-2 */
         type="button"
         onClick={onToggleFind}
         aria-expanded={findOpen}
@@ -459,7 +465,7 @@ export function CommandBarRow({
         Find
       </button>
       {proposedEditCount > 0 && (
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-3 */
           type="button"
           onClick={onToggleRedlines}
           aria-pressed={redlinesVisible}
@@ -490,7 +496,7 @@ export function CommandBarRow({
         <span className="text-xs text-muted">{sourceLabel}</span>
       )}
       <div className="ml-auto flex items-center gap-1.5">
-        <button
+        <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-4 */
           type="button"
           onClick={onSave}
           disabled={!canSave}
@@ -498,12 +504,12 @@ export function CommandBarRow({
         >
           {saving ? "Saving…" : "Save version"}
         </button>
-        <details className="relative" data-testid="document-editor-more">
-          <summary className="inline-flex h-8 cursor-pointer list-none items-center rounded-item border border-rule px-3 text-xs text-muted hover:border-ink hover:text-ink">
+        <details /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.details */ className="relative" data-testid="document-editor-more">
+          <summary /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.summary */ className="inline-flex h-8 cursor-pointer list-none items-center rounded-item border border-rule px-3 text-xs text-muted hover:border-ink hover:text-ink">
             More
           </summary>
           <div className="absolute right-0 z-20 mt-1 grid min-w-44 gap-1 rounded-card border border-rule bg-paper p-1.5 shadow-panel">
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-5 */
               type="button"
               onClick={() => void onSaveAndDownloadDocx()}
               disabled={!canDownloadDocx}
@@ -511,7 +517,7 @@ export function CommandBarRow({
             >
               {downloadingDocx ? "Preparing…" : dirty ? "Save & download DOCX" : "Download DOCX"}
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-6 */
               type="button"
               onClick={() => void onCopyWorkingText()}
               disabled={!plainText.trim()}
@@ -519,7 +525,7 @@ export function CommandBarRow({
             >
               Copy text
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-7 */
               type="button"
               onClick={onDownloadWorkingText}
               disabled={!plainText.trim()}
@@ -533,7 +539,7 @@ export function CommandBarRow({
             >
               {documentStatsFromText(plainText).words.toLocaleString()} words
             </span>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-8 */
               type="button"
               onClick={() => window.print()}
               disabled={!plainText.trim()}
@@ -541,7 +547,7 @@ export function CommandBarRow({
             >
               Print / PDF
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/editorChrome::CommandBarRow.button-9 */
               type="button"
               onClick={onReset}
               disabled={!dirty || saving}

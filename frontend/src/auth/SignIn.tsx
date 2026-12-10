@@ -10,6 +10,7 @@ import { ErrorCallout, inputCls, primaryBtn } from "../ui/primitives";
 
 type ResendState = "idle" | "sending" | "sent" | "error";
 
+// @uxid frontend/src/auth/SignIn::SignIn
 export function SignIn() {
   const auth = useAuth();
   const [email, setEmail] = useState("");
@@ -74,7 +75,7 @@ export function SignIn() {
           Want to run the hosted version as a pilot? It&apos;s functional but
           incomplete, and I&apos;d rather run it with a real firm than polish
           it in the dark.{" "}
-          <a
+          <a /* @uxid frontend/src/auth/SignIn::SignIn.link */
             href="mailto:andrew@legalise.dev?subject=Legalise%20hosted%20pilot"
             className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
@@ -84,9 +85,9 @@ export function SignIn() {
         </p>
       </div>
       <OAuthButtons />
-      <form className="flex flex-col gap-6" onSubmit={submit}>
+      <form /* @uxid frontend/src/auth/SignIn::SignIn.form */ className="flex flex-col gap-6" onSubmit={submit}>
         <LedgerField label="Email" htmlFor="signin-email">
-          <input
+          <input /* @uxid frontend/src/auth/SignIn::SignIn.email */
             id="signin-email"
             name="email"
             type="email"
@@ -98,7 +99,7 @@ export function SignIn() {
           />
         </LedgerField>
         <LedgerField label="Password" htmlFor="signin-password">
-          <input
+          <input /* @uxid frontend/src/auth/SignIn::SignIn.password */
             id="signin-password"
             name="password"
             type="password"
@@ -117,7 +118,7 @@ export function SignIn() {
               the verification link, or resend it.
             </p>
             <div className="mt-3 flex items-center gap-3">
-              <button
+              <button /* @uxid frontend/src/auth/SignIn::SignIn.button */
                 type="button"
                 onClick={resendVerification}
                 disabled={resend === "sending" || resend === "sent" || !email}
@@ -139,10 +140,10 @@ export function SignIn() {
           </div>
         )}
         <div className="flex items-center justify-between gap-4">
-          <button type="submit" disabled={busy} className={primaryBtn}>
+          <button /* @uxid frontend/src/auth/SignIn::SignIn.button-2 */ type="submit" disabled={busy} className={primaryBtn}>
             {busy ? "Signing in…" : "Sign in"}
           </button>
-          <a href="/auth/forgot" className="text-sm text-muted hover:text-seal">
+          <a /* @uxid frontend/src/auth/SignIn::SignIn.link-2 */ href="/auth/forgot" className="text-sm text-muted hover:text-seal">
             Forgot password?
           </a>
         </div>
@@ -152,11 +153,11 @@ export function SignIn() {
       </div>
       <p className="text-sm text-muted mt-6">
         Need an account?{" "}
-        <a href="/auth/join" className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
+        <a /* @uxid frontend/src/auth/SignIn::SignIn.link-3 */ href="/auth/join" className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
           Create one
         </a>
         . Prefer your own machine?{" "}
-        <a href="/auth/signin" className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
+        <a /* @uxid frontend/src/auth/SignIn::SignIn.link-4 */ href="/auth/signin" className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
           Run it yourself
         </a>
         .

@@ -86,6 +86,7 @@ function demoTabFromRoute(routeTab: string | undefined): DemoTab | null {
   return null;
 }
 
+// @uxid frontend/src/demo/DemoMatter::DemoMatter
 export function DemoMatter() {
   const route = useRoute();
   const initialTab: DemoTab =
@@ -153,14 +154,14 @@ export function DemoMatter() {
   return (
     <>
       <div className="min-h-screen md:h-screen bg-canvas text-ink md:flex md:gap-3 md:p-3 md:overflow-hidden">
-        <SidebarView
+        <SidebarView /* @uxid frontend/src/demo/DemoMatter::DemoMatter.sidebarview */
           brandHref="/"
           globalItems={globalItems}
           matterTitle={matter.title}
           matterPosture={posturePill(matter.privilege_posture)}
           matterItems={matterItems}
           matterFooter={
-            <a
+            <a /* @uxid frontend/src/demo/DemoMatter::DemoMatter.link */
               href="/auth/signup"
               className="mx-2 mt-3 block px-3 text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal transition-colors"
             >
@@ -172,7 +173,7 @@ export function DemoMatter() {
           onClose={() => setMobileNavOpen(false)}
         />
         <div className="md:hidden sticky top-0 z-30 flex items-center h-[56px] px-4 bg-canvas border-b border-rule">
-          <button
+          <button /* @uxid frontend/src/demo/DemoMatter::DemoMatter.button */
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open menu"
@@ -185,18 +186,18 @@ export function DemoMatter() {
         </div>
         <main className="min-h-screen bg-panel md:min-h-0 md:flex-1 md:min-w-0 md:h-full md:rounded-panel md:shadow-panel md:overflow-y-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
             {tab === "matters" && route.name !== "demoDocument" && (
-              <DemoMattersTab onOpenKhan={() => setTabAndHash("assistant")} />
+              <DemoMattersTab /* @uxid frontend/src/demo/DemoMatter::DemoMatter.demomatterstab */ onOpenKhan={() => setTabAndHash("assistant")} />
             )}
             {tab === "assistant" && (
               <div className="space-y-6">
                 <p className="mx-auto w-full max-w-[760px] text-[13px] text-muted" data-testid="demo-readonly-strip">
                   Public demo · read-only Khan v Acme ·{" "}
-                  <a href="/auth/signup" className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
+                  <a /* @uxid frontend/src/demo/DemoMatter::DemoMatter.link-2 */ href="/auth/signup" className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal">
                     run it yourself
                   </a>{" "}
                   to run it yourself.
                 </p>
-                <AssistantTab
+                <AssistantTab /* @uxid frontend/src/demo/DemoMatter::DemoMatter.assistanttab */
                   matter={matter}
                   docs={documents}
                   chronology={DEMO_SNAPSHOT.chronology.events}
@@ -219,14 +220,14 @@ export function DemoMatter() {
             {route.name === "demoDocument" ? (
               <DemoDocumentReader documentId={route.documentId} docs={documents} />
             ) : tab === "documents" && (
-              <DemoDocumentsTab
+              <DemoDocumentsTab /* @uxid frontend/src/demo/DemoMatter::DemoMatter.demodocumentstab */
                 docs={documents}
                 inspectedDocId={inspectedDocId}
                 onInspect={setInspectedDocId}
               />
             )}
             {tab === "chronology" && (
-              <ChronologyTab
+              <ChronologyTab /* @uxid frontend/src/demo/DemoMatter::DemoMatter.chronologytab */
                 chron={DEMO_SNAPSHOT.chronology}
                 showSoF={showSoF}
                 setShowSoF={setShowSoF}
@@ -234,7 +235,7 @@ export function DemoMatter() {
               />
             )}
             {tab === "workflows" && (
-              <DemoWorkflowsTab onOpen={setTabAndHash} />
+              <DemoWorkflowsTab /* @uxid frontend/src/demo/DemoMatter::DemoMatter.demoworkflowstab */ onOpen={setTabAndHash} />
             )}
             {tab === "signed" && route.name !== "demoDocument" && (
               <DemoSignedOutput />
@@ -274,6 +275,7 @@ const OTHER_MATTERS: Array<{
   },
 ];
 
+// @uxid frontend/src/demo/DemoMatter::DemoMattersTab
 function DemoMattersTab({ onOpenKhan }: { onOpenKhan: () => void }) {
   const [expanded, setExpanded] = useState<number | null>(null);
   return (
@@ -289,7 +291,7 @@ function DemoMattersTab({ onOpenKhan }: { onOpenKhan: () => void }) {
             </span>
           }
         >
-          <button
+          <button /* @uxid frontend/src/demo/DemoMatter::DemoMattersTab.button */
             type="button"
             onClick={onOpenKhan}
             className="text-left text-sm text-ink underline-offset-4 hover:text-seal hover:underline"
@@ -313,7 +315,7 @@ function DemoMattersTab({ onOpenKhan }: { onOpenKhan: () => void }) {
                 </span>
               }
             >
-              <button
+              <button /* @uxid frontend/src/demo/DemoMatter::DemoMattersTab.button-2 */
                 type="button"
                 onClick={() => setExpanded(expanded === i ? null : i)}
                 className="text-left text-sm text-ink underline-offset-4 hover:text-seal hover:underline"
@@ -335,7 +337,7 @@ function DemoMattersTab({ onOpenKhan }: { onOpenKhan: () => void }) {
       </div>
       <p className="mt-8 border-t border-rule pt-4 text-xs text-muted">
         In a workspace this list is yours.{" "}
-        <a
+        <a /* @uxid frontend/src/demo/DemoMatter::DemoMattersTab.link */
           href="/auth/signup"
           className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
@@ -347,6 +349,7 @@ function DemoMattersTab({ onOpenKhan }: { onOpenKhan: () => void }) {
   );
 }
 
+// @uxid frontend/src/demo/DemoMatter::DemoWorkflowsTab
 function DemoWorkflowsTab({
   onOpen,
 }: {
@@ -421,7 +424,7 @@ function DemoWorkflowsTab({
               Seeded demo record
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <button
+              <button /* @uxid frontend/src/demo/DemoMatter::DemoWorkflowsTab.button */
                 type="button"
                 onClick={() => onOpen(w.key)}
                 className="bg-ink px-3 py-2 text-sm font-medium text-paper hover:bg-seal transition-colors"
@@ -450,7 +453,7 @@ function DemoWorkflowsTab({
           </LedgerLine>
         </div>
         <p className="mt-6 text-sm text-prose">
-          <a
+          <a /* @uxid frontend/src/demo/DemoMatter::DemoWorkflowsTab.link */
             href="/skills"
             className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
@@ -465,6 +468,7 @@ function DemoWorkflowsTab({
 // -- Documents (demo variant) ----------------------------------------------
 // Mirrors the live document-library shape without mutation controls.
 
+// @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab
 function DemoDocumentsTab({
   docs,
   inspectedDocId,
@@ -503,9 +507,9 @@ function DemoDocumentsTab({
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[420px_minmax(0,1fr)]">
         <div>
-          <label className="block text-xs text-muted">
+          <label /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.label */ className="block text-xs text-muted">
             <span className="sr-only">Search demo documents</span>
-            <input
+            <input /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.input */
               value={fileQuery}
               onChange={(event) => setFileQuery(event.target.value)}
               placeholder="Search files"
@@ -525,7 +529,7 @@ function DemoDocumentsTab({
                     index={i + 1}
                     label={`${formatBytes(d.size_bytes)} · ${d.uploaded_at.slice(0, 10)}`}
                     right={
-                      <a
+                      <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.link */
                         href={`/demo/documents/${encodeURIComponent(d.id)}`}
                         className="text-sm text-muted hover:text-seal"
                       >
@@ -533,7 +537,7 @@ function DemoDocumentsTab({
                       </a>
                     }
                   >
-                    <button
+                    <button /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.button */
                       type="button"
                       onClick={() => onInspect(d.id)}
                       className="block w-full truncate text-left text-sm text-ink hover:text-seal"
@@ -555,7 +559,7 @@ function DemoDocumentsTab({
               index={docs.length + 1}
               label="signed output"
               right={
-                <a
+                <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.link-2 */
                   href="/demo/signed"
                   className="text-sm text-muted hover:text-seal"
                 >
@@ -564,7 +568,7 @@ function DemoDocumentsTab({
               }
               testid="demo-files-signed-output"
             >
-              <a
+              <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.link-3 */
                 href="/demo/signed"
                 className="block w-full truncate text-left text-sm text-ink hover:text-seal"
               >
@@ -587,7 +591,7 @@ function DemoDocumentsTab({
                 Extracted text preview. Skills and source chips point back to this reader.
               </p>
             </div>
-            <a
+            <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.link-4 */
               href={`/demo/documents/${encodeURIComponent(inspectedDoc.id)}`}
               className="rounded-item border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-seal hover:border-seal"
             >
@@ -596,9 +600,9 @@ function DemoDocumentsTab({
           </div>
           <div className="border-b border-rule bg-paper-sunken px-5 py-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="min-w-[220px] text-xs text-muted">
+              <label /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.label-2 */ className="min-w-[220px] text-xs text-muted">
                 <span className="sr-only">Search selected demo document</span>
-                <input
+                <input /* @uxid frontend/src/demo/DemoMatter::DemoDocumentsTab.input-2 */
                   value={previewQuery}
                   onChange={(event) => setPreviewQuery(event.target.value)}
                   placeholder="Search this document"
@@ -639,6 +643,7 @@ function DemoDocumentsTab({
   );
 }
 
+// @uxid frontend/src/demo/DemoMatter::DemoDocumentReader
 export function DemoDocumentReader({
   documentId,
   docs,
@@ -666,7 +671,7 @@ export function DemoDocumentReader({
         <h1 className="mt-2 text-2xl font-semibold tracking-tight2 text-ink">
           Demo document not found
         </h1>
-        <a
+        <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentReader.link */
           href="/demo/documents"
           className="mt-4 inline-flex text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
@@ -682,15 +687,15 @@ export function DemoDocumentReader({
   return (
     <div className="mx-auto max-w-[820px]">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <a
+        <a /* @uxid frontend/src/demo/DemoMatter::DemoDocumentReader.link-2 */
           href="/demo/documents"
           className="text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
           ← Files
         </a>
-        <label className="min-w-[200px] text-xs text-muted">
+        <label /* @uxid frontend/src/demo/DemoMatter::DemoDocumentReader.label */ className="min-w-[200px] text-xs text-muted">
           <span className="sr-only">Search document</span>
-          <input
+          <input /* @uxid frontend/src/demo/DemoMatter::DemoDocumentReader.input */
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search this document"

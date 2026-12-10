@@ -135,6 +135,7 @@ async def propose_edits(
     body_text, truncated = _truncate(body.extracted_text)
 
     system_prompt = mode_system_prompt(mode)
+    # @uxid backend/app/modules/document_edit/pipeline::propose_edits.user_prompt
     user_prompt = (
         f"Instruction: {instruction.strip()}\n"
         f"Mode: {mode}\n"

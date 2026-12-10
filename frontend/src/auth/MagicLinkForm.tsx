@@ -15,6 +15,7 @@ import { ErrorCallout, inputCls, secondaryBtn } from "../ui/primitives";
  * external credentials to work, so it needs its own explicit switch
  * before it renders anywhere.
  */
+// @uxid frontend/src/auth/MagicLinkForm::MagicLinkForm
 export function MagicLinkForm() {
   const [enabled, setEnabled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -41,7 +42,7 @@ export function MagicLinkForm() {
 
   if (!open) {
     return (
-      <button
+      <button /* @uxid frontend/src/auth/MagicLinkForm::MagicLinkForm.button */
         type="button"
         onClick={() => setOpen(true)}
         className="text-sm text-muted hover:text-seal underline underline-offset-4 decoration-rule"
@@ -76,9 +77,9 @@ export function MagicLinkForm() {
   }
 
   return (
-    <form className="flex flex-col gap-4" onSubmit={submit}>
+    <form /* @uxid frontend/src/auth/MagicLinkForm::MagicLinkForm.form */ className="flex flex-col gap-4" onSubmit={submit}>
       <LedgerField label="Email" htmlFor="magic-link-email">
-        <input
+        <input /* @uxid frontend/src/auth/MagicLinkForm::MagicLinkForm.email */
           id="magic-link-email"
           type="email"
           autoComplete="email"
@@ -89,7 +90,7 @@ export function MagicLinkForm() {
         />
       </LedgerField>
       {error && <ErrorCallout compact message={error} />}
-      <button type="submit" disabled={busy || !email} className={secondaryBtn}>
+      <button /* @uxid frontend/src/auth/MagicLinkForm::MagicLinkForm.button-2 */ type="submit" disabled={busy || !email} className={secondaryBtn}>
         {busy ? "Sending…" : "Send sign-in link"}
       </button>
     </form>

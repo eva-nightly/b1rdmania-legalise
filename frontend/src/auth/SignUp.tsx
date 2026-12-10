@@ -2,6 +2,7 @@
  * /auth/signup — Legalise is open source, so the primary path is to fork and
  * run the whole thing yourself. No demo video here; the pitch is "run it".
  */
+// @uxid frontend/src/auth/SignUp::SignUp
 export function SignUp() {
   return (
     <div className="max-w-page mx-auto px-4 sm:px-6 md:px-16 lg:px-24 py-16 md:py-20">
@@ -17,7 +18,7 @@ export function SignUp() {
         </p>
 
         <div className="flex flex-wrap items-center gap-4">
-          <a
+          <a /* @uxid frontend/src/auth/SignUp::SignUp.link */
             href="https://github.com/b1rdmania/legalise"
             target="_blank"
             rel="noreferrer"
@@ -28,7 +29,7 @@ export function SignUp() {
             </svg>
             Fork on GitHub
           </a>
-          <a
+          <a /* @uxid frontend/src/auth/SignUp::SignUp.link-2 */
             href="/guided-demo"
             className="border border-rule hover:border-ink text-ink px-4 py-2 hover:bg-wash transition-colors text-sm font-medium min-h-[44px] inline-flex items-center"
           >
@@ -45,7 +46,7 @@ export function SignUp() {
           </p>
           <p className="mt-2 text-prose">
             Interested in running it as a pilot?{" "}
-            <a
+            <a /* @uxid frontend/src/auth/SignUp::SignUp.link-3 */
               href="mailto:andrew@legalise.dev?subject=Legalise%20hosted%20pilot"
               className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
             >

@@ -80,6 +80,7 @@ function renderInlineParts(parts: DiffPart[]) {
   });
 }
 
+// @uxid frontend/src/modules/document_edit/VersionDiff::VersionDiff
 export function VersionDiff({
   before,
   after,
@@ -144,8 +145,8 @@ export function VersionDiff({
         </div>
       </div>
 
-      <details className="mt-4 border border-rule bg-paper">
-        <summary className="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">
+      <details /* @uxid frontend/src/modules/document_edit/VersionDiff::VersionDiff.details */ className="mt-4 border border-rule bg-paper">
+        <summary /* @uxid frontend/src/modules/document_edit/VersionDiff::VersionDiff.summary */ className="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">
           Inline redline
         </summary>
         <div className="max-h-[360px] overflow-auto border-t border-rule p-4 text-sm leading-7">

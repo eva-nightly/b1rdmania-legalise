@@ -15,6 +15,7 @@ import {
 } from "../../ui/primitives";
 import { CprGateBanner } from "../CprGateBanner";
 
+// @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab
 export function ChronologyTab({
   chron,
   slug,
@@ -96,7 +97,7 @@ export function ChronologyTab({
       </div>
 
       {chron.gate.required && !chron.gate.confirmed && (
-        <CprGateBanner count={chron.gate.tainted_event_count} onConfirm={onConfirmGate} />
+        <CprGateBanner /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab.cprgatebanner */ count={chron.gate.tainted_event_count} onConfirm={onConfirmGate} />
       )}
 
       {error && (
@@ -107,7 +108,7 @@ export function ChronologyTab({
 
       {live && (
         <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button
+          <button /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab.button */
             type="button"
             onClick={onBuild}
             disabled={building}
@@ -132,14 +133,14 @@ export function ChronologyTab({
       {chron.events.length > 0 && (
         <>
           <div className="flex gap-4 border-b border-rule h-10 items-center mb-4">
-            <ToggleButton active={!showSoF} onClick={() => setShowSoF(false)}>
+            <ToggleButton /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab.togglebutton */ active={!showSoF} onClick={() => setShowSoF(false)}>
               Full
             </ToggleButton>
-            <ToggleButton active={showSoF} onClick={() => setShowSoF(true)}>
+            <ToggleButton /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab.togglebutton-2 */ active={showSoF} onClick={() => setShowSoF(true)}>
               Statement of facts
             </ToggleButton>
           </div>
-          <ChronologyTable
+          <ChronologyTable /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTab.chronologytable */
             events={showSoF ? chron.statement_of_facts_variant : chron.events}
             pendingId={pendingId}
             onAccept={onAccept}
@@ -156,6 +157,7 @@ export function ChronologyTab({
   );
 }
 
+// @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTable
 function ChronologyTable({
   events,
   pendingId,
@@ -210,7 +212,7 @@ function ChronologyTable({
             <span className="z-10 flex flex-wrap items-center gap-2 truncate">
               {proposed ? (
                 <span className="flex items-center gap-2">
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTable.button */
                     type="button"
                     onClick={() => onAccept(e.id)}
                     disabled={rowPending}
@@ -219,7 +221,7 @@ function ChronologyTable({
                     {rowPending && <InlineSpinner />}
                     Accept
                   </button>
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/ChronologyTab::ChronologyTable.button-2 */
                     type="button"
                     onClick={() => onReject(e.id)}
                     disabled={rowPending}

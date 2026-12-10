@@ -45,6 +45,7 @@ function renderDiff(segments: DiffSegment[]) {
   });
 }
 
+// @uxid frontend/src/modules/document_edit/DiffRow::DiffRow
 export function DiffRow({
   edit,
   index,
@@ -84,14 +85,14 @@ export function DiffRow({
         )}
         {pending && onAccept && onReject && (
           <div className="ml-auto flex gap-1.5">
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/DiffRow::DiffRow.button */
               onClick={onAccept}
               disabled={busy}
               className="bg-ink text-paper px-2.5 py-1 text-[11px] hover:bg-black transition-colors disabled:opacity-40"
             >
               {busy ? "..." : "Accept"}
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/DiffRow::DiffRow.button-2 */
               onClick={onReject}
               disabled={busy}
               className="border border-rule px-2.5 py-1 text-[11px] hover:bg-wash transition-colors disabled:opacity-40"

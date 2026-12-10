@@ -27,12 +27,14 @@ export type RailItem = {
 
 export type RailPosture = { label: string; dot: string };
 
+// @uxid frontend/src/ui/SidebarView::SectionDivider
 function SectionDivider() {
   // Inset hairline that separates the rail's major zones. Aligned to the
   // nav content edge (mx-2 + px-3 = 20px), matching the eyebrow inset below.
   return <div className="mx-5 mt-4 border-t border-rule" aria-hidden="true" />;
 }
 
+// @uxid frontend/src/ui/SidebarView::SectionLabel
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <>
@@ -42,6 +44,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
   );
 }
 
+// @uxid frontend/src/ui/SidebarView::NavLink
 function NavLink({ item }: { item: RailItem }) {
   const interactive = Boolean(item.href || item.onSelect);
   const className =
@@ -70,14 +73,14 @@ function NavLink({ item }: { item: RailItem }) {
   );
   if (item.href) {
     return (
-      <a href={item.href} data-testid={item.testid} className={className} aria-current={item.active ? "page" : undefined}>
+      <a /* @uxid frontend/src/ui/SidebarView::NavLink.link */ href={item.href} data-testid={item.testid} className={className} aria-current={item.active ? "page" : undefined}>
         {inner}
       </a>
     );
   }
   if (item.onSelect) {
     return (
-      <button type="button" onClick={item.onSelect} data-testid={item.testid} className={"w-[calc(100%-1rem)] " + className} aria-current={item.active ? "page" : undefined}>
+      <button /* @uxid frontend/src/ui/SidebarView::NavLink.button */ type="button" onClick={item.onSelect} data-testid={item.testid} className={"w-[calc(100%-1rem)] " + className} aria-current={item.active ? "page" : undefined}>
         {inner}
       </button>
     );
@@ -91,6 +94,7 @@ function NavLink({ item }: { item: RailItem }) {
   );
 }
 
+// @uxid frontend/src/ui/SidebarView::UtilLink
 function UtilLink({ item }: { item: RailItem }) {
   const className =
     "flex-1 flex items-center justify-center gap-2 min-h-[40px] rounded-item text-sm text-prose hover:bg-panel-hover hover:text-ink transition-colors";
@@ -101,12 +105,13 @@ function UtilLink({ item }: { item: RailItem }) {
     </>
   );
   return item.href ? (
-    <a href={item.href} className={className}>{inner}</a>
+    <a /* @uxid frontend/src/ui/SidebarView::UtilLink.link */ href={item.href} className={className}>{inner}</a>
   ) : (
-    <button type="button" onClick={item.onSelect} className={className}>{inner}</button>
+    <button /* @uxid frontend/src/ui/SidebarView::UtilLink.button */ type="button" onClick={item.onSelect} className={className}>{inner}</button>
   );
 }
 
+// @uxid frontend/src/ui/SidebarView::SidebarView
 export function SidebarView({
   brandHref,
   newHref,
@@ -154,14 +159,14 @@ export function SidebarView({
   return (
     <>
       {open && (
-        <div
+        <div /* @uxid frontend/src/ui/SidebarView::SidebarView.div */
           className="fixed inset-0 z-40 bg-ink/20 transition-opacity duration-150 md:hidden"
           onClick={onClose}
           aria-hidden="true"
           data-testid="drawer-scrim"
         />
       )}
-      <aside
+      <aside /* @uxid frontend/src/ui/SidebarView::SidebarView.aside */
         ref={panelRef}
         className={
           "fixed inset-y-0 left-0 z-50 w-64 bg-panel flex flex-col transition-transform " +
@@ -176,7 +181,7 @@ export function SidebarView({
         {/* brand — links to app home when the caller wires a brandHref */}
         <div className="flex items-center px-4 h-[64px] border-b border-rule shrink-0">
           {brandHref ? (
-            <a href={brandHref} aria-label="Legalise" className="flex items-center gap-2.5 hover:opacity-70 transition-opacity">
+            <a /* @uxid frontend/src/ui/SidebarView::SidebarView.link */ href={brandHref} aria-label="Legalise" className="flex items-center gap-2.5 hover:opacity-70 transition-opacity">
               <BrandMark />
               <span className="font-redaction35 text-[26px] leading-none tracking-tight2 text-ink">Legalise.</span>
             </a>
@@ -192,11 +197,11 @@ export function SidebarView({
         {/* New CTA — top of rail */}
         {(newHref || onNew) && (
           newHref ? (
-            <a href={newHref} className="mx-3 mt-4 mb-2 flex items-center justify-center gap-2 min-h-[40px] rounded-item bg-ink text-paper text-[13px] font-medium hover:bg-black transition-colors">
+            <a /* @uxid frontend/src/ui/SidebarView::SidebarView.link-2 */ href={newHref} className="mx-3 mt-4 mb-2 flex items-center justify-center gap-2 min-h-[40px] rounded-item bg-ink text-paper text-[13px] font-medium hover:bg-black transition-colors">
               <PlusIcon /> New matter
             </a>
           ) : (
-            <button type="button" onClick={onNew} className="mx-3 mt-4 mb-2 flex items-center justify-center gap-2 min-h-[40px] rounded-item bg-ink text-paper text-[13px] font-medium hover:bg-black transition-colors">
+            <button /* @uxid frontend/src/ui/SidebarView::SidebarView.button */ type="button" onClick={onNew} className="mx-3 mt-4 mb-2 flex items-center justify-center gap-2 min-h-[40px] rounded-item bg-ink text-paper text-[13px] font-medium hover:bg-black transition-colors">
               <PlusIcon /> New matter
             </button>
           )
@@ -263,6 +268,7 @@ export function SidebarView({
   );
 }
 
+// @uxid frontend/src/ui/SidebarView::PlusIcon
 function PlusIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -272,6 +278,7 @@ function PlusIcon() {
 }
 
 // Shared rail icon set — keyed by nav key so both callers stay consistent.
+// @uxid frontend/src/ui/SidebarView::NavIcon
 export function NavIcon({ name }: { name: string }) {
   const c = {
     width: 16,

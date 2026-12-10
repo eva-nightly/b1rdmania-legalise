@@ -47,6 +47,7 @@ type Props = {
   onVersionRestored?: () => void | Promise<void>;
 };
 
+// @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline
 export function VersionTimeline({
   documentId,
   refreshKey = 0,
@@ -215,7 +216,7 @@ export function VersionTimeline({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {hasEditableText && onSelectVersion && (
-                    <button
+                    <button /* @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline.button */
                       type="button"
                       onClick={() => onSelectVersion(s.version.id)}
                       className="border border-rule px-3 py-2 text-xs font-semibold text-ink hover:border-ink"
@@ -225,7 +226,7 @@ export function VersionTimeline({
                   )}
                   {hasEditableText && (
                     <div className="grid gap-1">
-                      <a
+                      <a /* @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline.link */
                         href={documentVersionDocxUrl(documentId, s.version.id)}
                         className="border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-black"
                       >
@@ -241,7 +242,7 @@ export function VersionTimeline({
                   )}
                   {hasOriginal && (
                     <>
-                      <a
+                      <a /* @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline.link-2 */
                         href={documentVersionOriginalUrl(documentId, s.version.id)}
                         target="_blank"
                         rel="noreferrer"
@@ -249,7 +250,7 @@ export function VersionTimeline({
                       >
                         Open original
                       </a>
-                      <a
+                      <a /* @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline.link-3 */
                         href={documentVersionOriginalUrl(documentId, s.version.id, {
                           download: true,
                         })}
@@ -265,7 +266,7 @@ export function VersionTimeline({
                     </span>
                   )}
                   {canRestore && (
-                    <button
+                    <button /* @uxid frontend/src/modules/document_edit/VersionTimeline::VersionTimeline.button-2 */
                       type="button"
                       disabled={isLatest || restoringId === s.version.id}
                       onClick={() => void restore(s.version.id)}

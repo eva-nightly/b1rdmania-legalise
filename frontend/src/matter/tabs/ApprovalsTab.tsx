@@ -35,6 +35,7 @@ const STATE_LABEL: Record<string, string> = {
   overridden: "Overridden",
 };
 
+// @uxid frontend/src/matter/tabs/ApprovalsTab::ApprovalsTab
 export function ApprovalsTab({ slug }: { slug: string }) {
   const [q, setQ] = useState<Query>({ status: "loading" });
   const [openId, setOpenId] = useState<string | null>(null);
@@ -86,7 +87,7 @@ export function ApprovalsTab({ slug }: { slug: string }) {
           <SectionRule label="Pending" right={String(pending.length)} />
           <ul className="mt-1">
             {pending.map((r, i) => (
-              <ReviewRow
+              <ReviewRow /* @uxid frontend/src/matter/tabs/ApprovalsTab::ApprovalsTab.reviewrow */
                 key={r.id}
                 review={r}
                 index={i + 1}
@@ -108,7 +109,7 @@ export function ApprovalsTab({ slug }: { slug: string }) {
           <SectionRule label="Decided" right={String(decided.length)} />
           <ul className="mt-1">
             {decided.map((r, i) => (
-              <ReviewRow
+              <ReviewRow /* @uxid frontend/src/matter/tabs/ApprovalsTab::ApprovalsTab.reviewrow-2 */
                 key={r.id}
                 review={r}
                 index={i + 1}
@@ -125,6 +126,7 @@ export function ApprovalsTab({ slug }: { slug: string }) {
   );
 }
 
+// @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewRow
 function ReviewRow({
   review,
   index,
@@ -162,7 +164,7 @@ function ReviewRow({
           </span>
         }
       >
-        <button
+        <button /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewRow.button */
           type="button"
           onClick={onToggle}
           aria-expanded={open}
@@ -173,7 +175,7 @@ function ReviewRow({
       </LedgerLine>
       {open && (
         <div className="pb-4">
-          <ReviewScreen
+          <ReviewScreen /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewRow.reviewscreen */
             review={review}
             slug={slug}
             editable={isPending}
@@ -185,6 +187,7 @@ function ReviewRow({
   );
 }
 
+// @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen
 function ReviewScreen({
   review,
   slug,
@@ -264,7 +267,7 @@ function ReviewScreen({
         )}
       </dl>
 
-      <a
+      <a /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.link */
         href={auditHref}
         className="mt-3 inline-block text-xs text-muted underline underline-offset-4 hover:text-ink"
       >
@@ -273,9 +276,9 @@ function ReviewScreen({
 
       {editable && (
         <div className="mt-4">
-          <label className="block text-[10px] uppercase tracking-[0.18em] text-muted">
+          <label /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.label */ className="block text-[10px] uppercase tracking-[0.18em] text-muted">
             Note
-            <textarea
+            <textarea /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.textarea */
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={3}
@@ -285,7 +288,7 @@ function ReviewScreen({
           </label>
           {error && <p className="mt-2 text-sm text-seal">{error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
-            <button
+            <button /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.button */
               type="button"
               onClick={() => void act("approve")}
               disabled={busy !== null}
@@ -293,7 +296,7 @@ function ReviewScreen({
             >
               {busy === "approve" ? "Approving…" : "Approve"}
             </button>
-            <button
+            <button /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.button-2 */
               type="button"
               onClick={() => void act("request_changes")}
               disabled={busy !== null}
@@ -301,7 +304,7 @@ function ReviewScreen({
             >
               {busy === "request_changes" ? "Submitting…" : "Request changes"}
             </button>
-            <button
+            <button /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.button-3 */
               type="button"
               onClick={() => void act("reject")}
               disabled={busy !== null}
@@ -309,7 +312,7 @@ function ReviewScreen({
             >
               {busy === "reject" ? "Rejecting…" : "Reject"}
             </button>
-            <button
+            <button /* @uxid frontend/src/matter/tabs/ApprovalsTab::ReviewScreen.button-4 */
               type="button"
               onClick={() => void act("override")}
               disabled={busy !== null}

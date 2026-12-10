@@ -30,6 +30,7 @@ type ResolvedBanner = {
   textLength: number;
 };
 
+// @uxid frontend/src/modules/document_edit/TrackedChangesView::TrackedChangesView
 export function TrackedChangesView({ result, onResolved, onSavedVersion }: Props) {
   const [edits, setEdits] = useState<DocumentEditRead[]>(result.pending_edits);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -120,14 +121,14 @@ export function TrackedChangesView({ result, onResolved, onSavedVersion }: Props
         </div>
         {pendingCount > 0 && (
           <div className="flex gap-1.5">
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/TrackedChangesView::TrackedChangesView.button */
               onClick={() => handleBulk("accept")}
               disabled={bulkBusy !== null}
               className="bg-ink text-paper px-3 py-1 text-[11px] hover:bg-black transition-colors disabled:opacity-40"
             >
               {bulkBusy === "accept" ? "Accepting..." : "Accept all"}
             </button>
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/TrackedChangesView::TrackedChangesView.button-2 */
               onClick={() => handleBulk("reject")}
               disabled={bulkBusy !== null}
               className="border border-rule px-3 py-1 text-[11px] hover:bg-wash transition-colors disabled:opacity-40"
@@ -150,7 +151,7 @@ export function TrackedChangesView({ result, onResolved, onSavedVersion }: Props
             Version v{banner.version.version_number} saved · {banner.textLength} chars
           </span>
           {onSavedVersion && (
-            <button
+            <button /* @uxid frontend/src/modules/document_edit/TrackedChangesView::TrackedChangesView.button-3 */
               type="button"
               onClick={() => onSavedVersion(banner.version)}
               className="border border-ink bg-paper px-3 py-1.5 font-sans text-xs font-semibold text-ink hover:bg-ink hover:text-paper"
@@ -176,7 +177,7 @@ export function TrackedChangesView({ result, onResolved, onSavedVersion }: Props
       {edits.length > 0 && (
         <div className="space-y-3">
           {edits.map((e, i) => (
-            <DiffRow
+            <DiffRow /* @uxid frontend/src/modules/document_edit/TrackedChangesView::TrackedChangesView.diffrow */
               key={e.id}
               edit={e}
               index={i + 1}

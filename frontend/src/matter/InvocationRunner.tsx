@@ -62,6 +62,7 @@ interface Props {
   };
 }
 
+// @uxid frontend/src/matter/InvocationRunner::InvocationRunner
 export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Props) {
   const [state, setState] = useState<RunnerState>({ kind: "idle" });
   const [argsOpen, setArgsOpen] = useState(false);
@@ -121,7 +122,7 @@ export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Pr
   return (
     <div className="text-sm">
       <div className="flex items-center gap-2">
-        <button
+        <button /* @uxid frontend/src/matter/InvocationRunner::InvocationRunner.button */
           type="button"
           onClick={onRun}
           disabled={state.kind === "running" || readiness?.disabled}
@@ -130,7 +131,7 @@ export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Pr
         >
           {state.kind === "running" ? "Running…" : "Run"}
         </button>
-        <button
+        <button /* @uxid frontend/src/matter/InvocationRunner::InvocationRunner.button-2 */
           type="button"
           onClick={() => setArgsOpen((v) => !v)}
           className="text-xs text-muted hover:text-ink underline underline-offset-4"
@@ -151,7 +152,7 @@ export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Pr
           <p className="mt-1">{readiness.body}</p>
           {readiness.disabled && (
             <p className="mt-2">
-              <a
+              <a /* @uxid frontend/src/matter/InvocationRunner::InvocationRunner.link */
                 href="/settings/keys"
                 className="underline underline-offset-4 hover:text-ink"
               >
@@ -163,7 +164,7 @@ export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Pr
       )}
       {argsOpen && (
         <div className="mt-2">
-          <textarea
+          <textarea /* @uxid frontend/src/matter/InvocationRunner::InvocationRunner.textarea */
             value={argsJson}
             onChange={(e) => setArgsJson(e.target.value)}
             rows={4}
@@ -188,6 +189,7 @@ export function InvocationRunner({ slug, moduleId, capabilityId, readiness }: Pr
 // Result panel — pending / success / structured-error states.
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/matter/InvocationRunner::ResultPanel
 function ResultPanel({
   state,
   slug,
@@ -228,7 +230,7 @@ function ResultPanel({
           >
             See all signed outputs on this matter
           </Link>
-          <a
+          <a /* @uxid frontend/src/matter/InvocationRunner::ResultPanel.link */
             href={`/matters/${encodeURIComponent(slug)}/audit?invocation_id=${encodeURIComponent(r.invocation_id)}`}
             className="text-muted underline underline-offset-4 hover:text-ink"
           >
@@ -367,6 +369,7 @@ function ResultPanel({
   );
 }
 
+// @uxid frontend/src/matter/InvocationRunner::Banner
 function Banner({
   tone,
   title,

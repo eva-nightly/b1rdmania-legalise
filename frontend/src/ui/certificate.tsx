@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 
 /** Ruled section header — a schedule line: small caps left, count/right
  * counterpart in ink. */
+// @uxid frontend/src/ui/certificate::SectionRule
 export function SectionRule({
   label,
   right,
@@ -33,6 +34,7 @@ export function SectionRule({
 }
 
 /** Certificate card shell. `tone="seal"` for revoked/refused entries. */
+// @uxid frontend/src/ui/certificate::CertCard
 export function CertCard({
   children,
   tone = "ink",
@@ -56,6 +58,7 @@ export function CertCard({
 }
 
 /** Index eyebrow row: "SKILL 01" left, category/state right. */
+// @uxid frontend/src/ui/certificate::CertEyebrow
 export function CertEyebrow({
   left,
   right,
@@ -84,6 +87,7 @@ export function CertEyebrow({
 }
 
 /** Ledger label/value row inside a certificate dl. */
+// @uxid frontend/src/ui/certificate::LedgerRow
 export function LedgerRow({
   label,
   children,
@@ -104,6 +108,7 @@ export function LedgerRow({
 }
 
 /** Solid ink bands — what the entry may read/write, as material. */
+// @uxid frontend/src/ui/certificate::InkBands
 export function InkBands({
   label,
   values,
@@ -138,6 +143,7 @@ export function InkBands({
 }
 
 /** Numbered ledger line for list pages — the admission-scan rhythm. */
+// @uxid frontend/src/ui/certificate::LedgerLine
 export function LedgerLine({
   index,
   label,
@@ -178,6 +184,7 @@ export function LedgerLine({
 }
 
 /** Closing colophon — one institutional sentence, only where earned. */
+// @uxid frontend/src/ui/certificate::Colophon
 export function Colophon({ children }: { children: ReactNode }) {
   return (
     <p className="mt-14 border-t border-rule pt-3 text-[10px] uppercase tracking-track2 text-muted">

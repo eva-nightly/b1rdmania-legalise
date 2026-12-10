@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
  * heading and a bordered card. Quiet by design: no monument headline,
  * no seal — the registrar's desk, not the register itself.
  */
+// @uxid frontend/src/auth/AuthCard::AuthCard
 export function AuthCard({
   eyebrow,
   heading,
@@ -39,6 +40,7 @@ export function AuthCard({
 }
 
 /** Form field with a ledger-tier label (0.18em — the dl-label tier). */
+// @uxid frontend/src/auth/AuthCard::LedgerField
 export function LedgerField({
   label,
   hint,
@@ -51,7 +53,7 @@ export function LedgerField({
   children: ReactNode;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex flex-col gap-2">
+    <label /* @uxid frontend/src/auth/AuthCard::LedgerField.label */ htmlFor={htmlFor} className="flex flex-col gap-2">
       <span className="text-[10px] uppercase tracking-[0.18em] text-muted">
         {label}
         {hint && (

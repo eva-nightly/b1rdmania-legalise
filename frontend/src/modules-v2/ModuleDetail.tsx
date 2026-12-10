@@ -104,6 +104,7 @@ function capabilitiesOf(entry: V2ManifestEntry): CapabilityRow[] {
   });
 }
 
+// @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail
 export function ModuleDetail({ moduleId }: { moduleId: string }) {
   const auth = useAuth();
   const nav = useNavigate();
@@ -335,7 +336,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
             )}
             {sourceUrl && (
               <LedgerRow label="Source">
-                <a
+                <a /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.link */
                   href={sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
@@ -355,7 +356,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {isAdmin ? (
             <>
-              <button
+              <button /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.button */
                 type="button"
                 onClick={onInstall}
                 disabled={life.kind === "installing" || !entry.is_valid}
@@ -363,14 +364,14 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
               >
                 {life.kind === "installing" ? "Starting ceremony…" : "Add skill"}
               </button>
-              <button
+              <button /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.button-2 */
                 type="button"
                 onClick={() => setUpdateOpen((v) => !v)}
                 className="inline-flex items-center rounded-md border border-line px-4 py-2 hover:border-ink"
               >
                 Update
               </button>
-              <button
+              <button /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.button-3 */
                 type="button"
                 onClick={onRevoke}
                 disabled={life.kind === "revoking"}
@@ -397,7 +398,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
               expand on the added snapshot, a fresh trust ceremony
               starts. Otherwise the row updates in place.
             </p>
-            <textarea
+            <textarea /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.textarea */
               value={updateJson}
               onChange={(e) => setUpdateJson(e.target.value)}
               rows={8}
@@ -406,7 +407,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
               placeholder='{ "schema_version": "2.0.0", "id": "...", "version": "...", "publisher": "...", "visibility": "...", "runtime": "...", "entrypoint": {...}, "capabilities": [...] }'
             />
             <div className="mt-2 flex gap-2">
-              <button
+              <button /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.button-4 */
                 type="button"
                 onClick={onUpdate}
                 disabled={life.kind === "updating" || !updateJson.trim()}
@@ -414,7 +415,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
               >
                 {life.kind === "updating" ? "Submitting…" : "Submit update"}
               </button>
-              <button
+              <button /* @uxid frontend/src/modules-v2/ModuleDetail::ModuleDetail.button-5 */
                 type="button"
                 onClick={() => setUpdateOpen(false)}
                 className="inline-flex items-center rounded-md px-3 py-1.5 text-muted hover:text-ink"
@@ -476,6 +477,7 @@ export function ModuleDetail({ moduleId }: { moduleId: string }) {
   );
 }
 
+// @uxid frontend/src/modules-v2/ModuleDetail::CapabilityCard
 function CapabilityCard({ cap }: { cap: CapabilityRow }) {
   const reads = cap.reads ?? [];
   const writes = cap.writes ?? [];
@@ -516,6 +518,7 @@ function CapabilityCard({ cap }: { cap: CapabilityRow }) {
 // Plain-text reads/writes for the certificate. The shared InkBands
 // renders these as solid bars, which read as redacted — on this page
 // we show the real values as words.
+// @uxid frontend/src/modules-v2/ModuleDetail::CapText
 function CapText({ label, values }: { label: string; values: string[] }) {
   return (
     <div className="flex items-baseline gap-3">
@@ -533,6 +536,7 @@ function CapText({ label, values }: { label: string; values: string[] }) {
   );
 }
 
+// @uxid frontend/src/modules-v2/ModuleDetail::Access
 function Access({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
@@ -542,6 +546,7 @@ function Access({ label, items }: { label: string; items: string[] }) {
   );
 }
 
+// @uxid frontend/src/modules-v2/ModuleDetail::ManifestDisclosure
 function ManifestDisclosure({
   entry,
   installStatus,
@@ -560,7 +565,7 @@ function ManifestDisclosure({
 
   return (
     <section className="mt-10">
-      <button
+      <button /* @uxid frontend/src/modules-v2/ModuleDetail::ManifestDisclosure.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -613,7 +618,7 @@ function ManifestDisclosure({
                 Source
               </dt>
               <dd className="mt-0.5">
-                <a
+                <a /* @uxid frontend/src/modules-v2/ModuleDetail::ManifestDisclosure.link */
                   href={sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
@@ -630,6 +635,7 @@ function ManifestDisclosure({
   );
 }
 
+// @uxid frontend/src/modules-v2/ModuleDetail::Field
 function Field({
   label,
   value,

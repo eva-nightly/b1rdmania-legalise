@@ -47,6 +47,7 @@ function trustState(d: LawveDraftResult): string {
   return "Ready to sign";
 }
 
+// @uxid frontend/src/modules-v2/LawveImport::LawveImport
 export function LawveImport() {
   const [q, setQ] = useState<ListQuery>({ status: "loading" });
   const [search, setSearch] = useState("");
@@ -200,25 +201,25 @@ export function LawveImport() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr]">
           {/* List + filters */}
           <div>
-            <form
+            <form /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.form */
               onSubmit={(e) => {
                 e.preventDefault();
                 void openGithub();
               }}
               className="mb-4"
             >
-              <label className="text-[10px] uppercase tracking-[0.18em] text-muted">
+              <label /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.label */ className="text-[10px] uppercase tracking-[0.18em] text-muted">
                 From a GitHub repository
               </label>
               <div className="mt-1 flex gap-2">
-                <input
+                <input /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.input */
                   value={ghUrl}
                   onChange={(e) => setGhUrl(e.target.value)}
                   placeholder="https://github.com/owner/repo"
                   className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-sm"
                   data-testid="github-url"
                 />
-                <button
+                <button /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.button */
                   type="submit"
                   disabled={!ghUrl.trim() || selecting}
                   className="shrink-0 rounded-md border border-rule px-3 py-2 text-sm hover:border-ink disabled:opacity-50"
@@ -231,10 +232,10 @@ export function LawveImport() {
                 Needs a SKILL.md at the repo root (or pass a /tree/&lt;ref&gt;/&lt;path&gt; URL).
               </p>
             </form>
-            <label className="text-[10px] uppercase tracking-[0.18em] text-muted">
+            <label /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.label-2 */ className="text-[10px] uppercase tracking-[0.18em] text-muted">
               From the Lawve catalogue
             </label>
-            <input
+            <input /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.input-2 */
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name / description / author / licence"
@@ -242,23 +243,23 @@ export function LawveImport() {
               data-testid="lawve-search"
             />
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-              <select
+              <select /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.select */
                 value={licenseFilter}
                 onChange={(e) => setLicenseFilter(e.target.value)}
                 className="rounded-md border border-rule bg-paper px-2 py-1 text-ink"
                 data-testid="lawve-license-filter"
               >
-                <option value="">any licence</option>
+                <option /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.option */ value="">any licence</option>
                 {licenses.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+                  <option /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.option-2 */ key={l} value={l}>{l}</option>
                 ))}
               </select>
-              <label className="flex items-center gap-1 text-muted">
-                <input type="checkbox" checked={scriptsOnly} onChange={(e) => setScriptsOnly(e.target.checked)} />
+              <label /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.label-3 */ className="flex items-center gap-1 text-muted">
+                <input /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.checkbox */ type="checkbox" checked={scriptsOnly} onChange={(e) => setScriptsOnly(e.target.checked)} />
                 has scripts
               </label>
-              <label className="flex items-center gap-1 text-muted">
-                <input type="checkbox" checked={refsOnly} onChange={(e) => setRefsOnly(e.target.checked)} />
+              <label /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.label-4 */ className="flex items-center gap-1 text-muted">
+                <input /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.checkbox-2 */ type="checkbox" checked={refsOnly} onChange={(e) => setRefsOnly(e.target.checked)} />
                 has references
               </label>
               <span className="text-muted">{filtered.length} of {skills.length}</span>
@@ -286,7 +287,7 @@ export function LawveImport() {
                       n += 1;
                       return (
                         <li key={s.slug}>
-                          <button
+                          <button /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.button-2 */
                             type="button"
                             onClick={() => openSkill(s.slug)}
                             className={
@@ -356,7 +357,7 @@ export function LawveImport() {
                 </p>
                 <p className="mt-1 text-[11px] text-muted">
                   Source:{" "}
-                  <a
+                  <a /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.link */
                     href={selected.provenance.repo_url}
                     target="_blank"
                     rel="noreferrer"
@@ -374,8 +375,8 @@ export function LawveImport() {
                   </p>
                 )}
 
-                <details className="mt-3">
-                  <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
+                <details /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.details */ className="mt-3">
+                  <summary /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.summary */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
                     SKILL.md
                   </summary>
                   <pre className="mt-2 max-h-[30vh] overflow-auto rounded-md border border-rule bg-paper px-2 py-1 text-[11px] whitespace-pre-wrap">
@@ -383,7 +384,7 @@ export function LawveImport() {
                   </pre>
                 </details>
 
-                <button
+                <button /* @uxid frontend/src/modules-v2/LawveImport::LawveImport.button-3 */
                   type="button"
                   onClick={() => convert(selected.slug)}
                   disabled={drafting}
@@ -409,6 +410,7 @@ export function LawveImport() {
   );
 }
 
+// @uxid frontend/src/modules-v2/LawveImport::DraftReview
 function DraftReview({
   draft,
   slug,
@@ -508,10 +510,10 @@ function DraftReview({
         {manifestJson}
       </pre>
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={copy} className="rounded-md border border-rule px-3 py-1.5 text-xs hover:border-ink">
+        <button /* @uxid frontend/src/modules-v2/LawveImport::DraftReview.button */ type="button" onClick={copy} className="rounded-md border border-rule px-3 py-1.5 text-xs hover:border-ink">
           {copied ? "Copied" : "Copy manifest"}
         </button>
-        <button type="button" onClick={download} className="rounded-md border border-rule px-3 py-1.5 text-xs hover:border-ink">
+        <button /* @uxid frontend/src/modules-v2/LawveImport::DraftReview.button-2 */ type="button" onClick={download} className="rounded-md border border-rule px-3 py-1.5 text-xs hover:border-ink">
           Download manifest
         </button>
       </div>
@@ -527,7 +529,7 @@ function DraftReview({
         {draft.valid ? (
           isAdmin ? (
             <div className="mt-2">
-              <button
+              <button /* @uxid frontend/src/modules-v2/LawveImport::DraftReview.button-3 */
                 type="button"
                 onClick={install}
                 disabled={installing}
