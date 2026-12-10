@@ -19,6 +19,7 @@ type TrustReviewCardProps = {
   onViewProof: () => void;
 };
 
+// @uxid frontend/src/demo/TrustReviewCard::TrustReviewCard
 export function TrustReviewCard({ onViewProof }: TrustReviewCardProps) {
   return (
     <aside
@@ -42,7 +43,7 @@ export function TrustReviewCard({ onViewProof }: TrustReviewCardProps) {
         </li>
       </ul>
       <p className="mt-3">
-        <button
+        <button /* @uxid frontend/src/demo/TrustReviewCard::TrustReviewCard.button */
           type="button"
           onClick={onViewProof}
           className="inline-flex items-center rounded-md border border-rule px-3 py-1.5 text-xs hover:border-ink"

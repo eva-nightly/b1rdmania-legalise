@@ -26,6 +26,7 @@ type RunnerState =
   | { kind: "blocked"; title: string; body: string; detail?: string }
   | { kind: "error"; title: string; body: string; detail?: string };
 
+// @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner
 export function GenericSkillRunner({
   slug,
   skill,
@@ -146,9 +147,9 @@ export function GenericSkillRunner({
       </div>
 
       <div className="mt-3 grid gap-3 md:grid-cols-[1fr_1fr]">
-        <label className="block">
+        <label /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.label */ className="block">
           <span className="text-[11px] uppercase tracking-widest text-muted">Request</span>
-          <textarea
+          <textarea /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.textarea */
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={compact ? 2 : 3}
@@ -170,8 +171,8 @@ export function GenericSkillRunner({
           ) : needsDocument ? (
             <div className="mt-1 max-h-28 overflow-auto rounded-md border border-line">
               {availableDocs.map((doc) => (
-                <label key={doc.id} className="flex items-center gap-2 border-b border-line px-2 py-1.5 last:border-b-0">
-                  <input
+                <label /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.label-2 */ key={doc.id} className="flex items-center gap-2 border-b border-line px-2 py-1.5 last:border-b-0">
+                  <input /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.checkbox */
                     type="checkbox"
                     checked={selectedDocIds.has(doc.id)}
                     onChange={() => toggleDoc(doc.id)}
@@ -191,12 +192,12 @@ export function GenericSkillRunner({
       {skill.inputFields.length > 0 && (
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {skill.inputFields.map((field) => (
-            <label key={field.key} className="block">
+            <label /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.label-3 */ key={field.key} className="block">
               <span className="text-[11px] uppercase tracking-widest text-muted">
                 {field.label}{field.required ? " *" : ""}
               </span>
               {field.kind === "select" ? (
-                <select
+                <select /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.select */
                   value={fieldValues[field.key] ?? ""}
                   onChange={(e) =>
                     setFieldValues((prev) => ({
@@ -207,11 +208,11 @@ export function GenericSkillRunner({
                   className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm focus:border-ink focus:outline-hidden"
                 >
                   {field.options.map((option) => (
-                    <option key={option} value={option}>{option}</option>
+                    <option /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.option */ key={option} value={option}>{option}</option>
                   ))}
                 </select>
               ) : (
-                <input
+                <input /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.input */
                   value={fieldValues[field.key] ?? ""}
                   onChange={(e) =>
                     setFieldValues((prev) => ({
@@ -232,15 +233,15 @@ export function GenericSkillRunner({
         </div>
       )}
 
-      <details className="mt-3 text-xs text-muted">
-        <summary className="cursor-pointer hover:text-ink">Details</summary>
+      <details /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.details */ className="mt-3 text-xs text-muted">
+        <summary /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.summary */ className="cursor-pointer hover:text-ink">Details</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
           <Pair label="Reads" value={shortCapabilityList(skill.reads)} />
           <Pair label="Writes" value={shortCapabilityList(skill.writes)} />
           <Pair label="Signature" value={skill.signatureStatus} />
           <Pair label="Module" value={`${skill.moduleId} / ${skill.capabilityId}`} />
         </dl>
-        <button
+        <button /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.button */
           type="button"
           className="mt-3 underline underline-offset-4 hover:text-ink"
           onClick={() => setAdvancedOpen((v) => !v)}
@@ -248,7 +249,7 @@ export function GenericSkillRunner({
           {advancedOpen ? "Hide advanced args" : "Advanced args"}
         </button>
         {advancedOpen && (
-          <textarea
+          <textarea /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.textarea-2 */
             value={advancedJson}
             onChange={(e) => setAdvancedJson(e.target.value)}
             rows={3}
@@ -266,7 +267,7 @@ export function GenericSkillRunner({
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button
+        <button /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.button-2 */
           type="button"
           onClick={() => void onRun()}
           disabled={!canRun || state.kind === "running"}
@@ -284,7 +285,7 @@ export function GenericSkillRunner({
         </Link>
       </div>
 
-      <RunnerResult
+      <RunnerResult /* @uxid frontend/src/matter/GenericSkillRunner::GenericSkillRunner.runnerresult */
         state={state}
         slug={slug}
         onClose={onClose ?? (() => setState({ kind: "idle" }))}
@@ -293,6 +294,7 @@ export function GenericSkillRunner({
   );
 }
 
+// @uxid frontend/src/matter/GenericSkillRunner::RunnerResult
 function RunnerResult({
   state,
   slug,
@@ -372,7 +374,7 @@ function RunnerResult({
                   >
                     Open output
                   </Link>
-                  <a
+                  <a /* @uxid frontend/src/matter/GenericSkillRunner::RunnerResult.link */
                     href={`/matters/${encodeURIComponent(slug)}/audit?invocation_id=${encodeURIComponent(response.invocation_id)}`}
                     className="rounded-item border border-rule bg-paper px-3 py-2 font-semibold text-ink hover:border-ink"
                   >
@@ -382,7 +384,7 @@ function RunnerResult({
               </div>
             </section>
           ))}
-          <button
+          <button /* @uxid frontend/src/matter/GenericSkillRunner::RunnerResult.button */
             type="button"
             onClick={onClose}
             className="text-xs text-muted underline underline-offset-4 hover:text-ink"
@@ -419,6 +421,7 @@ export function artifactIdsFromResult(result: InvocationResponse["result"]): str
   return out;
 }
 
+// @uxid frontend/src/matter/GenericSkillRunner::Pair
 function Pair({ label, value }: { label: string; value: string }) {
   return (
     <div>
@@ -441,6 +444,7 @@ function defaultPromptFor(
     );
   }
   if (skill.reads.includes("document.body.read")) {
+    // @uxid frontend/src/matter/GenericSkillRunner::defaultPromptFor.prompt
     return "Run this skill on the selected document.";
   }
   return "Run this skill on the matter.";

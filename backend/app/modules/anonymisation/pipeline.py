@@ -181,6 +181,7 @@ async def _run_claude(
         text[: _MAX_CLAUDE_CHARS - 200]
         + "\n\n[... truncated for context window ...]"
     )
+    # @uxid backend/app/modules/anonymisation/pipeline::_run_claude.user_prompt
     user_prompt = (
         "Identify every personally identifying span in the following "
         "document body. Return the JSON envelope only.\n\n"

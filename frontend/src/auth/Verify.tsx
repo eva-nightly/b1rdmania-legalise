@@ -4,6 +4,7 @@ import { useAuth } from "./AuthProvider";
 import { AuthCard } from "./AuthCard";
 import { ErrorCallout, LoadingLine, primaryBtn } from "../ui/primitives";
 
+// @uxid frontend/src/auth/Verify::Verify
 export function Verify({ token }: { token: string | null }) {
   // Destructure refresh so the effect depends on a stable useCallback ref,
   // not the whole auth object (which changes identity on every refresh and
@@ -60,7 +61,7 @@ export function Verify({ token }: { token: string | null }) {
         heading="Email verified"
         intro="Your account is active. Open your workspace to get started."
       >
-        <a href="/matters" className={primaryBtn + " inline-block"}>
+        <a /* @uxid frontend/src/auth/Verify::Verify.link */ href="/matters" className={primaryBtn + " inline-block"}>
           Open workspace
         </a>
       </AuthCard>
@@ -71,7 +72,7 @@ export function Verify({ token }: { token: string | null }) {
     <AuthCard eyebrow="Before the registrar" heading="Verification failed">
       {error && <ErrorCallout message={error} />}
       <p className="text-sm text-muted mt-6">
-        <a href="/auth/verify-pending" className="hover:text-seal underline">
+        <a /* @uxid frontend/src/auth/Verify::Verify.link-2 */ href="/auth/verify-pending" className="hover:text-seal underline">
           Request a new link
         </a>
       </p>

@@ -1,3 +1,4 @@
+// @uxid examples/modules/example-tab/frontend/components/Hello::Hello
 export function Hello({ matterTitle }: { matterTitle: string }) {
   return (
     <div>

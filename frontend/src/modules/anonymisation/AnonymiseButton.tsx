@@ -18,6 +18,7 @@ type Props = {
   onResult?: (result: AnonymisationResult) => void;
 };
 
+// @uxid frontend/src/modules/anonymisation/AnonymiseButton::AnonymiseButton
 export function AnonymiseButton({ documentId, onResult }: Props) {
   const [existing, setExisting] = useState<AnonymisationResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -63,7 +64,7 @@ export function AnonymiseButton({ documentId, onResult }: Props) {
 
   return (
     <div style={{ display: "inline-flex", flexDirection: "column", gap: 4 }}>
-      <button
+      <button /* @uxid frontend/src/modules/anonymisation/AnonymiseButton::AnonymiseButton.button */
         type="button"
         onClick={handleClick}
         disabled={busy}
@@ -77,7 +78,7 @@ export function AnonymiseButton({ documentId, onResult }: Props) {
         {label}
       </button>
       {error && (
-        <span role="alert" style={{ color: "crimson", fontSize: 12 }}>
+        <span /* @uxid frontend/src/modules/anonymisation/AnonymiseButton::AnonymiseButton.span */ role="alert" style={{ color: "crimson", fontSize: 12 }}>
           {error}
         </span>
       )}

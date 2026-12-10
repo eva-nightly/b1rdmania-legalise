@@ -10,6 +10,7 @@ const GITHUB_REPO = "https://github.com/b1rdmania/legalise";
 
 type HealthResponse = { status: string; version: string; database: string; environment: string };
 
+// @uxid frontend/src/ui/Drawer::Drawer
 export function Drawer({
   route,
   navOpen,
@@ -120,13 +121,13 @@ export function Drawer({
 
   return (
     <>
-      <div
+      <div /* @uxid frontend/src/ui/Drawer::Drawer.div */
         onClick={close}
         className="md:hidden fixed inset-0 z-50 bg-ink/20 transition-opacity duration-150"
         aria-hidden="true"
         data-testid="drawer-scrim"
       />
-      <aside
+      <aside /* @uxid frontend/src/ui/Drawer::Drawer.aside */
         ref={panelRef}
         role="dialog"
         aria-modal="true"
@@ -136,7 +137,7 @@ export function Drawer({
         <FocusSentinel panelRef={panelRef} edge="start" />
         <div className="h-[64px] px-4 flex items-center justify-between border-b border-rule">
           <span className="font-bold text-lg tracking-tight2 text-ink">LEGALISE</span>
-          <button
+          <button /* @uxid frontend/src/ui/Drawer::Drawer.button */
             type="button"
             onClick={close}
             aria-label="Close menu"
@@ -158,7 +159,7 @@ export function Drawer({
 
         <nav className="flex flex-col py-2">
           {primary.map((item) => (
-            <DrawerItem
+            <DrawerItem /* @uxid frontend/src/ui/Drawer::Drawer.draweritem */
               key={(item.href ?? "btn") + item.label}
               item={item}
               tone="primary"
@@ -172,7 +173,7 @@ export function Drawer({
             <div className="my-2 border-t border-rule" />
             <nav className="flex flex-col py-2">
               {secondary.map((item) => (
-                <DrawerItem
+                <DrawerItem /* @uxid frontend/src/ui/Drawer::Drawer.draweritem-2 */
                   key={(item.href ?? "btn") + item.label}
                   item={item}
                   tone="secondary"
@@ -196,6 +197,7 @@ export function Drawer({
   );
 }
 
+// @uxid frontend/src/ui/Drawer::DrawerItem
 function DrawerItem({
   item,
   tone,
@@ -237,7 +239,7 @@ function DrawerItem({
 
   if (item.onClick) {
     return (
-      <button
+      <button /* @uxid frontend/src/ui/Drawer::DrawerItem.button */
         type="button"
         onClick={() => {
           item.onClick!();
@@ -249,7 +251,7 @@ function DrawerItem({
     );
   }
   return (
-    <a
+    <a /* @uxid frontend/src/ui/Drawer::DrawerItem.link */
       href={item.href}
       target={item.external ? "_blank" : undefined}
       rel={item.external ? "noreferrer" : undefined}

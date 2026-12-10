@@ -12,6 +12,7 @@ function formatType(raw: string): string {
     .join(" ");
 }
 
+// @uxid frontend/src/matter/MatterList::MatterList
 export function MatterList() {
   const [matters, setMatters] = useState<Matter[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function MatterList() {
              few hundred pixels away; two identical dark buttons on one
              screen fight for the same weight. Below md the rail is behind
              the drawer, so the header button stays. */
-          <a
+          <a /* @uxid frontend/src/matter/MatterList::MatterList.link */
             href="/matters/new"
             className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px] inline-flex items-center md:hidden"
           >
@@ -59,13 +60,13 @@ export function MatterList() {
             matters, add a model key in settings.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-5">
-            <a
+            <a /* @uxid frontend/src/matter/MatterList::MatterList.link-2 */
               href="/guided-demo"
               className="text-sm text-ink underline underline-offset-4 decoration-rule transition-colors hover:decoration-seal hover:text-seal"
             >
               Walk the demo
             </a>
-            <a
+            <a /* @uxid frontend/src/matter/MatterList::MatterList.link-3 */
               href="/settings/keys"
               className="text-sm text-muted underline underline-offset-4 decoration-rule transition-colors hover:decoration-seal hover:text-seal"
             >
@@ -82,7 +83,7 @@ export function MatterList() {
           title="No matters yet"
           body="You haven't created any matters yet. Create one to get started."
           action={
-            <a
+            <a /* @uxid frontend/src/matter/MatterList::MatterList.link-4 */
               href="/matters/new"
               className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px] inline-flex items-center"
             >
@@ -97,7 +98,7 @@ export function MatterList() {
           <SectionRule label="All matters" right={String(matters.length)} />
           <div className="mt-1">
             {matters.map((m, i) => (
-              <a
+              <a /* @uxid frontend/src/matter/MatterList::MatterList.link-5 */
                 key={m.id}
                 href={`/matters/${m.slug}`}
                 className="block transition-colors hover:bg-wash"

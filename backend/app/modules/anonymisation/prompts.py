@@ -14,6 +14,7 @@ from typing import Any
 from app.core.structured_output import StructuredOutputError, parse_model_json
 from app.modules.anonymisation.schemas import AnonymisationEnvelope
 
+# @uxid backend/app/modules/anonymisation/prompts::CLAUDE_ANON_SYSTEM_PROMPT
 CLAUDE_ANON_SYSTEM_PROMPT = """You are a UK legal-data anonymisation assistant.
 
 You will be given the extracted text of a single document from an employment

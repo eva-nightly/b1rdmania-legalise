@@ -117,6 +117,7 @@ function documentSourceHref(
   )}?${params.toString()}`;
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::ArtifactPreview
 export function ArtifactPreview({
   payload,
   kindHint,
@@ -162,6 +163,7 @@ export function ArtifactPreview({
   return <JsonFallback payload={payload} />;
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::MotionDraftView
 function MotionDraftView({ payload }: { payload: MotionDraftPayload }) {
   return (
     <div className="mt-3" data-testid="motion-draft-view">
@@ -186,6 +188,7 @@ function MotionDraftView({ payload }: { payload: MotionDraftPayload }) {
   );
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::EvidenceListView
 function EvidenceListView({ payload }: { payload: EvidenceListPayload }) {
   if (payload.evidence.length === 0) {
     return (
@@ -222,6 +225,7 @@ function EvidenceListView({ payload }: { payload: EvidenceListPayload }) {
   );
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::FindingsPackView
 function FindingsPackView({
   payload,
   matterSlug,
@@ -281,6 +285,7 @@ function FindingsPackView({
 // Source coverage + chips. Honest by construction: shows what was cited,
 // never claims the cited material proves anything. A quote that wasn't
 // located in the source body is flagged as a caution, not a failure.
+// @uxid frontend/src/matter/ArtifactPreview::SourceAnchorsBlock
 export function SourceAnchorsBlock({
   anchors,
   claims,
@@ -324,7 +329,7 @@ export function SourceAnchorsBlock({
           return (
             <li key={a.id} data-testid={`source-chip-${a.id}`}>
               {href ? (
-                <a
+                <a /* @uxid frontend/src/matter/ArtifactPreview::SourceAnchorsBlock.link */
                   href={href}
                   className="hover:text-ink"
                 >
@@ -353,7 +358,7 @@ export function SourceAnchorsBlock({
                 {href && (
                   <>
                     {" "}
-                    <a
+                    <a /* @uxid frontend/src/matter/ArtifactPreview::SourceAnchorsBlock.link-2 */
                       href={href}
                       className="underline underline-offset-4 hover:text-ink"
                     >
@@ -370,6 +375,7 @@ export function SourceAnchorsBlock({
   );
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::SkillResponseView
 function SkillResponseView({
   payload,
   matterSlug,
@@ -408,6 +414,7 @@ function SkillResponseView({
   );
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::SeverityBadge
 function SeverityBadge({ severity }: { severity?: string }) {
   if (!severity) return <span className="text-muted">—</span>;
   // Substrate vocabulary verbatim ("low" | "medium" | "high"); the
@@ -429,6 +436,7 @@ function SeverityBadge({ severity }: { severity?: string }) {
   );
 }
 
+// @uxid frontend/src/matter/ArtifactPreview::JsonFallback
 function JsonFallback({ payload }: { payload: unknown }) {
   return (
     <pre

@@ -24,12 +24,14 @@ from app.models import User
 router = APIRouter()
 
 
+# @uxid backend/app/api/usage::LimitEntry
 class LimitEntry(BaseModel):
     current: int
     max: int
     period: str  # "total" | "day"
 
 
+# @uxid backend/app/api/usage::UsageResponse
 class UsageResponse(BaseModel):
     matters: LimitEntry
     documents_per_matter: LimitEntry  # across all matters — max per matter
@@ -41,6 +43,7 @@ class UsageResponse(BaseModel):
     active_jobs: LimitEntry  # queued + running, point-in-time
 
 
+# @uxid backend/app/api/usage::_get_usage
 async def _get_usage(user: User, session: AsyncSession) -> UsageResponse:
     from app.models.assistant import AssistantMessage, ROLE_USER
     from app.models.audit import AuditEntry
@@ -172,6 +175,7 @@ async def _get_usage(user: User, session: AsyncSession) -> UsageResponse:
 
 
 @router.get("/me/usage", response_model=UsageResponse)
+# @uxid backend/app/api/usage::get_usage
 async def get_usage(
     session: AsyncSession = Depends(get_session),
     user: User = Depends(current_user),

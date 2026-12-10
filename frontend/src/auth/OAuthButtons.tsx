@@ -26,6 +26,7 @@ const OAUTH_ERROR_MESSAGES: Record<string, string> = {
  * ADR-012. Plain <a href> links: OAuth is a full-page browser redirect
  * (only the backend holds the provider client secret), not a fetch call.
  */
+// @uxid frontend/src/auth/OAuthButtons::OAuthButtons
 export function OAuthButtons() {
   const [providers, setProviders] = useState<OAuthProviders | null>(null);
   const [oauthError] = useState<string | null>(() =>
@@ -63,7 +64,7 @@ export function OAuthButtons() {
         <>
           <div className="flex flex-col gap-3">
             {enabled.map((p) => (
-              <a key={p.key} href={oauthAuthorizeUrl(p.key)} className={secondaryBtn}>
+              <a /* @uxid frontend/src/auth/OAuthButtons::OAuthButtons.link */ key={p.key} href={oauthAuthorizeUrl(p.key)} className={secondaryBtn}>
                 Continue with {p.label}
               </a>
             ))}

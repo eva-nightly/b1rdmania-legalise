@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { ProfileChip } from "./ProfileChip";
 import { MATTER_TAB_LABELS, type TabKey } from "../matter/tabs/types";
 
+// @uxid frontend/src/ui/TopBar::TopBar
 export function TopBar({
   route,
   navOpen,
@@ -37,7 +38,7 @@ export function TopBar({
       {isDetail && drawerMatter && (
         <header className="fixed inset-x-0 top-0 z-40 bg-paper border-b border-rule md:hidden">
           <div className="px-4 h-[64px] flex items-center justify-between">
-            <button
+            <button /* @uxid frontend/src/ui/TopBar::TopBar.button */
               type="button"
               onClick={() => setNavOpen(true)}
               className="flex items-center gap-2 text-ink min-h-[44px]"
@@ -69,7 +70,7 @@ export function TopBar({
         }
       >
         <div className="max-w-page mx-auto px-4 sm:px-6 h-[64px] sm:h-[80px] flex items-center justify-between">
-          <a href="/" className="flex items-center group outline-hidden" aria-label="Legalise">
+          <a /* @uxid frontend/src/ui/TopBar::TopBar.link */ href="/" className="flex items-center group outline-hidden" aria-label="Legalise">
             <img
               src="/legalise-wordmark.svg"
               alt="Legalise"
@@ -79,7 +80,7 @@ export function TopBar({
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-ink">
             {auth.user ? (
               <>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-2 */
                   href="/matters"
                   className={
                     "transition-colors " + (isList ? "text-ink font-semibold" : "text-ink hover:opacity-70")
@@ -87,7 +88,7 @@ export function TopBar({
                 >
                   Matters
                 </a>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-3 */
                   href="/skills"
                   className={
                     "transition-colors " + (isModules ? "text-ink font-semibold" : "text-ink hover:opacity-70")
@@ -95,7 +96,7 @@ export function TopBar({
                 >
                   Skills
                 </a>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-4 */
                   href="/settings/profile"
                   className={
                     "transition-colors " + (route.name === "settings" ? "text-ink font-semibold" : "text-ink hover:opacity-70")
@@ -104,7 +105,7 @@ export function TopBar({
                   Settings
                 </a>
                 {showAdminAnchor && (
-                  <a
+                  <a /* @uxid frontend/src/ui/TopBar::TopBar.link-5 */
                     href="/admin/users"
                     data-testid="admin-nav-anchor"
                     className={
@@ -115,7 +116,7 @@ export function TopBar({
                     Admin
                   </a>
                 )}
-                <ProfileChip
+                <ProfileChip /* @uxid frontend/src/ui/TopBar::TopBar.profilechip */
                   user={auth.user}
                   onSignOut={() => {
                     // "/" first, then signOut — the AppShell auth guard
@@ -129,7 +130,7 @@ export function TopBar({
               // The anonymous surface leads with the technical record:
               // Architecture · About · GitHub.
               <>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-6 */
                   href="/architecture"
                   className={
                     "transition-colors " +
@@ -140,7 +141,7 @@ export function TopBar({
                 >
                   Architecture
                 </a>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-7 */
                   href="/about"
                   className={
                     "transition-colors " +
@@ -151,7 +152,7 @@ export function TopBar({
                 >
                   About
                 </a>
-                <a
+                <a /* @uxid frontend/src/ui/TopBar::TopBar.link-8 */
                   href="https://github.com/b1rdmania/legalise"
                   target="_blank"
                   rel="noreferrer"
@@ -164,7 +165,7 @@ export function TopBar({
               </>
             )}
           </nav>
-          <button
+          <button /* @uxid frontend/src/ui/TopBar::TopBar.button-2 */
             type="button"
             onClick={() => setNavOpen(true)}
             aria-label="Open menu"

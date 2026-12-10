@@ -97,6 +97,7 @@ type Loadable<T> =
   | { state: "ready"; data: T }
   | { state: "error" };
 
+// @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab
 export function OverviewTab({
   matter,
   onMatterUpdated,
@@ -422,7 +423,7 @@ export function OverviewTab({
               </p>
             )}
           </div>
-          <button
+          <button /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.button */
             type="button"
             onClick={runVerify}
             disabled={verify.state === "running"}
@@ -509,8 +510,8 @@ export function OverviewTab({
       <div className="mt-6 rounded-card border border-rule bg-paper p-5">
         <div className="mb-3 flex items-baseline justify-between gap-4">
           <h2 className="text-xs uppercase tracking-widest text-muted">Matter settings</h2>
-          <details className="text-xs text-muted">
-            <summary className="cursor-pointer list-none hover:text-ink">
+          <details /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.details */ className="text-xs text-muted">
+            <summary /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.summary */ className="cursor-pointer list-none hover:text-ink">
               What's the difference?
             </summary>
             <p className="mt-2 max-w-md font-normal normal-case tracking-normal text-muted">
@@ -529,7 +530,7 @@ export function OverviewTab({
           </DescItem>
           <DescItem label="Model">
             {editingModel && models && models.length > 0 ? (
-              <select
+              <select /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.select */
                 autoFocus
                 disabled={savingModel}
                 defaultValue={modelId}
@@ -539,7 +540,7 @@ export function OverviewTab({
                 {models.map((m) => {
                   const needsKey = m.requires_key && !m.key_configured;
                   return (
-                    <option key={m.id} value={m.id} disabled={needsKey}>
+                    <option /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.option */ key={m.id} value={m.id} disabled={needsKey}>
                       {m.label}
                       {m.recommended ? " (recommended)" : ""}
                       {needsKey ? " (needs provider key — add in Settings)" : ""}
@@ -551,7 +552,7 @@ export function OverviewTab({
               <span className="inline-flex items-center gap-3">
                 <span>{modelLabel}</span>
                 {isOwner && models && models.length > 0 && (
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/OverviewTab::OverviewTab.button-2 */
                     type="button"
                     onClick={() => setEditingModel(true)}
                     className="hit text-xs text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"

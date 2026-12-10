@@ -103,9 +103,11 @@ const ACTION_TARGET: Partial<Record<SuggestedAction["type"], TabKey>> = {
 };
 
 const WORKFLOW_ACTION_PROMPT: Partial<Record<SuggestedAction["type"], string>> = {
+  // @uxid frontend/src/matter/tabs/AssistantTab::WORKFLOW_ACTION_PROMPT.anonymise_document
   anonymise_document: "Anonymise the selected document now.",
 };
 
+// @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab
 export function AssistantTab({
   matter,
   docs,
@@ -788,7 +790,7 @@ export function AssistantTab({
       data-testid="chat-led-workspace"
     >
       {showThreadRail && (
-        <ThreadRail
+        <ThreadRail /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.threadrail */
           threads={threads}
           activeThreadId={activeThreadId}
           disabled={pending}
@@ -804,7 +806,7 @@ export function AssistantTab({
           <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-muted">
             {docs !== null && docs.length > 0 ? (
               <span className="relative inline-flex">
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button */
                   type="button"
                   onClick={() => setDocsOpen((v) => !v)}
                   aria-expanded={docsOpen}
@@ -820,7 +822,7 @@ export function AssistantTab({
                     data-testid="chat-docs-popover"
                   >
                     {sortedDocs.length > 5 && (
-                      <input
+                      <input /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.input */
                         type="text"
                         value={docsFilter}
                         onChange={(e) => setDocsFilter(e.target.value)}
@@ -835,7 +837,7 @@ export function AssistantTab({
                         const chip = indexStatusChip(d.index_status);
                         return (
                           <li key={d.id}>
-                            <button
+                            <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-2 */
                               type="button"
                               role="menuitem"
                               onClick={() => {
@@ -866,7 +868,7 @@ export function AssistantTab({
                         </li>
                       )}
                     </ul>
-                    <button
+                    <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-3 */
                       type="button"
                       onClick={() => setDocsOpen(false)}
                       className="mt-3 tech-token text-[10px] text-muted hover:text-ink"
@@ -895,7 +897,7 @@ export function AssistantTab({
                     meta line — the hard stop stays with the send-time banner. */}
                 <span data-testid="chat-no-key-notice">
                   No {providerLabel(matter.required_provider)} key yet —{" "}
-                  <a
+                  <a /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.link */
                     href="/settings/keys"
                     className="hit underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
                   >
@@ -925,7 +927,7 @@ export function AssistantTab({
                   >
                     {posturePaused(matter.privilege_posture) ? "AI paused" : "AI active"}
                   </span>
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-4 */
                     type="button"
                     onClick={onTogglePause}
                     disabled={postureSubmitting}
@@ -948,7 +950,7 @@ export function AssistantTab({
             className="mb-4 flex items-center gap-2 border-b border-rule pb-3 md:hidden"
             data-testid="chat-thread-mobile"
           >
-            <select
+            <select /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.select */
               value={activeThreadId ?? "__new__"}
               onChange={(e) => {
                 const v = e.target.value;
@@ -958,14 +960,14 @@ export function AssistantTab({
               aria-label="Switch conversation"
               className="min-w-0 flex-1 rounded-item border border-rule bg-paper px-2.5 py-1.5 text-[13px] text-ink disabled:opacity-50"
             >
-              {activeThreadId === null && <option value="__new__">New chat</option>}
+              {activeThreadId === null && <option /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.option */ value="__new__">New chat</option>}
               {threads.map((t) => (
-                <option key={t.id} value={t.id}>
+                <option /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.option-2 */ key={t.id} value={t.id}>
                   {t.title ?? "Untitled chat"}
                 </option>
               ))}
             </select>
-            <button
+            <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-5 */
               type="button"
               onClick={startNewChat}
               disabled={pending || activeThreadId === null}
@@ -1007,7 +1009,7 @@ export function AssistantTab({
               grounded questions.
             </p>
             <div className="grid gap-2">
-              <button
+              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-6 */
                 type="button"
                 onClick={() => setTabAndHash("documents")}
                 className="group flex min-h-[44px] items-center justify-between gap-3 rounded-item border border-rule bg-paper px-3 text-left text-[14px] leading-5 text-ink transition-colors hover:border-ink hover:bg-paper-sunken"
@@ -1029,7 +1031,7 @@ export function AssistantTab({
             </p>
             <div className="grid gap-2">
             {suggestions.map((s) => (
-              <button
+              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-7 */
                 key={s}
                 type="button"
                 onClick={() => onSuggestion(s)}
@@ -1048,7 +1050,7 @@ export function AssistantTab({
           const note = m.role === "assistant" ? retrievalNotes.get(m.id) : undefined;
           return (
             <div key={m.id}>
-              <MessageBubble
+              <MessageBubble /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.messagebubble */
                 message={m}
                 docs={docs}
                 chronology={chronology}
@@ -1079,7 +1081,7 @@ export function AssistantTab({
                 }
               />
               {m.role === "assistant" && (
-                <AssistantSawPanel
+                <AssistantSawPanel /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.assistantsawpanel */
                   note={note}
                   sources={m.sources}
                   onSource={dispatchSource}
@@ -1089,7 +1091,7 @@ export function AssistantTab({
           );
         })}
         {activeRunnerSkill && (
-          <GenericSkillRunner
+          <GenericSkillRunner /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.genericskillrunner */
             slug={matter.slug}
             skill={activeRunnerSkill}
             documents={docs}
@@ -1167,13 +1169,13 @@ export function AssistantTab({
               {disabledPlaceholder ?? "Create an evaluation account to use the assistant on this matter."}
             </p>
             <div className="flex items-center gap-3">
-              <a
+              <a /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.link-2 */
                 href="/auth/signup"
                 className="bg-ink text-paper px-4 py-2 hover:bg-black transition-colors text-sm font-medium min-h-[40px] inline-flex items-center"
               >
                 Create account
               </a>
-              <a
+              <a /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.link-3 */
                 href="/auth/signin"
                 className="text-sm text-muted hover:text-seal transition-colors"
               >
@@ -1194,7 +1196,7 @@ export function AssistantTab({
               data-testid="chat-attached-document-context"
             >
               {attachedDocs.map((d) => (
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-8 */
                   key={d.id}
                   type="button"
                   onClick={() => removeDoc(d.id)}
@@ -1206,7 +1208,7 @@ export function AssistantTab({
                 </button>
               ))}
               {attachedDocs.length === 1 && (
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-9 */
                   type="button"
                   onClick={() => dispatchDocChip(attachedDocs[0].id)}
                   className="text-xs text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
@@ -1221,7 +1223,7 @@ export function AssistantTab({
               input surface. The shell carries the border and focus ring;
               the textarea sits transparent inside it. */}
           <div className="rounded-card border border-rule bg-paper transition-colors focus-within:border-ink">
-          <textarea
+          <textarea /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.textarea */
             ref={textareaRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -1238,7 +1240,7 @@ export function AssistantTab({
               {/* Single attach affordance: this control opens the picker
                   popover below. Label says exactly what it does so there
                   is only one obvious way to attach documents. */}
-              <button
+              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-10 */
                 type="button"
                 onClick={() => setAttachOpen((v) => !v)}
                 aria-expanded={attachOpen}
@@ -1248,7 +1250,7 @@ export function AssistantTab({
               >
                 Attach documents{selectedDocIds.size > 0 ? ` (${selectedDocIds.size})` : ""}
               </button>
-              <button
+              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-11 */
                 type="button"
                 onClick={() => setSkillsOpen((v) => !v)}
                 aria-expanded={skillsOpen}
@@ -1259,7 +1261,7 @@ export function AssistantTab({
                 Skills{runnableSkillCount > 0 ? ` (${runnableSkillCount})` : ""}
               </button>
               {skillsOpen && (
-                <div
+                <div /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.div */
                   role="menu"
                   aria-label="Skills enabled in this matter"
                   className="absolute bottom-full left-0 mb-2 rounded-item border border-rule bg-paper p-2 w-[300px] z-10"
@@ -1268,7 +1270,7 @@ export function AssistantTab({
                   {runnableSkillCount === 0 ? (
                     <p className="text-xs text-muted">
                       Nothing runnable here right now.{" "}
-                      <button
+                      <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-12 */
                         type="button"
                         onClick={() => {
                           setSkillsOpen(false);
@@ -1285,7 +1287,7 @@ export function AssistantTab({
                         <ul className="space-y-2">
                           {runnableModuleSkills.map((skill) => (
                             <li key={`${skill.moduleId}:${skill.capabilityId}`}>
-                              <button
+                              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-13 */
                                 type="button"
                                 role="menuitem"
                                 onClick={() => onPickRunnerSkill(skill)}
@@ -1311,7 +1313,7 @@ export function AssistantTab({
                     </div>
                   )}
                   {runnableSkillCount > 0 && (
-                    <button
+                    <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-14 */
                       type="button"
                       onClick={() => {
                         setSkillsOpen(false);
@@ -1322,7 +1324,7 @@ export function AssistantTab({
                       Add skill →
                     </button>
                   )}
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-15 */
                     type="button"
                     onClick={() => {
                       setSkillsOpen(false);
@@ -1342,7 +1344,7 @@ export function AssistantTab({
                   {/* Every matter document is attachable; the filter keeps
                       long lists workable without changing the popover shape. */}
                   {sortedDocs.length > 5 && (
-                    <input
+                    <input /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.input-2 */
                       type="text"
                       value={attachFilter}
                       onChange={(e) => setAttachFilter(e.target.value)}
@@ -1357,8 +1359,8 @@ export function AssistantTab({
                       const checked = selectedDocIds.has(d.id);
                       return (
                         <li key={d.id}>
-                          <label className="flex items-start gap-2 text-xs cursor-pointer">
-                            <input
+                          <label /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.label */ className="flex items-start gap-2 text-xs cursor-pointer">
+                            <input /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.checkbox */
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleDoc(d.id)}
@@ -1375,7 +1377,7 @@ export function AssistantTab({
                       </li>
                     )}
                   </ul>
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-16 */
                     type="button"
                     onClick={() => setAttachOpen(false)}
                     className="mt-3 tech-token text-[10px] text-muted hover:text-ink"
@@ -1393,7 +1395,7 @@ export function AssistantTab({
                 turns never stream, so they never show it. */}
             <div className="flex items-center gap-3">
               {streamActive ? (
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-17 */
                   type="button"
                   onClick={onStop}
                   data-testid="chat-composer-stop"
@@ -1402,7 +1404,7 @@ export function AssistantTab({
                   Stop
                 </button>
               ) : (
-                <button
+                <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.button-18 */
                   onClick={onSend}
                   disabled={pending || !input.trim()}
                   data-testid="chat-composer-send"
@@ -1419,7 +1421,7 @@ export function AssistantTab({
       </div>
 
       {workPane ? (
-        <AssistantWorkPane
+        <AssistantWorkPane /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.assistantworkpane */
           state={workPane}
           matter={matter}
           docs={docs}
@@ -1428,7 +1430,7 @@ export function AssistantTab({
           onOpenRecord={openRecord}
         />
       ) : showContextRail ? (
-        <MatterContextRail
+        <MatterContextRail /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantTab.mattercontextrail */
           docs={docs}
           recentDocs={recentDocs}
           runnableSkillCount={runnableSkillCount}
@@ -1497,6 +1499,7 @@ function groupThreadsByRecency(
 // project). "+ New chat" pinned to the top; conversations grouped by recency
 // below. Swiss/minimal, shares the chat rail tokens (rule/ink/seal/paper).
 // Hidden on narrow viewports and in demo / read-only shells.
+// @uxid frontend/src/matter/tabs/AssistantTab::ThreadRail
 function ThreadRail({
   threads,
   activeThreadId,
@@ -1518,7 +1521,7 @@ function ThreadRail({
       data-testid="chat-thread-rail"
       aria-label="Conversations in this matter"
     >
-      <button
+      <button /* @uxid frontend/src/matter/tabs/AssistantTab::ThreadRail.button */
         type="button"
         onClick={onNewChat}
         disabled={disabled || startingNew}
@@ -1547,7 +1550,7 @@ function ThreadRail({
               {group.threads.map((thread) => {
                 const active = thread.id === activeThreadId;
                 return (
-                  <button
+                  <button /* @uxid frontend/src/matter/tabs/AssistantTab::ThreadRail.button-2 */
                     key={thread.id}
                     type="button"
                     onClick={() => onSwitch(thread.id)}
@@ -1586,6 +1589,7 @@ type AssistantWorkPaneState = {
 // rows that stay click-through to the cited passage via onSource
 // (dispatchSource). Visible/obvious by default when sources exist;
 // collapsible when a reply cites many of them.
+// @uxid frontend/src/matter/tabs/AssistantTab::AssistantSawPanel
 function AssistantSawPanel({
   note,
   sources,
@@ -1616,7 +1620,7 @@ function AssistantSawPanel({
           {heading}
         </p>
         {hasSources && collapsible && (
-          <button
+          <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantSawPanel.button */
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -1638,7 +1642,7 @@ function AssistantSawPanel({
         <ul className="mt-2 space-y-2">
           {list.map((source, i) => (
             <li key={`${source.document_id}-${source.char_start}-${i}`}>
-              <button
+              <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantSawPanel.button-2 */
                 type="button"
                 onClick={() => onSource(source)}
                 className="group block w-full rounded-item border border-rule bg-paper px-2.5 py-2 text-left transition-colors hover:border-ink"
@@ -1770,6 +1774,7 @@ function citedDocuments(
   return out;
 }
 
+// @uxid frontend/src/matter/tabs/AssistantTab::AssistantWorkPane
 function AssistantWorkPane({
   state,
   matter,
@@ -1809,7 +1814,7 @@ function AssistantWorkPane({
               {title}
             </h2>
           </div>
-          <button
+          <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantWorkPane.button */
             type="button"
             onClick={onClose}
             className="rounded-item border border-rule bg-paper-sunken px-2 py-1 text-xs text-muted hover:border-ink hover:text-ink"
@@ -1828,7 +1833,7 @@ function AssistantWorkPane({
               </p>
             ) : (
               cited.map((doc) => (
-                <DocumentPaneCard
+                <DocumentPaneCard /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantWorkPane.documentpanecard */
                   key={doc.id}
                   doc={doc}
                   primaryLabel="Preview"
@@ -1850,7 +1855,7 @@ function AssistantWorkPane({
               </p>
             ) : (
               cited.map((doc) => (
-                <DocumentPaneCard
+                <DocumentPaneCard /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantWorkPane.documentpanecard-2 */
                   key={doc.id}
                   doc={doc}
                   primaryLabel="Open versions"
@@ -1869,7 +1874,7 @@ function AssistantWorkPane({
               This answer was saved in the thread. Activity shows the assistant
               call, file context, model, posture, and any later output events.
             </p>
-            <button
+            <button /* @uxid frontend/src/matter/tabs/AssistantTab::AssistantWorkPane.button-2 */
               type="button"
               onClick={onOpenRecord}
               className="inline-flex min-h-[40px] items-center rounded-md border border-ink bg-ink px-3 text-sm font-medium text-paper hover:bg-black"
@@ -1895,6 +1900,7 @@ function AssistantWorkPane({
   );
 }
 
+// @uxid frontend/src/matter/tabs/AssistantTab::DocumentPaneCard
 function DocumentPaneCard({
   doc,
   primaryLabel,
@@ -1915,7 +1921,7 @@ function DocumentPaneCard({
         {doc.tag || "untagged"} · {doc.mime_type}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button
+        <button /* @uxid frontend/src/matter/tabs/AssistantTab::DocumentPaneCard.button */
           type="button"
           onClick={onPrimary}
           className="rounded-md border border-rule bg-paper px-3 py-1.5 text-xs font-medium text-ink hover:border-ink"
@@ -1923,7 +1929,7 @@ function DocumentPaneCard({
           {primaryLabel}
         </button>
         {secondaryHref && secondaryLabel && (
-          <a
+          <a /* @uxid frontend/src/matter/tabs/AssistantTab::DocumentPaneCard.link */
             href={secondaryHref}
             className="rounded-md border border-rule bg-paper px-3 py-1.5 text-xs font-medium text-ink hover:border-ink"
           >
@@ -1935,6 +1941,7 @@ function DocumentPaneCard({
   );
 }
 
+// @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail
 function MatterContextRail({
   docs,
   recentDocs,
@@ -1960,7 +1967,7 @@ function MatterContextRail({
 }) {
   return (
     <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start" data-testid="matter-context-rail">
-      <RailPanel
+      <RailPanel /* @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail.railpanel */
         eyebrow="Documents"
         actionLabel="Open"
         onAction={onOpenDocuments}
@@ -1986,7 +1993,7 @@ function MatterContextRail({
         )}
       </RailPanel>
 
-      <RailPanel eyebrow="Skills" actionLabel="Manage" onAction={onOpenSkills}>
+      <RailPanel /* @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail.railpanel-2 */ eyebrow="Skills" actionLabel="Manage" onAction={onOpenSkills}>
         <p className="text-sm font-medium text-ink">
           {runnableSkillCount} runnable
         </p>
@@ -2003,19 +2010,19 @@ function MatterContextRail({
         )}
       </RailPanel>
 
-      <RailPanel eyebrow="Activity" actionLabel="Open" onAction={onOpenRecord}>
+      <RailPanel /* @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail.railpanel-3 */ eyebrow="Activity" actionLabel="Open" onAction={onOpenRecord}>
         <p className="text-sm text-muted">
           Skill runs, saved outputs, and exports are visible from the matter activity.
         </p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs">
-          <button
+          <button /* @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail.button */
             type="button"
             onClick={onOpenOutputs}
             className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
             Outputs
           </button>
-          <button
+          <button /* @uxid frontend/src/matter/tabs/AssistantTab::MatterContextRail.button-2 */
             type="button"
             onClick={onOpenPack}
             className="underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
@@ -2028,6 +2035,7 @@ function MatterContextRail({
   );
 }
 
+// @uxid frontend/src/matter/tabs/AssistantTab::RailPanel
 function RailPanel({
   eyebrow,
   actionLabel,
@@ -2045,7 +2053,7 @@ function RailPanel({
     <section className="rounded-card border border-rule bg-paper p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] uppercase tracking-widest text-muted">{eyebrow}</p>
-        <button
+        <button /* @uxid frontend/src/matter/tabs/AssistantTab::RailPanel.button */
           type="button"
           onClick={onAction}
           data-testid={actionTestId}

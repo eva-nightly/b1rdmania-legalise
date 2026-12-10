@@ -1,9 +1,10 @@
+// @uxid frontend/src/ui/Footer::Footer
 export function Footer() {
   return (
     <footer className="mt-32 pt-12 border-t border-rule flex flex-wrap gap-y-4 justify-between items-center text-xs text-muted uppercase tracking-track2">
       <span>© 2026 Legalise</span>
       <div className="flex gap-6">
-        <a
+        <a /* @uxid frontend/src/ui/Footer::Footer.link */
           href="https://github.com/b1rdmania/legalise"
           target="_blank"
           rel="noreferrer"
@@ -11,7 +12,7 @@ export function Footer() {
         >
           View on GitHub
         </a>
-        <a href="mailto:andrew@legalise.dev" className="hit hover:text-ink">
+        <a /* @uxid frontend/src/ui/Footer::Footer.link-2 */ href="mailto:andrew@legalise.dev" className="hit hover:text-ink">
           Email
         </a>
       </div>

@@ -45,9 +45,10 @@ const SRC = {
 };
 
 /** An inline "read the code" link, monospace, set next to the claim. */
+// @uxid frontend/src/landing/Architecture::Src
 function Src({ file, children }: { file: string; children: React.ReactNode }) {
   return (
-    <a
+    <a /* @uxid frontend/src/landing/Architecture::Src.link */
       href={file}
       target="_blank"
       rel="noreferrer"
@@ -59,6 +60,7 @@ function Src({ file, children }: { file: string; children: React.ReactNode }) {
 }
 
 /** A cluster of source links under a section. */
+// @uxid frontend/src/landing/Architecture::SourceRow
 function SourceRow({ items }: { items: { label: string; file: string }[] }) {
   return (
     <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule/50 pt-4">
@@ -177,6 +179,7 @@ const CITATIONS: { label: string; href: string }[] = [
 ];
 
 /** The matter spine: six stations over one record rail. */
+// @uxid frontend/src/landing/Architecture::SpineDiagram
 function SpineDiagram() {
   const stations = [
     "DOCUMENTS",
@@ -194,7 +197,7 @@ function SpineDiagram() {
   const gap = (W - stations.length * boxW) / (stations.length - 1);
   return (
     <figure className="mt-8 max-w-3xl overflow-x-auto border border-rule bg-paper p-4">
-      <svg viewBox={`0 0 ${W} 170`} role="img" aria-label="The matter spine: documents, matter, gate, model, output, and sign-off, each writing to one hash-chained record" className="block w-full min-w-[720px]">
+      <svg /* @uxid frontend/src/landing/Architecture::SpineDiagram.svg */ viewBox={`0 0 ${W} 170`} role="img" aria-label="The matter spine: documents, matter, gate, model, output, and sign-off, each writing to one hash-chained record" className="block w-full min-w-[720px]">
         {stations.map((label, i) => {
           const x = i * (boxW + gap);
           const cx = x + boxW / 2;
@@ -276,6 +279,7 @@ function SpineDiagram() {
 
 /** The request path drawn as nodes top to bottom, with the check each node
  * runs written beside it and the refusal branch marked. */
+// @uxid frontend/src/landing/Architecture::RequestPathDiagram
 function RequestPathDiagram() {
   const W = 720;
   const boxW = 300;
@@ -305,7 +309,7 @@ function RequestPathDiagram() {
 
   return (
     <figure className="mt-8 max-w-3xl overflow-x-auto border border-rule bg-paper p-4">
-      <svg
+      <svg /* @uxid frontend/src/landing/Architecture::RequestPathDiagram.svg */
         viewBox={`0 0 ${W} ${totalH}`}
         role="img"
         aria-label="The request path: an authenticated request runs through matter ownership, the privilege gate (which can refuse), the inference gateway, a provider, a draft, human sign-off, and finally the hash-chained record"
@@ -392,6 +396,7 @@ function RequestPathDiagram() {
 
 /** The inference gateway drawn from the inside: many callers, one box, the
  * key decrypted at the last moment, one wire out to a provider. */
+// @uxid frontend/src/landing/Architecture::GatewayDiagram
 function GatewayDiagram() {
   const W = 720;
   const H = 320;
@@ -409,7 +414,7 @@ function GatewayDiagram() {
 
   return (
     <figure className="mt-8 max-w-3xl overflow-x-auto border border-rule bg-paper p-4">
-      <svg
+      <svg /* @uxid frontend/src/landing/Architecture::GatewayDiagram.svg */
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label="The inference gateway: every caller funnels into one gateway component, which reads the privilege posture, decrypts the user's key at call time, and is the only component that talks to a model provider"
@@ -492,6 +497,7 @@ function GatewayDiagram() {
   );
 }
 
+// @uxid frontend/src/landing/Architecture::AuditChainDiagram
 function AuditChainDiagram() {
   const rows = [
     { action: "model.call", hash: "9f2a…" },
@@ -508,7 +514,7 @@ function AuditChainDiagram() {
   const headX = rows.length * (boxW + gap);
   return (
     <figure className="mt-8 max-w-3xl overflow-x-auto border border-rule bg-paper p-4">
-      <svg
+      <svg /* @uxid frontend/src/landing/Architecture::AuditChainDiagram.svg */
         viewBox={`0 0 ${W} 150`}
         role="img"
         aria-label="The audit chain: each entry carries the hash of the entry before it, up to a head hash that fingerprints the whole matter"
@@ -564,6 +570,7 @@ function AuditChainDiagram() {
   );
 }
 
+// @uxid frontend/src/landing/Architecture::StatusTag
 function StatusTag({ status }: { status: "shipped" | "deferred" | "accepted" }) {
   const isShipped = status === "shipped";
   return (
@@ -578,6 +585,7 @@ function StatusTag({ status }: { status: "shipped" | "deferred" | "accepted" }) 
 }
 
 /** A plain section heading with a scroll anchor. */
+// @uxid frontend/src/landing/Architecture::H2
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <h2
@@ -589,6 +597,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
+// @uxid frontend/src/landing/Architecture::H3
 function H3({ children }: { children: React.ReactNode }) {
   return (
     <h3 className="mt-8 text-lg font-semibold tracking-tight2 text-ink">
@@ -597,6 +606,7 @@ function H3({ children }: { children: React.ReactNode }) {
   );
 }
 
+// @uxid frontend/src/landing/Architecture::P
 function P({ children }: { children: React.ReactNode }) {
   return (
     <p className="mt-5 max-w-3xl text-base leading-relaxed text-prose">
@@ -605,6 +615,7 @@ function P({ children }: { children: React.ReactNode }) {
   );
 }
 
+// @uxid frontend/src/landing/Architecture::Architecture
 export function Architecture() {
   return (
     <div className="max-w-page mx-auto">
@@ -625,7 +636,7 @@ export function Architecture() {
             Evaluation release for England and Wales. External anchoring is not
             built.
           </p>
-          <a
+          <a /* @uxid frontend/src/landing/Architecture::Architecture.link */
             href={REPO}
             target="_blank"
             rel="noreferrer"
@@ -668,7 +679,7 @@ export function Architecture() {
         />
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
           {CITATIONS.map((c) => (
-            <a
+            <a /* @uxid frontend/src/landing/Architecture::Architecture.link-2 */
               key={c.label}
               href={c.href}
               target="_blank"
@@ -956,7 +967,7 @@ unbroken from sequence 1.`}
           One deployment is one workspace. Multi-tenancy, organisation
           accounts, SSO, MFA, a publisher web of trust, SOC 2, and ISO 27001
           certification are not shipped. The full boundary is maintained in{" "}
-          <a
+          <a /* @uxid frontend/src/landing/Architecture::Architecture.link-3 */
             href={`${BLOB}/docs/LIMITATIONS.md`}
             target="_blank"
             rel="noreferrer"
@@ -974,7 +985,7 @@ unbroken from sequence 1.`}
         </P>
         <P>
           If a claim is wrong or a control can be broken, open an issue in the{" "}
-          <a
+          <a /* @uxid frontend/src/landing/Architecture::Architecture.link-4 */
             href={`${REPO}/issues`}
             target="_blank"
             rel="noreferrer"

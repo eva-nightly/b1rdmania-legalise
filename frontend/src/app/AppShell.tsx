@@ -47,6 +47,7 @@ type HealthResponse = {
   environment: string;
 };
 
+// @uxid frontend/src/app/AppShell::AppShell
 export function AppShell() {
   // DrawerProvider has to wrap the entire shell so MatterDetail (inside
   // <Outlet />) and TopBar / Drawer (siblings of <Outlet />) all see the
@@ -58,6 +59,7 @@ export function AppShell() {
   );
 }
 
+// @uxid frontend/src/app/AppShell::AppShellInner
 function AppShellInner() {
   const route = useRoute();
   const auth = useAuth();
@@ -136,7 +138,7 @@ function AppShellInner() {
     // panel with a gap. Mobile keeps the off-canvas drawer + a slim top bar.
     return (
       <div className="min-h-screen md:h-screen bg-canvas text-ink md:flex md:gap-3 md:p-3 md:overflow-hidden">
-        <Sidebar
+        <Sidebar /* @uxid frontend/src/app/AppShell::AppShellInner.sidebar */
           route={route}
           matter={drawer.drawerMatter}
           matterTab={drawer.drawerTab}
@@ -145,7 +147,7 @@ function AppShellInner() {
         />
         {/* mobile top bar: just a menu button to open the sidebar drawer */}
         <div className="md:hidden sticky top-0 z-30 flex items-center h-[56px] px-4 bg-canvas border-b border-rule">
-          <button
+          <button /* @uxid frontend/src/app/AppShell::AppShellInner.button */
             type="button"
             onClick={() => setNavOpen(true)}
             aria-label="Open menu"

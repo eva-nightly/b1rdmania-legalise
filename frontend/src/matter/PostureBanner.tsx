@@ -64,6 +64,7 @@ function roleDisplayWord(role: string): string {
   return ROLE_DISPLAY_WORDS[role] ?? role.replace(/_/g, " ");
 }
 
+// @uxid frontend/src/matter/PostureBanner::PostureBanner
 export function PostureBanner({
   posture,
   user,
@@ -85,7 +86,7 @@ export function PostureBanner({
           AI is paused on this matter. No skills can run regardless of role.
         </p>
         {adminCanChange && (
-          <ChangePostureControl
+          <ChangePostureControl /* @uxid frontend/src/matter/PostureBanner::PostureBanner.changeposturecontrol */
             current={posture}
             onChange={onChangePosture!}
           />
@@ -113,7 +114,7 @@ export function PostureBanner({
           {user && <> Your role: {roleDisplayWord(user.role)}.</>}
         </p>
         {adminCanChange && (
-          <ChangePostureControl
+          <ChangePostureControl /* @uxid frontend/src/matter/PostureBanner::PostureBanner.changeposturecontrol-2 */
             current={posture}
             onChange={onChangePosture!}
           />
@@ -144,6 +145,7 @@ export function PostureBanner({
 // callback. One action: paused matters resume to B_mixed; anything
 // else pauses to C_paused. Banner re-renders against the new posture
 // once the parent refetches the matter.
+// @uxid frontend/src/matter/PostureBanner::ChangePostureControl
 function ChangePostureControl({
   current,
   onChange,
@@ -172,7 +174,7 @@ function ChangePostureControl({
 
   return (
     <div className="mt-3 flex flex-wrap items-end gap-2" data-testid="change-posture-control">
-      <button
+      <button /* @uxid frontend/src/matter/PostureBanner::ChangePostureControl.button */
         type="button"
         data-testid="change-posture-submit"
         onClick={onSubmit}
@@ -190,6 +192,7 @@ function ChangePostureControl({
   );
 }
 
+// @uxid frontend/src/matter/PostureBanner::BannerShell
 function BannerShell({
   tone,
   badge,

@@ -29,6 +29,7 @@ import { AuditTab } from "./tabs/AuditTab";
 import { ApprovalsTab } from "./tabs/ApprovalsTab";
 import { AssistantTab } from "./tabs/AssistantTab";
 
+// @uxid frontend/src/matter/MatterDetail::MatterDetail
 export function MatterDetail({ slug }: { slug: string }) {
   // drawer state is now in a context. Pre-A0 callers
   // passed onMatterLoaded / onTabChange as props from App.tsx; with
@@ -134,7 +135,7 @@ export function MatterDetail({ slug }: { slug: string }) {
     return (
       <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-10 py-12">
         <p className="mb-6">
-          <a
+          <a /* @uxid frontend/src/matter/MatterDetail::MatterDetail.link */
             href="/matters"
             className="text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
@@ -179,7 +180,7 @@ export function MatterDetail({ slug }: { slug: string }) {
             </div>
           )}
           {matter && (
-            <PostureBanner
+            <PostureBanner /* @uxid frontend/src/matter/MatterDetail::MatterDetail.posturebanner */
               posture={matter.privilege_posture}
               user={auth.user}
               firmRoleGatesEnabled={firmRoleGates}
@@ -187,7 +188,7 @@ export function MatterDetail({ slug }: { slug: string }) {
             />
           )}
           {tab === "overview" && (
-            <OverviewTab
+            <OverviewTab /* @uxid frontend/src/matter/MatterDetail::MatterDetail.overviewtab */
               matter={matter}
               onMatterUpdated={(m) => {
                 setMatter(m);
@@ -196,7 +197,7 @@ export function MatterDetail({ slug }: { slug: string }) {
             />
           )}
           {tab === "assistant" && (
-            <AssistantTab
+            <AssistantTab /* @uxid frontend/src/matter/MatterDetail::MatterDetail.assistanttab */
               matter={matter}
               docs={docs}
               chronology={chron?.events ?? []}
@@ -207,10 +208,10 @@ export function MatterDetail({ slug }: { slug: string }) {
             />
           )}
           {tab === "documents" && (
-            <DocumentsTab slug={slug} docs={docs} onUpload={onUpload} onReload={load} />
+            <DocumentsTab /* @uxid frontend/src/matter/MatterDetail::MatterDetail.documentstab */ slug={slug} docs={docs} onUpload={onUpload} onReload={load} />
           )}
           {tab === "chronology" && (
-            <ChronologyTab
+            <ChronologyTab /* @uxid frontend/src/matter/MatterDetail::MatterDetail.chronologytab */
               chron={chron}
               slug={slug}
               showSoF={showSoF}
@@ -255,6 +256,7 @@ export function MatterDetail({ slug }: { slug: string }) {
 // (divider + seal colour). Export / Close / Delete all land on the
 // existing /lifecycle page (route unchanged); Permissions opens the
 // in-shell permissions surface.
+// @uxid frontend/src/matter/MatterDetail::MatterActionsMenu
 function MatterActionsMenu({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -276,7 +278,7 @@ function MatterActionsMenu({ slug }: { slug: string }) {
 
   return (
     <div className="relative" data-matter-actions>
-      <button
+      <button /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
@@ -289,21 +291,21 @@ function MatterActionsMenu({ slug }: { slug: string }) {
         </svg>
       </button>
       {open && (
-        <div
+        <div /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.div */
           role="menu"
           className="absolute right-0 top-full mt-1 w-56 bg-paper border border-rule rounded-item shadow-panel overflow-hidden z-20"
         >
-          <a href={lifecycle} role="menuitem" className={itemCls}>
+          <a /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.link */ href={lifecycle} role="menuitem" className={itemCls}>
             Export
           </a>
-          <a href={lifecycle} role="menuitem" className={itemCls}>
+          <a /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.link-2 */ href={lifecycle} role="menuitem" className={itemCls}>
             Close &amp; archive
           </a>
-          <a href={`/matters/${slug}/permissions`} role="menuitem" className={itemCls}>
+          <a /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.link-3 */ href={`/matters/${slug}/permissions`} role="menuitem" className={itemCls}>
             Permissions
           </a>
           <div className="border-t border-rule" />
-          <a
+          <a /* @uxid frontend/src/matter/MatterDetail::MatterActionsMenu.link-4 */
             href={lifecycle}
             role="menuitem"
             className="block px-3 py-2 text-sm text-seal hover:bg-panel-hover"

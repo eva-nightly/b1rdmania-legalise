@@ -18,6 +18,7 @@ import { router } from "../router";
 const DEMO_SLUG = "khan-v-acme-trading-2026";
 export const DEMO_HREF_AUTHED = `/matters/${DEMO_SLUG}`;
 
+// @uxid frontend/src/app/App::App
 export default function App() {
   return (
     <AuthProvider>

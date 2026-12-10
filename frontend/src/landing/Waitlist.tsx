@@ -1,3 +1,4 @@
+// @uxid frontend/src/landing/Waitlist::Waitlist
 export function Waitlist() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
@@ -20,13 +21,13 @@ export function Waitlist() {
           key.
         </p>
         <div className="flex flex-wrap items-center gap-4">
-          <a
+          <a /* @uxid frontend/src/landing/Waitlist::Waitlist.link */
             href="/guided-demo"
             className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px] inline-flex items-center"
           >
             Walk the demo
           </a>
-          <a
+          <a /* @uxid frontend/src/landing/Waitlist::Waitlist.link-2 */
             href="https://github.com/b1rdmania/legalise"
             target="_blank"
             rel="noreferrer"

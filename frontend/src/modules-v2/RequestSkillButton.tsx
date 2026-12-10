@@ -11,6 +11,7 @@ import { requestModule } from "../lib/api";
 
 type RequestState = "idle" | "sending" | "done" | "error";
 
+// @uxid frontend/src/modules-v2/RequestSkillButton::RequestSkillButton
 export function RequestSkillButton({
   moduleId,
   source,
@@ -47,7 +48,7 @@ export function RequestSkillButton({
 
   return (
     <div>
-      <button
+      <button /* @uxid frontend/src/modules-v2/RequestSkillButton::RequestSkillButton.button */
         type="button"
         onClick={onRequest}
         disabled={state === "sending"}

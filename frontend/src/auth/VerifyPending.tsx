@@ -5,6 +5,7 @@ import { useAuth } from "./AuthProvider";
 import { AuthCard, LedgerField } from "./AuthCard";
 import { ErrorCallout, inputCls, primaryBtn } from "../ui/primitives";
 
+// @uxid frontend/src/auth/VerifyPending::VerifyPending
 export function VerifyPending() {
   const auth = useAuth();
   const [email, setEmail] = useState(auth.user?.email ?? "");
@@ -37,9 +38,9 @@ export function VerifyPending() {
           A new link is on its way. Check your spam folder if you do not see it.
         </p>
       ) : (
-        <form className="flex flex-col gap-6" onSubmit={resend}>
+        <form /* @uxid frontend/src/auth/VerifyPending::VerifyPending.form */ className="flex flex-col gap-6" onSubmit={resend}>
           <LedgerField label="Email" hint="resend the link if needed">
-            <input
+            <input /* @uxid frontend/src/auth/VerifyPending::VerifyPending.email */
               type="email"
               required
               value={email}
@@ -48,13 +49,13 @@ export function VerifyPending() {
             />
           </LedgerField>
           {error && <ErrorCallout message={error} />}
-          <button type="submit" disabled={busy || !email} className={primaryBtn}>
+          <button /* @uxid frontend/src/auth/VerifyPending::VerifyPending.button */ type="submit" disabled={busy || !email} className={primaryBtn}>
             {busy ? "Sending…" : "Resend link"}
           </button>
         </form>
       )}
       <p className="text-sm text-muted mt-6">
-        <a href="/auth/signin" className="hover:text-seal underline">
+        <a /* @uxid frontend/src/auth/VerifyPending::VerifyPending.link */ href="/auth/signin" className="hover:text-seal underline">
           Back to sign in
         </a>
       </p>

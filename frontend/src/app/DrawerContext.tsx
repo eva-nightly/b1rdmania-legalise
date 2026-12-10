@@ -22,6 +22,7 @@ export type DrawerState = {
 
 const DrawerContext = createContext<DrawerState | null>(null);
 
+// @uxid frontend/src/app/DrawerContext::DrawerProvider
 export function DrawerProvider({ children }: { children: ReactNode }) {
   const [drawerMatter, setDrawerMatter] = useState<Matter | null>(null);
   const [drawerTab, setDrawerTab] = useState<TabKey>("assistant");

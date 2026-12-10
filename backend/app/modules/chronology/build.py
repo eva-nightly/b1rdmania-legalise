@@ -48,6 +48,7 @@ _PER_DOCUMENT_CHAR_BUDGET = 3000 * _CHARS_PER_TOKEN
 _MAX_DOCUMENTS = 40
 _DEFAULT_SIGNIFICANCE = 3
 
+# @uxid backend/app/modules/chronology/build::BUILD_SYSTEM_PROMPT
 BUILD_SYSTEM_PROMPT = """You extract a litigation chronology from documents in a UK legal matter.
 
 Read the documents provided and return every dated event of legal significance: things that happened on a specific calendar date (letters sent, meetings held, payments made, notices given, deadlines, incidents). One event per distinct dated fact. England & Wales context.

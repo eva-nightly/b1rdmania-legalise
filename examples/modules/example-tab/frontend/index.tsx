@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 
 import { Hello } from "./components/Hello";
 
+// @uxid examples/modules/example-tab/frontend/index::ExampleTab
 export default function ExampleTab() {
   const matter = useMatter();
   const [output, setOutput] = useState<string>("");
@@ -18,7 +19,7 @@ export default function ExampleTab() {
   return (
     <div className="p-6 space-y-4">
       <Hello matterTitle={matter.title} />
-      <button
+      <button /* @uxid examples/modules/example-tab/frontend/index::ExampleTab.button */
         onClick={() => helloMutation.mutate()}
         disabled={helloMutation.isPending}
         className="px-4 py-2 rounded bg-stone-900 text-white text-sm disabled:opacity-50"

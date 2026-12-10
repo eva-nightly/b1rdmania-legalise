@@ -239,6 +239,7 @@ async def draft_motion(
 
     # 6. Provider call.
     prompt = _build_prompt(claim_type=claim_type, documents=documents)
+    # @uxid examples/modules/pre_motion/capability::draft_motion.system
     system = (
         "You are a UK litigation assistant drafting pre-motion work "
         "product. Return STRICT JSON: "

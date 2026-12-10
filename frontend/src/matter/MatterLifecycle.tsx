@@ -32,6 +32,7 @@ const POLL_MS = 3000;
 const EXPORT_TIMEOUT_MS = 120000;
 const TERMINAL: ReadonlySet<string> = new Set(["succeeded", "failed", "cancelled"]);
 
+// @uxid frontend/src/matter/MatterLifecycle::MatterLifecycle
 export function MatterLifecycle({ slug }: { slug: string }) {
   const [matter, setMatter] = useState<Matter | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +75,7 @@ export function MatterLifecycle({ slug }: { slug: string }) {
       </PageHeader>
 
       <ExportPanel slug={slug} />
-      <ClosePanel slug={slug} status={matter.status} onClosed={refreshMatter} />
+      <ClosePanel /* @uxid frontend/src/matter/MatterLifecycle::MatterLifecycle.closepanel */ slug={slug} status={matter.status} onClosed={refreshMatter} />
       <DeletePanel slug={slug} isClosed={isClosed} />
     </div>
   );
@@ -82,6 +83,7 @@ export function MatterLifecycle({ slug }: { slug: string }) {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/matter/MatterLifecycle::ExportPanel
 function ExportPanel({ slug }: { slug: string }) {
   const [job, setJob] = useState<JobRead | null>(null);
   const [starting, setStarting] = useState(false);
@@ -199,7 +201,7 @@ function ExportPanel({ slug }: { slug: string }) {
       {err && <div className="mt-3"><ErrorCallout message={err} compact /></div>}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button
+        <button /* @uxid frontend/src/matter/MatterLifecycle::ExportPanel.button */
           type="button"
           onClick={start}
           disabled={starting || inProgress}
@@ -219,7 +221,7 @@ function ExportPanel({ slug }: { slug: string }) {
         )}
 
         {succeeded && (
-          <a
+          <a /* @uxid frontend/src/matter/MatterLifecycle::ExportPanel.link */
             href={matterExportDownloadUrl(slug, job.id)}
             className="inline-flex items-center rounded-md border border-rule px-4 py-2 text-sm hover:border-ink"
             data-testid="download-export"
@@ -248,7 +250,7 @@ function ExportPanel({ slug }: { slug: string }) {
         </p>
       )}
 
-      <a
+      <a /* @uxid frontend/src/matter/MatterLifecycle::ExportPanel.link-2 */
         href={`/matters/${encodeURIComponent(slug)}/audit?action=module.export.job.completed`}
         className="mt-3 inline-block text-xs text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
       >
@@ -260,6 +262,7 @@ function ExportPanel({ slug }: { slug: string }) {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/matter/MatterLifecycle::ClosePanel
 function ClosePanel({
   slug,
   status,
@@ -302,7 +305,7 @@ function ClosePanel({
           This matter is closed.
         </p>
       ) : (
-        <button
+        <button /* @uxid frontend/src/matter/MatterLifecycle::ClosePanel.button */
           type="button"
           onClick={onClose}
           disabled={busy}
@@ -318,6 +321,7 @@ function ClosePanel({
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/matter/MatterLifecycle::DeletePanel
 function DeletePanel({ slug, isClosed }: { slug: string; isClosed: boolean }) {
   const [confirmText, setConfirmText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -356,10 +360,10 @@ function DeletePanel({ slug, isClosed }: { slug: string; isClosed: boolean }) {
         <li>The matter's audit rows are retained as a tombstone, but its content is gone.</li>
       </ul>
 
-      <label className="mt-4 block text-xs text-muted">
+      <label /* @uxid frontend/src/matter/MatterLifecycle::DeletePanel.label */ className="mt-4 block text-xs text-muted">
         Type the matter reference{" "}
         <span className="tech-token text-ink">{slug}</span> to confirm:
-        <input
+        <input /* @uxid frontend/src/matter/MatterLifecycle::DeletePanel.input */
           value={confirmText}
           onChange={(e) => setConfirmText(e.target.value)}
           className="mt-1 w-full rounded-md border border-rule bg-paper px-3 py-2 tech-token text-sm text-ink"
@@ -370,7 +374,7 @@ function DeletePanel({ slug, isClosed }: { slug: string; isClosed: boolean }) {
 
       {err && <div className="mt-3"><ErrorCallout message={err} compact /></div>}
 
-      <button
+      <button /* @uxid frontend/src/matter/MatterLifecycle::DeletePanel.button */
         type="button"
         onClick={onDelete}
         disabled={!armed || busy}

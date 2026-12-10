@@ -53,6 +53,7 @@ type Mutation =
 // the UI can branch honestly; until then, claiming no-op from a
 // role-comparison inference would race against stale-data scenarios.
 
+// @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail
 export function AdminUserDetail({ userId }: { userId: string }) {
   const auth = useAuth();
   const [q, setQ] = useState<Query>({ status: "loading" });
@@ -228,12 +229,12 @@ export function AdminUserDetail({ userId }: { userId: string }) {
           role. Setting a user to the role they already hold is a no-op
           and writes no audit row.
         </p>
-        <form onSubmit={onSubmit} className="mt-4 flex flex-wrap items-end gap-3">
-          <label className="flex flex-col text-muted">
+        <form /* @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail.form */ onSubmit={onSubmit} className="mt-4 flex flex-wrap items-end gap-3">
+          <label /* @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail.label */ className="flex flex-col text-muted">
             <span className="mb-1 text-[10px] uppercase tracking-[0.18em]">
               Role
             </span>
-            <select
+            <select /* @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail.select */
               data-testid="role-select"
               value={draftRole}
               onChange={(e) =>
@@ -243,13 +244,13 @@ export function AdminUserDetail({ userId }: { userId: string }) {
               disabled={isSelf}
             >
               {ALLOWED_ROLES.map((r) => (
-                <option key={r} value={r}>
+                <option /* @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail.option */ key={r} value={r}>
                   {r}
                 </option>
               ))}
             </select>
           </label>
-          <button
+          <button /* @uxid frontend/src/admin/AdminUserDetail::AdminUserDetail.button */
             type="submit"
             data-testid="role-submit"
             disabled={
@@ -305,6 +306,7 @@ export function AdminUserDetail({ userId }: { userId: string }) {
   );
 }
 
+// @uxid frontend/src/admin/AdminUserDetail::AdminRequiredShell
 function AdminRequiredShell() {
   return (
     <div className="page-shell">

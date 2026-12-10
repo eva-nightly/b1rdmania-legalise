@@ -70,6 +70,7 @@ from .schemas import (
     SuggestedAction,
 )
 
+# @uxid backend/app/modules/assistant/pipeline::SYSTEM_PROMPT
 SYSTEM_PROMPT = """You are inside Legalise. UK legal workspace. One matter at a time.
 
 Answer questions about the matter, its documents, its chronology, and prior turns in the thread. Stay terse. Solicitor-cold-readable. Plain English. No marketing tone, no AI tics, no hedging, no em dashes.
@@ -143,6 +144,7 @@ logger = logging.getLogger(__name__)
 # silently lost. The summary itself is capped so it can never crowd the rest
 # of the context.
 _ROLLING_SUMMARY_CHAR_BUDGET = 1500 * _CHARS_PER_TOKEN
+# @uxid backend/app/modules/assistant/pipeline::_SUMMARY_SYSTEM_PROMPT
 _SUMMARY_SYSTEM_PROMPT = (
     "You maintain a running summary of a UK legal-matter chat thread. Fold the "
     "prior summary and the older turns below into one concise, factual summary "

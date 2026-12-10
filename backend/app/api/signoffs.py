@@ -47,12 +47,14 @@ from app.models.matter import STATUS_ARCHIVED, Matter
 router = APIRouter()
 
 
+# @uxid backend/app/api/signoffs::CreateSignoffBody
 class CreateSignoffBody(BaseModel):
     artifact_id: str
     decision: str
     reasoning: str | None = None
 
 
+# @uxid backend/app/api/signoffs::SignoffRead
 class SignoffRead(BaseModel):
     id: str
     matter_id: str
@@ -79,11 +81,13 @@ class SignoffRead(BaseModel):
     implausible_speed: bool = False
 
 
+# @uxid backend/app/api/signoffs::SignoffListResponse
 class SignoffListResponse(BaseModel):
     matter_id: str
     signoffs: list[SignoffRead]
 
 
+# @uxid backend/app/api/signoffs::_load_matter_or_404
 async def _load_matter_or_404(
     session: AsyncSession, *, slug: str, user: User
 ) -> Matter:
@@ -95,6 +99,7 @@ async def _load_matter_or_404(
     return matter
 
 
+# @uxid backend/app/api/signoffs::_to_read
 def _to_read(
     s: MatterSignoff,
     *,
@@ -125,6 +130,7 @@ def _to_read(
     )
 
 
+# @uxid backend/app/api/signoffs::_signer_emails
 async def _signer_emails(
     session: AsyncSession, signer_ids: set[uuid.UUID]
 ) -> dict[uuid.UUID, str]:
@@ -136,6 +142,7 @@ async def _signer_emails(
     return {uid: email for uid, email in rows.all()}
 
 
+# @uxid backend/app/api/signoffs::_artifact_authors
 async def _artifact_authors(
     session: AsyncSession, artifact_ids: set[uuid.UUID]
 ) -> dict[uuid.UUID, uuid.UUID]:
@@ -151,6 +158,7 @@ async def _artifact_authors(
 
 
 @router.post("/{slug}/signoffs", response_model=SignoffRead, status_code=201)
+# @uxid backend/app/api/signoffs::create_signoff_endpoint
 async def create_signoff_endpoint(
     slug: str,
     body: CreateSignoffBody,
@@ -216,10 +224,12 @@ async def create_signoff_endpoint(
     )
 
 
+# @uxid backend/app/api/signoffs::ReviewOpenBody
 class ReviewOpenBody(BaseModel):
     artifact_id: str
 
 
+# @uxid backend/app/api/signoffs::ReviewOpenResponse
 class ReviewOpenResponse(BaseModel):
     artifact_id: str
     # True when this call recorded the first open; False when an
@@ -228,6 +238,7 @@ class ReviewOpenResponse(BaseModel):
 
 
 @router.post("/{slug}/signoffs/review-open", response_model=ReviewOpenResponse)
+# @uxid backend/app/api/signoffs::review_open_endpoint
 async def review_open_endpoint(
     slug: str,
     body: ReviewOpenBody,
@@ -266,6 +277,7 @@ async def review_open_endpoint(
 
 
 @router.get("/{slug}/signoffs", response_model=SignoffListResponse)
+# @uxid backend/app/api/signoffs::list_signoffs_endpoint
 async def list_signoffs_endpoint(
     slug: str,
     session: AsyncSession = Depends(get_session),
@@ -294,6 +306,7 @@ async def list_signoffs_endpoint(
 
 
 @router.get("/{slug}/signoffs/{signoff_id}", response_model=SignoffRead)
+# @uxid backend/app/api/signoffs::get_signoff_endpoint
 async def get_signoff_endpoint(
     slug: str,
     signoff_id: str,

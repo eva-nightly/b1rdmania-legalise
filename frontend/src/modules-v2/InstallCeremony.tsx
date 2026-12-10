@@ -172,6 +172,7 @@ type Phase =
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// @uxid frontend/src/modules-v2/InstallCeremony::InstallCeremony
 export function InstallCeremony({ ceremonyId }: { ceremonyId: string }) {
   const nav = useNavigate();
   const [ceremony, setCeremony] = useState<CeremonyResponse | null>(null);
@@ -432,7 +433,7 @@ export function InstallCeremony({ ceremonyId }: { ceremonyId: string }) {
 
       {/* The decision */}
       {(phase.kind === "decision" || phase.kind === "enrolling") && (
-        <Decision
+        <Decision /* @uxid frontend/src/modules-v2/InstallCeremony::InstallCeremony.decision */
           card={card}
           enrolling={phase.kind === "enrolling"}
           onApprove={() => void onApprove()}
@@ -484,6 +485,7 @@ export function InstallCeremony({ ceremonyId }: { ceremonyId: string }) {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/modules-v2/InstallCeremony::Decision
 function Decision({
   card,
   enrolling,
@@ -563,7 +565,7 @@ function Decision({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button
+        <button /* @uxid frontend/src/modules-v2/InstallCeremony::Decision.button */
           type="button"
           onClick={onApprove}
           disabled={enrolling}
@@ -572,7 +574,7 @@ function Decision({
         >
           {enrolling ? "Recording…" : "Approve & enable"}
         </button>
-        <button
+        <button /* @uxid frontend/src/modules-v2/InstallCeremony::Decision.button-2 */
           type="button"
           onClick={onRefuse}
           disabled={enrolling}

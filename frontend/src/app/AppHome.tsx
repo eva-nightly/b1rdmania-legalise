@@ -59,6 +59,7 @@ function useBootstrapState(): BootstrapQuery {
   return q;
 }
 
+// @uxid frontend/src/app/AppHome::AppHome
 export function AppHome() {
   const auth = useAuth();
   const boot = useBootstrapState();
@@ -89,6 +90,7 @@ export function AppHome() {
 // State 1 — fresh fork. No claim of admin status.
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/app/AppHome::FirstRunEmptyState
 function FirstRunEmptyState() {
   return (
     <div className="page-shell">
@@ -103,7 +105,7 @@ function FirstRunEmptyState() {
         >
           Register first account
         </Link>
-        <a
+        <a /* @uxid frontend/src/app/AppHome::FirstRunEmptyState.link */
           href="https://github.com/b1rdmania/legalise#readme"
           target="_blank"
           rel="noreferrer noopener"
@@ -120,6 +122,7 @@ function FirstRunEmptyState() {
 // State 2 — users exist, no superuser. Surface the CLI literal.
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/app/AppHome::BootstrapRequiredState
 function BootstrapRequiredState() {
   return (
     <div className="page-shell">
@@ -142,6 +145,7 @@ function BootstrapRequiredState() {
 // State 3a — workspace is up, viewer is unauthenticated.
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/app/AppHome::SigninRedirect
 function SigninRedirect() {
   const nav = useNavigate();
   useEffect(() => {
@@ -158,6 +162,7 @@ function SigninRedirect() {
 // mounted only to handle bootstrap states 1 and 2.
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/app/AppHome::AuthedHome
 function AuthedHome() {
   const nav = useNavigate();
   useEffect(() => {
@@ -170,6 +175,7 @@ function AuthedHome() {
 // Shared helpers
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/app/AppHome::CenteredLoader
 function CenteredLoader({ label }: { label: string }) {
   return (
     <div className="flex min-h-[40vh] items-center justify-center text-muted text-sm">
@@ -184,6 +190,7 @@ function CenteredLoader({ label }: { label: string }) {
   );
 }
 
+// @uxid frontend/src/app/AppHome::CenteredError
 function CenteredError({ message }: { message: string }) {
   return (
     <div className="page-shell">

@@ -39,6 +39,7 @@ function pagePreview(text: string): string {
   return `${compact.slice(0, 107).trimEnd()}...`;
 }
 
+// @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer
 export function PdfDocumentViewer({
   fileUrl,
   filename,
@@ -149,7 +150,7 @@ export function PdfDocumentViewer({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button */
             type="button"
             onClick={() => setPageNumber((v) => Math.max(1, v - 1))}
             disabled={pageNumber <= 1}
@@ -160,10 +161,10 @@ export function PdfDocumentViewer({
           <span className="min-w-24 text-center text-xs text-muted">
             Page {pageNumber} / {numPages || "?"}
           </span>
-          <label className="sr-only" htmlFor={`pdf-page-${filename}`}>
+          <label /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.label */ className="sr-only" htmlFor={`pdf-page-${filename}`}>
             Jump to page
           </label>
-          <input
+          <input /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.number */
             id={`pdf-page-${filename}`}
             type="number"
             min={1}
@@ -176,7 +177,7 @@ export function PdfDocumentViewer({
             }}
             className="h-10 w-20 border border-rule bg-paper px-2 text-center text-sm outline-hidden focus:border-ink"
           />
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-2 */
             type="button"
             onClick={() => setPageNumber((v) => Math.min(numPages || v, v + 1))}
             disabled={!numPages || pageNumber >= numPages}
@@ -184,21 +185,21 @@ export function PdfDocumentViewer({
           >
             Next
           </button>
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-3 */
             type="button"
             onClick={() => setScale((v) => Math.max(0.8, Number((v - 0.1).toFixed(2))))}
             className="border border-rule px-3 py-2"
           >
             -
           </button>
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-4 */
             type="button"
             onClick={() => setScale(1.15)}
             className="min-w-16 border border-rule px-3 py-2 text-xs text-muted hover:border-ink hover:text-ink"
           >
             {Math.round(scale * 100)}%
           </button>
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-5 */
             type="button"
             onClick={() => setScale((v) => Math.min(1.8, Number((v + 0.1).toFixed(2))))}
             className="border border-rule px-3 py-2"
@@ -209,11 +210,11 @@ export function PdfDocumentViewer({
       </div>
 
       <div className="border-b border-rule bg-paper-sunken px-5 py-4">
-        <label className="text-[11px] font-semibold uppercase tracking-track2 text-muted">
+        <label /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.label-2 */ className="text-[11px] font-semibold uppercase tracking-track2 text-muted">
           Find in PDF
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <input
+          <input /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.input */
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onSearchKeyDown}
@@ -239,7 +240,7 @@ export function PdfDocumentViewer({
                   index === activeHitIndex ? "border-ink" : "border-rule"
                 }`}
               >
-                <button
+                <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-6 */
                   type="button"
                   onClick={() => {
                     setActiveHitIndex(index);
@@ -254,7 +255,7 @@ export function PdfDocumentViewer({
                   </span>
                 </button>
                 {onQuoteSelected && (
-                  <button
+                  <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-7 */
                     type="button"
                     onClick={() => {
                       setActiveHitIndex(index);
@@ -297,7 +298,7 @@ export function PdfDocumentViewer({
           ) : (
             <div className="mt-3 space-y-2">
               {Array.from({ length: numPages }, (_, index) => index + 1).map((page) => (
-                <button
+                <button /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.button-8 */
                   key={page}
                   type="button"
                   onClick={() => setPageNumber(page)}
@@ -317,7 +318,7 @@ export function PdfDocumentViewer({
           )}
         </aside>
         <div className="flex overflow-auto px-4 py-6 lg:justify-center">
-          <Document
+          <Document /* @uxid frontend/src/modules/document_preview/PdfDocumentViewer::PdfDocumentViewer.document */
             file={file}
             loading={<p className="text-sm text-muted">Loading PDF...</p>}
             error={<p className="text-sm text-red-700">Could not render this PDF.</p>}

@@ -4,6 +4,7 @@ import { forgotPassword } from "../lib/api";
 import { AuthCard, LedgerField } from "./AuthCard";
 import { ErrorCallout, inputCls, primaryBtn } from "../ui/primitives";
 
+// @uxid frontend/src/auth/ForgotPassword::ForgotPassword
 export function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
@@ -30,7 +31,7 @@ export function ForgotPassword() {
         heading="Check your email"
         intro="If an account exists for that address, a reset link is on its way."
       >
-        <a href="/auth/signin" className="text-sm text-muted hover:text-seal">
+        <a /* @uxid frontend/src/auth/ForgotPassword::ForgotPassword.link */ href="/auth/signin" className="text-sm text-muted hover:text-seal">
           Back to sign in
         </a>
       </AuthCard>
@@ -42,9 +43,9 @@ export function ForgotPassword() {
       heading="Reset your password"
       intro="Enter your account email. We'll send a one-time reset link."
     >
-      <form className="flex flex-col gap-6" onSubmit={submit}>
+      <form /* @uxid frontend/src/auth/ForgotPassword::ForgotPassword.form */ className="flex flex-col gap-6" onSubmit={submit}>
         <LedgerField label="Email">
-          <input
+          <input /* @uxid frontend/src/auth/ForgotPassword::ForgotPassword.email */
             type="email"
             autoComplete="email"
             required
@@ -54,12 +55,12 @@ export function ForgotPassword() {
           />
         </LedgerField>
         {error && <ErrorCallout message={error} />}
-        <button type="submit" disabled={busy} className={primaryBtn}>
+        <button /* @uxid frontend/src/auth/ForgotPassword::ForgotPassword.button */ type="submit" disabled={busy} className={primaryBtn}>
           {busy ? "Sending…" : "Send reset link"}
         </button>
       </form>
       <p className="text-sm text-muted mt-6">
-        <a href="/auth/signin" className="hover:text-seal underline">
+        <a /* @uxid frontend/src/auth/ForgotPassword::ForgotPassword.link-2 */ href="/auth/signin" className="hover:text-seal underline">
           Back to sign in
         </a>
       </p>

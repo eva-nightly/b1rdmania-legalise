@@ -14,6 +14,7 @@ export const secondaryBtn =
 // Border + text tokens only. No fill, no radius, no shadow. The deep
 // link to `/settings/keys` is what makes this a one-click resolution
 // instead of a dead-end blob.
+// @uxid frontend/src/ui/primitives::ProviderKeyMissingBanner
 export function ProviderKeyMissingBanner({ provider }: { provider: string }) {
   const label = providerLabel(provider);
   return (
@@ -24,13 +25,13 @@ export function ProviderKeyMissingBanner({ provider }: { provider: string }) {
         answers — or walk the guided demo.
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-4">
-        <a
+        <a /* @uxid frontend/src/ui/primitives::ProviderKeyMissingBanner.link */
           href="/settings/keys"
           className="text-ink underline underline-offset-2 hover:text-prose transition-colors"
         >
           Open Settings
         </a>
-        <a
+        <a /* @uxid frontend/src/ui/primitives::ProviderKeyMissingBanner.link-2 */
           href="/guided-demo"
           className="text-muted underline underline-offset-2 hover:text-prose transition-colors"
         >
@@ -41,6 +42,7 @@ export function ProviderKeyMissingBanner({ provider }: { provider: string }) {
   );
 }
 
+// @uxid frontend/src/ui/primitives::ErrorCallout
 export function ErrorCallout({ message, compact = false }: { message: string; compact?: boolean }) {
   const { status, body } = parseError(message);
   return (
@@ -69,6 +71,7 @@ export function parseError(err: string): { status: string | null; body: string }
   return { status, body };
 }
 
+// @uxid frontend/src/ui/primitives::EmptyState
 export function EmptyState({
   title,
   body,
@@ -99,6 +102,7 @@ export function EmptyState({
 // Default restrained mark for EmptyState — a single thin-stroke document
 // glyph in currentColor so it inherits the muted wrapper tint. Never the
 // seal (wax red); an empty state is neutral, not a verdict.
+// @uxid frontend/src/ui/primitives::EmptyStateMark
 function EmptyStateMark() {
   return (
     <svg
@@ -118,6 +122,7 @@ function EmptyStateMark() {
   );
 }
 
+// @uxid frontend/src/ui/primitives::LoadingLine
 export function LoadingLine({ label }: { label: string }) {
   return (
     <p className="tech-token text-xs text-muted flex items-center gap-2">
@@ -127,6 +132,7 @@ export function LoadingLine({ label }: { label: string }) {
   );
 }
 
+// @uxid frontend/src/ui/primitives::InlineSpinner
 export function InlineSpinner() {
   return (
     <svg
@@ -146,6 +152,7 @@ export function InlineSpinner() {
   );
 }
 
+// @uxid frontend/src/ui/primitives::Field
 export function Field({
   label,
   hint,
@@ -158,7 +165,7 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex flex-col gap-2">
+    <label /* @uxid frontend/src/ui/primitives::Field-3.label */ htmlFor={htmlFor} className="flex flex-col gap-2">
       <span className="eyebrow-sm">
         {label}
         {hint && <span className="text-muted text-xs normal-case tracking-normal ml-2">({hint})</span>}
@@ -168,6 +175,7 @@ export function Field({
   );
 }
 
+// @uxid frontend/src/ui/primitives::Badge
 export function Badge({ children }: { children: ReactNode }) {
   return (
     <span className="border border-rule rounded-item text-ink text-[10px] tech-token uppercase tracking-track2 px-2 py-0.5 inline-flex items-center gap-1.5">
@@ -176,6 +184,7 @@ export function Badge({ children }: { children: ReactNode }) {
   );
 }
 
+// @uxid frontend/src/ui/primitives::ToggleButton
 export function ToggleButton({
   active,
   onClick,
@@ -186,7 +195,7 @@ export function ToggleButton({
   children: ReactNode;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/ui/primitives::ToggleButton.button */
       onClick={onClick}
       className={
         "tech-token uppercase text-[11px] tracking-track2 font-bold border-b-2 h-full pt-1 -mb-px transition-colors " +
@@ -204,6 +213,7 @@ export function ToggleButton({
 // here (InstallCeremony, ArtifactDetail, AdminUserDetail each had
 // an identical local `DT`). No visual change. Used by detail/record
 // pages for metadata grids.
+// @uxid frontend/src/ui/primitives::DescItem
 export function DescItem({
   label,
   children,
@@ -229,6 +239,7 @@ export function DescItem({
 // Redaction display carries the page alone — the ruled eyebrow row was
 // cut 2026-06-12 (it only repeated the page name above the monument).
 // `display` escalates to the monument tier for section homes.
+// @uxid frontend/src/ui/primitives::PageHeader
 export function PageHeader({
   title,
   whisper,

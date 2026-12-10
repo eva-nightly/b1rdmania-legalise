@@ -1,3 +1,4 @@
+// @uxid frontend/src/matter/CprGateBanner::CprGateBanner
 export function CprGateBanner({ count, onConfirm }: { count: number; onConfirm: () => void }) {
   return (
     <div className="bg-paper rounded-card border border-rule border-l-[3px] border-l-seal p-4 text-ink text-sm mb-6">
@@ -17,7 +18,7 @@ export function CprGateBanner({ count, onConfirm }: { count: number; onConfirm: 
         <span className="tech-token text-xs text-ink">chronology.gate.confirmed</span>) and scoped
         to this matter and user.
       </p>
-      <button
+      <button /* @uxid frontend/src/matter/CprGateBanner::CprGateBanner.button */
         onClick={onConfirm}
         className="bg-ink text-paper px-4 py-2 hover:bg-black transition-colors text-sm font-medium min-h-[44px]"
       >

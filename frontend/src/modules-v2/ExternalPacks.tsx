@@ -27,6 +27,7 @@ type Query =
   | { status: "ready"; packs: ExternalPack[] }
   | { status: "error" };
 
+// @uxid frontend/src/modules-v2/ExternalPacks::ExternalPacksSection
 export function ExternalPacksSection() {
   const [q, setQ] = useState<Query>({ status: "loading" });
 
@@ -84,6 +85,7 @@ function formatDate(iso: string | null): string {
   });
 }
 
+// @uxid frontend/src/modules-v2/ExternalPacks::PackCertificate
 export function PackCertificate({
   pack,
   index,

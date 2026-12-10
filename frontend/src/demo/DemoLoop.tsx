@@ -40,6 +40,7 @@ type Phase =
   | { step: "requesting"; artifact: ArtifactRead; invocationId: string }
   | { step: "reviewed"; artifact: ArtifactRead; invocationId: string };
 
+// @uxid frontend/src/demo/DemoLoop::DemoLoop
 export function DemoLoop() {
   const [handles, setHandles] = useState<GuidedDemoHandles | null>(null);
   const [phase, setPhase] = useState<Phase>({ step: "ensuring" });
@@ -113,9 +114,9 @@ export function DemoLoop() {
             modelled on Khan v Acme. Not legal advice. Bring a key for real providers.
           </div>
 
-          <TrustReviewCard onViewProof={() => setProofOpen(true)} />
+          <TrustReviewCard /* @uxid frontend/src/demo/DemoLoop::DemoLoop.trustreviewcard */ onViewProof={() => setProofOpen(true)} />
 
-          <ProofDrawer
+          <ProofDrawer /* @uxid frontend/src/demo/DemoLoop::DemoLoop.proofdrawer */
             open={proofOpen}
             onClose={() => setProofOpen(false)}
             handles={handles}
@@ -140,7 +141,7 @@ export function DemoLoop() {
               matter artifact — under the same privilege control, per-matter permissions, and audit as any
               real run.
             </p>
-            <button
+            <button /* @uxid frontend/src/demo/DemoLoop::DemoLoop.button */
               type="button"
               onClick={run}
               disabled={phase.step === "running" || phase.step !== "ready"}
@@ -161,7 +162,7 @@ export function DemoLoop() {
                 <ArtifactPreview payload={phase.artifact.payload} kindHint={phase.artifact.kind} />
               </div>
               {phase.step === "ran" && (
-                <button
+                <button /* @uxid frontend/src/demo/DemoLoop::DemoLoop.button-2 */
                   type="button"
                   onClick={() => review(phase)}
                   className="mt-3 inline-flex items-center rounded-md bg-ink px-4 py-2 text-sm text-paper transition-colors hover:bg-seal"
@@ -221,6 +222,7 @@ export function DemoLoop() {
   );
 }
 
+// @uxid frontend/src/demo/DemoLoop::Step
 function Step({
   n,
   title,

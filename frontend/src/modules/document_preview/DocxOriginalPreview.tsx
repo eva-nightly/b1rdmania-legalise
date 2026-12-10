@@ -79,6 +79,7 @@ function applyDocxSearchHighlights(root: HTMLElement, query: string): HTMLElemen
   return marks;
 }
 
+// @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview
 export function DocxOriginalPreview({
   documentId,
   filename,
@@ -235,7 +236,7 @@ export function DocxOriginalPreview({
           <span className="mr-1 max-w-52 truncate text-xs font-medium text-muted">
             {filename}
           </span>
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.button */
             type="button"
             onClick={() => setViewMode("paper")}
             className={`border px-3 py-2 text-xs font-medium ${
@@ -246,7 +247,7 @@ export function DocxOriginalPreview({
           >
             Paper
           </button>
-          <button
+          <button /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.button-2 */
             type="button"
             onClick={() => setViewMode("wide")}
             className={`border px-3 py-2 text-xs font-medium ${
@@ -278,11 +279,11 @@ export function DocxOriginalPreview({
         </div>
       )}
       <div className="border-b border-rule bg-paper-sunken px-5 py-4">
-        <label className="text-[11px] font-semibold uppercase tracking-track2 text-muted">
+        <label /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.label */ className="text-[11px] font-semibold uppercase tracking-track2 text-muted">
           Find in Word
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <input
+          <input /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.input */
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onSearchKeyDown}
@@ -313,7 +314,7 @@ export function DocxOriginalPreview({
                   {hit.preview}
                 </span>
                 {onQuoteSelected && (
-                  <button
+                  <button /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.button-3 */
                     type="button"
                     onClick={() => {
                       setActiveHitIndex(index);
@@ -350,7 +351,7 @@ export function DocxOriginalPreview({
           ) : (
             <div className="mt-3 space-y-2">
               {outline.map((item) => (
-                <button
+                <button /* @uxid frontend/src/modules/document_preview/DocxOriginalPreview::DocxOriginalPreview.button-4 */
                   key={item.id}
                   type="button"
                   onClick={() =>

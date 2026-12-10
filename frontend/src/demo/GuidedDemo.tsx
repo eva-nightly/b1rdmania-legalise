@@ -132,29 +132,33 @@ function useTypewriter(text: string, active: boolean) {
   return { shown: reduce ? text : text.slice(0, n), done: n >= text.length || reduce };
 }
 
+// @uxid frontend/src/demo/GuidedDemo::Coachmark
 function Coachmark({ children }: { children: React.ReactNode }) {
   return (
     <p className="mt-6 text-sm leading-relaxed text-prose">{children}</p>
   );
 }
 
+// @uxid frontend/src/demo/GuidedDemo::PrimaryBtn
 function PrimaryBtn({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px]">
+    <button /* @uxid frontend/src/demo/GuidedDemo::PrimaryBtn.button */ type="button" onClick={onClick} className="bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px]">
       {children}
     </button>
   );
 }
 
+// @uxid frontend/src/demo/GuidedDemo::BackLink
 function BackLink({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="text-sm text-muted hover:text-seal transition-colors">
+    <button /* @uxid frontend/src/demo/GuidedDemo::BackLink.button */ type="button" onClick={onClick} className="text-sm text-muted hover:text-seal transition-colors">
       ← Back
     </button>
   );
 }
 
 
+// @uxid frontend/src/demo/GuidedDemo::GuidedDemo
 export function GuidedDemo() {
   const [act, setAct] = useState(0);
   const [navOpen, setNavOpen] = useState(false);
@@ -283,7 +287,7 @@ export function GuidedDemo() {
         .gd-doc ins{background:rgba(126,43,34,.07);text-decoration:none;box-shadow:inset 0 -1px 0 rgba(126,43,34,.4)}
       `}</style>
 
-      <SidebarView
+      <SidebarView /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.sidebarview */
         brandHref="/"
         globalItems={globalItems}
         matterTitle="Khan v Acme Trading Ltd"
@@ -296,7 +300,7 @@ export function GuidedDemo() {
 
       {/* Mobile bar. */}
       <div className="md:hidden sticky top-0 z-30 flex items-center h-[56px] px-4 bg-canvas border-b border-rule">
-        <button type="button" onClick={() => setNavOpen(true)} aria-label="Open menu" className="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center text-ink">
+        <button /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.button */ type="button" onClick={() => setNavOpen(true)} aria-label="Open menu" className="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center text-ink">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" />
           </svg>
@@ -310,9 +314,9 @@ export function GuidedDemo() {
 
           {/* Action nav — sits under the header, always in view. */}
           <div className="mt-2 flex items-center gap-4 border-b border-rule pb-6">
-            {act > 0 && <BackLink onClick={() => setAct(act - 1)} />}
+            {act > 0 && <BackLink /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.backlink */ onClick={() => setAct(act - 1)} />}
             {primary ? (
-              <PrimaryBtn onClick={primary.onClick}>{primary.label}</PrimaryBtn>
+              <PrimaryBtn /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.primarybtn */ onClick={primary.onClick}>{primary.label}</PrimaryBtn>
             ) : (
               <span className="text-xs text-muted">Continue below.</span>
             )}
@@ -359,7 +363,7 @@ export function GuidedDemo() {
                   {CATALOGUE.map((s, i) => {
                     const on = selected.has(s.id);
                     return (
-                      <button key={s.id} type="button" onClick={() => toggleSkill(s.id)} className="block text-left">
+                      <button /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.button-2 */ key={s.id} type="button" onClick={() => toggleSkill(s.id)} className="block text-left">
                         <CertCard tone={on ? "seal" : "ink"}>
                           <CertEyebrow
                             left={`Skill ${String(i + 1).padStart(2, "0")}`}
@@ -434,8 +438,8 @@ export function GuidedDemo() {
                   <div className="mt-4 text-[11px] uppercase tracking-widest text-muted">Documents in scope</div>
                   <div className="mt-1 max-h-40 overflow-auto rounded-md border border-rule">
                     {DOCS.map((d) => (
-                      <label key={d.key} className="flex items-center gap-2 border-b border-rule px-3 py-1.5 last:border-b-0">
-                        <input type="checkbox" checked readOnly className="accent-seal" />
+                      <label /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.label */ key={d.key} className="flex items-center gap-2 border-b border-rule px-3 py-1.5 last:border-b-0">
+                        <input /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.checkbox */ type="checkbox" checked readOnly className="accent-seal" />
                         <span className="tech-token text-[12px] text-prose">{d.filename}</span>
                       </label>
                     ))}
@@ -450,7 +454,7 @@ export function GuidedDemo() {
 
                   {!ran && (
                     <div className="mt-4">
-                      <PrimaryBtn onClick={runSkills}>{running ? "Running skill…" : "Run skill"}</PrimaryBtn>
+                      <PrimaryBtn /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.primarybtn-2 */ onClick={runSkills}>{running ? "Running skill…" : "Run skill"}</PrimaryBtn>
                       {running && <p className="mt-3 text-xs text-muted">Running skill… reading {DOCS.length} documents, checking authority against source.</p>}
                     </div>
                   )}
@@ -462,8 +466,8 @@ export function GuidedDemo() {
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <span className="tech-token text-[11px] text-muted">Artifact · skill_response · draft</span>
                       <span className="inline-flex border border-rule bg-paper text-xs">
-                        <button type="button" onClick={() => setShowCorrected(false)} className={"px-3 py-1.5 " + (!showCorrected ? "bg-ink text-paper" : "text-muted")}>Raw</button>
-                        <button type="button" onClick={() => setShowCorrected(true)} className={"px-3 py-1.5 " + (showCorrected ? "bg-ink text-paper" : "text-muted")}>With skills</button>
+                        <button /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.button-3 */ type="button" onClick={() => setShowCorrected(false)} className={"px-3 py-1.5 " + (!showCorrected ? "bg-ink text-paper" : "text-muted")}>Raw</button>
+                        <button /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.button-4 */ type="button" onClick={() => setShowCorrected(true)} className={"px-3 py-1.5 " + (showCorrected ? "bg-ink text-paper" : "text-muted")}>With skills</button>
                       </span>
                     </div>
                     <div className="gd-doc mt-3 text-sm leading-relaxed text-ink" dangerouslySetInnerHTML={{ __html: showCorrected ? REDLINE_HTML : RAW_HTML }} />
@@ -495,26 +499,26 @@ export function GuidedDemo() {
                       <SectionRule label="The decision" />
                       <div className="mt-4 space-y-2">
                         {DECISIONS.map((d) => (
-                          <label key={d.id} className={"block cursor-pointer border p-3 text-sm " + (decision === d.id ? "border-ink bg-wash" : "border-rule")}>
+                          <label /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.label-2 */ key={d.id} className={"block cursor-pointer border p-3 text-sm " + (decision === d.id ? "border-ink bg-wash" : "border-rule")}>
                             <span className="flex items-center gap-2">
-                              <input type="radio" name="gd-decision" checked={decision === d.id} onChange={() => setDecision(d.id)} className="accent-seal" />
+                              <input /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.radio */ type="radio" name="gd-decision" checked={decision === d.id} onChange={() => setDecision(d.id)} className="accent-seal" />
                               <span className="font-medium text-ink">{d.title}</span>
                             </span>
                             <span className="mt-1 block pl-6 text-xs text-muted">{d.help}</span>
                           </label>
                         ))}
                       </div>
-                      <textarea
+                      <textarea /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.textarea */
                         rows={3}
                         defaultValue="Accepted the citation refusal. Confirm ACAS position and effective date of termination before relying on any deadline."
                         className="mt-3 w-full border border-rule bg-wash px-3 py-2 text-sm text-ink"
                       />
-                      <label className="mt-3 flex items-start gap-2 text-sm text-prose">
-                        <input type="checkbox" defaultChecked className="mt-0.5 accent-seal" />
+                      <label /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.label-3 */ className="mt-3 flex items-start gap-2 text-sm text-prose">
+                        <input /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.checkbox-2 */ type="checkbox" defaultChecked className="mt-0.5 accent-seal" />
                         I am a qualified person and take responsibility for this output.
                       </label>
                       <div className="mt-4">
-                        <PrimaryBtn onClick={() => setSigned(true)}>Sign off</PrimaryBtn>
+                        <PrimaryBtn /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.primarybtn-3 */ onClick={() => setSigned(true)}>Sign off</PrimaryBtn>
                       </div>
                     </div>
                   </div>
@@ -560,11 +564,11 @@ export function GuidedDemo() {
                         This walk was on rails. The same loop — admit a skill, run it inside the matter, sign it, read the record — is the product. The complete workspace is open source and runs on your own infrastructure and model keys.
                       </p>
                       <div className="mt-5 flex flex-wrap gap-3">
-                        <a href="https://github.com/b1rdmania/legalise" className="inline-flex items-center bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px]">Run it yourself →</a>
-                        <a href="/architecture" className="inline-flex items-center border border-ink text-ink px-4 py-2 hover:bg-wash transition-colors text-sm font-medium min-h-[44px]">See how it's built</a>
+                        <a /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.link */ href="https://github.com/b1rdmania/legalise" className="inline-flex items-center bg-ink text-paper px-4 py-2 hover:bg-seal transition-colors text-sm font-medium min-h-[44px]">Run it yourself →</a>
+                        <a /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.link-2 */ href="/architecture" className="inline-flex items-center border border-ink text-ink px-4 py-2 hover:bg-wash transition-colors text-sm font-medium min-h-[44px]">See how it's built</a>
                       </div>
                       <p className="mt-4 text-xs text-muted">
-                        <a href="https://github.com/b1rdmania/legalise" className="text-seal hover:underline">Read the source</a>. Evaluating it for a firm or a regulator? <a href="mailto:andrew@legalise.dev" className="text-seal hover:underline">Get in touch</a>.
+                        <a /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.link-3 */ href="https://github.com/b1rdmania/legalise" className="text-seal hover:underline">Read the source</a>. Evaluating it for a firm or a regulator? <a /* @uxid frontend/src/demo/GuidedDemo::GuidedDemo.link-4 */ href="mailto:andrew@legalise.dev" className="text-seal hover:underline">Get in touch</a>.
                       </p>
                     </div>
                   </div>

@@ -63,6 +63,7 @@ function sourceTone(source: ReconstructionSource): string {
   }
 }
 
+// @uxid frontend/src/admin/AdminAuditView::AdminAuditView
 export function AdminAuditView() {
   const auth = useAuth();
   const search = adminAuditRoute.useSearch();
@@ -269,7 +270,7 @@ export function AdminAuditView() {
           const isBoundToMatter = WORKSPACE_BOUND_SOURCES.has(s);
           const active = sources.includes(s);
           return (
-            <button
+            <button /* @uxid frontend/src/admin/AdminAuditView::AdminAuditView.button */
               key={s}
               type="button"
               onClick={() => {
@@ -339,7 +340,7 @@ export function AdminAuditView() {
           )}
           {fetchState.nextCursor && (
             <div className="mt-6">
-              <button
+              <button /* @uxid frontend/src/admin/AdminAuditView::AdminAuditView.button-2 */
                 type="button"
                 onClick={() => {
                   setFetchState((prev) =>
@@ -364,6 +365,7 @@ export function AdminAuditView() {
 
 // ---------------------------------------------------------------------------
 
+// @uxid frontend/src/admin/AdminAuditView::AdminRequiredShell
 function AdminRequiredShell() {
   return (
     <div className="page-shell">
@@ -375,6 +377,7 @@ function AdminRequiredShell() {
   );
 }
 
+// @uxid frontend/src/admin/AdminAuditView::FilterChip
 function FilterChip({
   label,
   value,
@@ -388,7 +391,7 @@ function FilterChip({
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-sunken px-3 py-1 text-xs">
       <span className="tech-token text-muted">{label}=</span>
       <span className="tech-token text-ink">{value}</span>
-      <a
+      <a /* @uxid frontend/src/admin/AdminAuditView::FilterChip.link */
         href={clearHref}
         className="text-muted hover:text-seal"
         title={`Clear ${label} filter`}
@@ -400,6 +403,7 @@ function FilterChip({
   );
 }
 
+// @uxid frontend/src/admin/AdminAuditView::TimelineRow
 function TimelineRow({ entry }: { entry: TimelineEntry }) {
   const [expanded, setExpanded] = useState(false);
   const tone = sourceTone(entry.source);
@@ -408,7 +412,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
       className="border-b border-rule/60"
       data-testid={`admin-timeline-row-${entry.source_row_id}`}
     >
-      <button
+      <button /* @uxid frontend/src/admin/AdminAuditView::TimelineRow.button */
         type="button"
         className="flex w-full items-baseline justify-between gap-3 py-2.5 text-left"
         onClick={() => setExpanded((v) => !v)}
@@ -437,6 +441,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
   );
 }
 
+// @uxid frontend/src/admin/AdminAuditView::Block
 function Block({ label, data }: { label: string; data: Record<string, unknown> }) {
   if (!data || Object.keys(data).length === 0) {
     return (

@@ -53,6 +53,7 @@ interface Props {
   compact?: boolean;
 }
 
+// @uxid frontend/src/matter/MessageBubble::MessageBubble
 export function MessageBubble({
   message,
   docs,
@@ -71,7 +72,7 @@ export function MessageBubble({
   const isUser = message.role === "user";
   if (isUser) return <UserMessage content={message.content} compact={compact} />;
   return (
-    <AssistantMessageView
+    <AssistantMessageView /* @uxid frontend/src/matter/MessageBubble::MessageBubble.assistantmessageview */
       message={message}
       docs={docs}
       chronology={chronology}
@@ -89,6 +90,7 @@ export function MessageBubble({
   );
 }
 
+// @uxid frontend/src/matter/MessageBubble::UserMessage
 function UserMessage({ content, compact }: { content: string; compact: boolean }) {
   // rounded-card matches the P21 panel radius — square bubbles read as
   // unfinished against the rounded shell (P29 §2).
@@ -102,6 +104,7 @@ function UserMessage({ content, compact }: { content: string; compact: boolean }
   );
 }
 
+// @uxid frontend/src/matter/MessageBubble::AssistantMessageView
 function AssistantMessageView({
   message,
   docs,
@@ -145,7 +148,7 @@ function AssistantMessageView({
         {citations.length > 0 && (
           <div className="flex flex-wrap gap-1.5 pt-1">
             {citations.map((c, i) => (
-              <button
+              <button /* @uxid frontend/src/matter/MessageBubble::AssistantMessageView.button */
                 key={`${c.kind}-${c.id}-${i}`}
                 type="button"
                 onClick={() =>
@@ -168,7 +171,7 @@ function AssistantMessageView({
         {!compact && message.suggested_actions.length > 0 && onAction && !hasOutputRow && (
           <div className="flex flex-wrap gap-2 pt-1">
             {message.suggested_actions.map((a, i) => (
-              <button
+              <button /* @uxid frontend/src/matter/MessageBubble::AssistantMessageView.button-2 */
                 key={`${a.type}-${i}`}
                 type="button"
                 onClick={() => onAction(a)}
@@ -180,7 +183,7 @@ function AssistantMessageView({
           </div>
         )}
         {hasOutputRow && (
-          <AssistantOutputRow
+          <AssistantOutputRow /* @uxid frontend/src/matter/MessageBubble::AssistantMessageView.assistantoutputrow */
             message={message}
             citations={citations}
             outputKind={outputKind}
@@ -192,7 +195,7 @@ function AssistantMessageView({
           />
         )}
         {!compact && (
-          <MessageActions
+          <MessageActions /* @uxid frontend/src/matter/MessageBubble::AssistantMessageView.messageactions */
             message={message}
             onSaveDraft={onSaveDraft}
             onRegenerate={onRegenerate}
@@ -213,6 +216,7 @@ type SaveState =
   | { kind: "saved"; artifactId: string }
   | { kind: "error" };
 
+// @uxid frontend/src/matter/MessageBubble::MessageActions
 function MessageActions({
   message,
   onSaveDraft,
@@ -264,11 +268,11 @@ function MessageActions({
       className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"
       data-testid="message-actions"
     >
-      <button type="button" onClick={() => void copy()} className={linkCls}>
+      <button /* @uxid frontend/src/matter/MessageBubble::MessageActions.button */ type="button" onClick={() => void copy()} className={linkCls}>
         {copied ? "Copied" : "Copy"}
       </button>
       {onSaveDraft && save.kind !== "saved" && (
-        <button
+        <button /* @uxid frontend/src/matter/MessageBubble::MessageActions.button-2 */
           type="button"
           onClick={() => void saveDraft()}
           disabled={save.kind === "saving"}
@@ -283,7 +287,7 @@ function MessageActions({
           {onOpenDraft && (
             <>
               {" — "}
-              <button
+              <button /* @uxid frontend/src/matter/MessageBubble::MessageActions.button-3 */
                 type="button"
                 onClick={() => onOpenDraft(save.artifactId)}
                 className={linkCls}
@@ -298,7 +302,7 @@ function MessageActions({
         <span className="text-seal">Couldn't save — try again</span>
       )}
       {onRegenerate && (
-        <button
+        <button /* @uxid frontend/src/matter/MessageBubble::MessageActions.button-4 */
           type="button"
           onClick={onRegenerate}
           className={linkCls}
@@ -311,6 +315,7 @@ function MessageActions({
   );
 }
 
+// @uxid frontend/src/matter/MessageBubble::AssistantOutputRow
 function AssistantOutputRow({
   message,
   citations,
@@ -368,7 +373,7 @@ function AssistantOutputRow({
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {firstDoc && (
-          <button
+          <button /* @uxid frontend/src/matter/MessageBubble::AssistantOutputRow.button */
             type="button"
             onClick={() => onDocChip(firstDoc.id)}
             className="text-muted underline underline-offset-4 hover:text-ink"
@@ -377,7 +382,7 @@ function AssistantOutputRow({
           </button>
         )}
         {!firstDoc && primaryAction && onAction && (
-          <button
+          <button /* @uxid frontend/src/matter/MessageBubble::AssistantOutputRow.button-2 */
             type="button"
             onClick={() => onAction(primaryAction)}
             className="text-muted underline underline-offset-4 hover:text-ink"
@@ -386,7 +391,7 @@ function AssistantOutputRow({
           </button>
         )}
         {citations.length > 0 && onSources && (
-          <button
+          <button /* @uxid frontend/src/matter/MessageBubble::AssistantOutputRow.button-3 */
             type="button"
             onClick={() => onSources(message)}
             className="text-muted underline underline-offset-4 hover:text-ink"
@@ -395,7 +400,7 @@ function AssistantOutputRow({
           </button>
         )}
         {firstDoc && onVersions && (
-          <button
+          <button /* @uxid frontend/src/matter/MessageBubble::AssistantOutputRow.button-4 */
             type="button"
             onClick={() => onVersions(message)}
             className="text-muted underline underline-offset-4 hover:text-ink"
@@ -404,7 +409,7 @@ function AssistantOutputRow({
           </button>
         )}
         {onRecord && (
-          <button
+          <button /* @uxid frontend/src/matter/MessageBubble::AssistantOutputRow.button-5 */
             type="button"
             onClick={() => onRecord(message)}
             className="text-muted underline underline-offset-4 hover:text-ink"
@@ -529,6 +534,7 @@ export interface InlineAgentStep {
   status: "complete" | "running" | "pending";
 }
 
+// @uxid frontend/src/matter/MessageBubble::InlineAgentStatus
 export function InlineAgentStatus({ steps, compact = false }: { steps?: InlineAgentStep[]; compact?: boolean }) {
   const text = compact ? "text-[10px]" : "text-xs";
   return (
@@ -546,6 +552,7 @@ export function InlineAgentStatus({ steps, compact = false }: { steps?: InlineAg
   );
 }
 
+// @uxid frontend/src/matter/MessageBubble::CheckMark
 function CheckMark() {
   return (
     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00A35C" strokeWidth="3" strokeLinecap="square" strokeLinejoin="miter" aria-hidden>

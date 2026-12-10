@@ -95,6 +95,7 @@ const TAB_LABEL: Record<SkillTab, string> = {
 // is tested against Sonnet 4.6+, so the badge is unconditional here.
 // When the manifest grows a compatibility field it can move to per-skill.
 
+// @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog
 export function ModulesCatalog() {
   // /modules is a public route (anyone can browse). The v2 registry +
   // installed-state calls are authed, so only fire them for a signed-in
@@ -273,7 +274,7 @@ export function ModulesCatalog() {
                 </Link>
               </>
             ) : (
-              <a
+              <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link */
                 href="/guided-demo"
                 className="inline-flex items-center rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-seal"
               >
@@ -322,7 +323,7 @@ export function ModulesCatalog() {
                 label="Requested"
                 testid={`skill-request-${r.module_id}`}
                 right={
-                  <a
+                  <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-2 */
                     href={
                       r.source === "lawve"
                         ? // Lawve draft ids are "lawve.{slug}"; the importer
@@ -369,7 +370,7 @@ export function ModulesCatalog() {
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
           <span aria-hidden="true" />
           {authed && modules && modules.length > 0 && (
-            <input
+            <input /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.input */
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search skills"
@@ -380,7 +381,7 @@ export function ModulesCatalog() {
         </div>
 
         {authed && modules && modules.length > 0 && (
-          <div
+          <div /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.div */
             role="tablist"
             aria-label="Skill state"
             className="mt-3 flex border-b border-rule"
@@ -389,7 +390,7 @@ export function ModulesCatalog() {
               (t) => {
                 const active = tab === t;
                 return (
-                  <button
+                  <button /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.button */
                     key={t}
                     type="button"
                     role="tab"
@@ -501,7 +502,7 @@ export function ModulesCatalog() {
                   Open full importer →
                 </Link>
               ) : (
-                <a
+                <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-3 */
                   href="/auth/signup"
                   className="normal-case tracking-normal text-sm text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
                 >
@@ -518,7 +519,7 @@ export function ModulesCatalog() {
           >
             <SourceRoute
               name={
-                <a
+                <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-4 */
                   href="https://lawve.ai"
                   target="_blank"
                   rel="noreferrer"
@@ -537,7 +538,7 @@ export function ModulesCatalog() {
                   Needs a SKILL.md file at the top of the repo. We pin the
                   exact version you imported. Community-built skills are
                   indexed in the{" "}
-                  <a
+                  <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-5 */
                     href="https://github.com/b1rdmania/legalise/blob/master/docs/CATALOGUE.md"
                     target="_blank"
                     rel="noreferrer"
@@ -582,7 +583,7 @@ export function ModulesCatalog() {
                   <>
                     {" "}
                     —{" "}
-                    <a
+                    <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-6 */
                       href={directory.skills_url}
                       target="_blank"
                       rel="noreferrer"
@@ -597,7 +598,7 @@ export function ModulesCatalog() {
                 GitHub link.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                <input
+                <input /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.input-2 */
                   value={shelfQuery}
                   onChange={(e) => setShelfQuery(e.target.value)}
                   placeholder="Search the catalogue"
@@ -643,7 +644,7 @@ export function ModulesCatalog() {
                               right={
                                 <span className="flex items-baseline gap-4">
                                   {s.lawve_url && (
-                                    <a
+                                    <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-7 */
                                       href={s.lawve_url}
                                       target="_blank"
                                       rel="noreferrer"
@@ -653,7 +654,7 @@ export function ModulesCatalog() {
                                       View on Lawve →
                                     </a>
                                   )}
-                                  <a
+                                  <a /* @uxid frontend/src/modules-v2/ModulesCatalog::ModulesCatalog.link-8 */
                                     href={`/skills/lawve?skill=${encodeURIComponent(s.slug)}`}
                                     className="text-sm text-muted hover:text-seal"
                                   >
@@ -697,6 +698,7 @@ export function ModulesCatalog() {
 
 
 /** One admission route in the "Where skills come from" strip. */
+// @uxid frontend/src/modules-v2/ModulesCatalog::SourceRoute
 function SourceRoute({ name, body }: { name: ReactNode; body: ReactNode }) {
   return (
     <div className="bg-paper p-4">
@@ -706,6 +708,7 @@ function SourceRoute({ name, body }: { name: ReactNode; body: ReactNode }) {
   );
 }
 
+// @uxid frontend/src/modules-v2/ModulesCatalog::DemoStep
 function DemoStep({ title, body }: { title: string; body: string }) {
   return (
     <div className="bg-paper p-4">

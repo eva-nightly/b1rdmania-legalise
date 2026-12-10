@@ -42,6 +42,7 @@ def _translate_status_error(provider: str, exc: APIStatusError) -> ProviderUpstr
     )
 
 
+# @uxid backend/app/providers/openai_provider::OpenAIProvider
 class OpenAIProvider:
     name = "openai"
 
@@ -83,6 +84,7 @@ class OpenAIProvider:
         if upstream and isinstance(upstream, str):
             meta["upstream_provider"] = upstream
 
+    # @uxid backend/app/providers/openai_provider::OpenAIProvider.call
     async def call(
         self, prompt: str, *, system: str | None = None, **kwargs
     ) -> tuple[str, int, int]:

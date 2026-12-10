@@ -26,6 +26,7 @@ import { SectionRule } from "../ui/certificate";
 
 export type SettingsTab = "profile" | "keys" | "preferences";
 
+// @uxid frontend/src/auth/Settings::Settings
 export function Settings({ tab }: { tab: SettingsTab }) {
   const auth = useAuth();
 
@@ -62,7 +63,7 @@ export function Settings({ tab }: { tab: SettingsTab }) {
         <aside className="lg:w-64 shrink-0 lg:border-r lg:border-rule lg:pr-6">
           <nav className="flex lg:flex-col gap-1 border-b lg:border-b-0 border-rule lg:border-0">
             {sidebarItems.map((item) => (
-              <a
+              <a /* @uxid frontend/src/auth/Settings::Settings-2.link */
                 key={item.key}
                 href={`/settings/${item.key}`}
                 className={
@@ -78,7 +79,7 @@ export function Settings({ tab }: { tab: SettingsTab }) {
           </nav>
         </aside>
         <main className="flex-1 min-w-0 max-w-2xl">
-          {tab === "profile" && <SettingsProfile user={auth.user} onUpdated={() => void auth.refresh()} />}
+          {tab === "profile" && <SettingsProfile /* @uxid frontend/src/auth/Settings::Settings-2.settingsprofile */ user={auth.user} onUpdated={() => void auth.refresh()} />}
           {tab === "keys" && <SettingsKeys />}
           {tab === "preferences" && <SettingsPreferences />}
         </main>
@@ -90,6 +91,7 @@ export function Settings({ tab }: { tab: SettingsTab }) {
 // Per-field Save button. Disabled when the field equals the persisted
 // value (matches Mike's settings pattern - each change is an explicit
 // action, more legal-workspace-y than a single bottom Save).
+// @uxid frontend/src/auth/Settings::FieldSave
 function FieldSave({
   dirty,
   busy,
@@ -100,7 +102,7 @@ function FieldSave({
   onClick: () => void;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/auth/Settings::FieldSave.button */
       type="button"
       disabled={!dirty || busy}
       onClick={onClick}
@@ -111,6 +113,7 @@ function FieldSave({
   );
 }
 
+// @uxid frontend/src/auth/Settings::SettingsProfile
 function SettingsProfile({
   user,
   onUpdated,
@@ -210,9 +213,9 @@ function SettingsProfile({
       {error && <ErrorCallout message={error} />}
 
       <div>
-        <label className="eyebrow mb-2 block">Email</label>
+        <label /* @uxid frontend/src/auth/Settings::SettingsProfile.label */ className="eyebrow mb-2 block">Email</label>
         <div className="flex gap-3">
-          <input
+          <input /* @uxid frontend/src/auth/Settings::SettingsProfile.email */
             type="email"
             value={user.email}
             disabled
@@ -225,15 +228,15 @@ function SettingsProfile({
       </div>
 
       <div>
-        <label className="eyebrow mb-2 block">Display name</label>
+        <label /* @uxid frontend/src/auth/Settings::SettingsProfile.label-2 */ className="eyebrow mb-2 block">Display name</label>
         <div className="flex gap-3">
-          <input
+          <input /* @uxid frontend/src/auth/Settings::SettingsProfile.input */
             type="text"
             value={name}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
             className={inputCls}
           />
-          <FieldSave
+          <FieldSave /* @uxid frontend/src/auth/Settings::SettingsProfile.fieldsave */
             dirty={name !== savedName}
             busy={busyField === "name"}
             onClick={() => void saveField("name", { name })}
@@ -242,9 +245,9 @@ function SettingsProfile({
       </div>
 
       <div>
-        <label className="eyebrow mb-2 block">New password</label>
+        <label /* @uxid frontend/src/auth/Settings::SettingsProfile.label-3 */ className="eyebrow mb-2 block">New password</label>
         <div className="flex gap-3">
-          <input
+          <input /* @uxid frontend/src/auth/Settings::SettingsProfile.password */
             type="password"
             autoComplete="new-password"
             value={password}
@@ -252,7 +255,7 @@ function SettingsProfile({
             placeholder="leave blank to keep current"
             className={inputCls}
           />
-          <FieldSave
+          <FieldSave /* @uxid frontend/src/auth/Settings::SettingsProfile.fieldsave-2 */
             dirty={password.length > 0}
             busy={busyField === "password"}
             onClick={() => void saveField("password", { password })}
@@ -261,23 +264,23 @@ function SettingsProfile({
       </div>
 
       <div>
-        <label className="eyebrow mb-2 block">Default model</label>
+        <label /* @uxid frontend/src/auth/Settings::SettingsProfile.label-4 */ className="eyebrow mb-2 block">Default model</label>
         <div className="flex gap-3">
           {models && models.length > 0 ? (
-            <select
+            <select /* @uxid frontend/src/auth/Settings::SettingsProfile.select */
               value={defaultModel}
               onChange={(e: ChangeEvent<HTMLSelectElement>) => setDefaultModel(e.target.value)}
               className={inputCls}
             >
               {/* Allow "no default" so the backend default applies. */}
-              <option value="">No default (use system default)</option>
+              <option /* @uxid frontend/src/auth/Settings::SettingsProfile.option */ value="">No default (use system default)</option>
               {models.map((m) => {
                 const needsKey = m.requires_key && !m.key_configured;
                 const provider = m.provider
                   ? m.provider.charAt(0).toUpperCase() + m.provider.slice(1)
                   : "";
                 return (
-                  <option key={m.id} value={m.id}>
+                  <option /* @uxid frontend/src/auth/Settings::SettingsProfile.option-2 */ key={m.id} value={m.id}>
                     {m.label}
                     {m.requires_key
                       ? ` — needs ${provider || "provider"} key${
@@ -289,7 +292,7 @@ function SettingsProfile({
               })}
             </select>
           ) : (
-            <input
+            <input /* @uxid frontend/src/auth/Settings::SettingsProfile.input-2 */
               type="text"
               value={defaultModel}
               onChange={(e: ChangeEvent<HTMLInputElement>) => setDefaultModel(e.target.value)}
@@ -297,7 +300,7 @@ function SettingsProfile({
               className={inputCls + " tech-token"}
             />
           )}
-          <FieldSave
+          <FieldSave /* @uxid frontend/src/auth/Settings::SettingsProfile.fieldsave-3 */
             dirty={defaultModel !== savedModel}
             busy={busyField === "default_model_id"}
             onClick={() =>
@@ -331,7 +334,7 @@ function SettingsProfile({
         <p className="mt-4 text-sm text-muted mb-4">
           Deleting your account removes all matters and audit history. This action cannot be undone.
         </p>
-        <button
+        <button /* @uxid frontend/src/auth/Settings::SettingsProfile.button */
           type="button"
           onClick={onDeleteAccount}
           className="border border-seal text-seal hover:bg-seal hover:text-paper px-4 py-2 transition-colors text-sm font-medium min-h-[44px]"
@@ -345,6 +348,7 @@ function SettingsProfile({
 }
 
 // SignOut button reads from AuthProvider via useAuth.
+// @uxid frontend/src/auth/Settings::SignOutButton
 function SignOutButton() {
   const auth = useAuth();
   const handle = async () => {
@@ -354,7 +358,7 @@ function SignOutButton() {
     await auth.signOut();
   };
   return (
-    <button
+    <button /* @uxid frontend/src/auth/Settings::SignOutButton.button */
       type="button"
       onClick={() => void handle()}
       className="border border-rule hover:border-ink text-ink px-4 py-2 hover:bg-wash transition-colors text-sm font-medium min-h-[44px] inline-flex items-center gap-2"
@@ -383,6 +387,7 @@ function SignOutButton() {
 // profile PATCH; matter creation already prefers it over the system default.
 // Shown as cards (not a bare <select>) so each model's note, its recommended
 // status, and whether it needs a key you haven't added are all legible.
+// @uxid frontend/src/auth/Settings::DefaultModelPicker
 function DefaultModelPicker() {
   const auth = useAuth();
   const [models, setModels] = useState<ModelOption[] | null>(null);
@@ -432,7 +437,7 @@ function DefaultModelPicker() {
             // model is the one that will actually be used — show it as current.
             const active = current ? m.id === current : Boolean(m.recommended);
             return (
-              <button
+              <button /* @uxid frontend/src/auth/Settings::DefaultModelPicker.button */
                 key={m.id}
                 type="button"
                 disabled={needsKey || saving !== null}
@@ -486,6 +491,7 @@ function DefaultModelPicker() {
   );
 }
 
+// @uxid frontend/src/auth/Settings::SettingsKeys
 function SettingsKeys() {
   const [keys, setKeys] = useState<UserApiKeyRead[] | null>(null);
   const [provider, setProvider] = useState<"anthropic" | "openai" | "openrouter">("anthropic");
@@ -588,7 +594,7 @@ function SettingsKeys() {
                 <span className="text-muted">
                   {k.last_used_at ? k.last_used_at.slice(0, 16).replace("T", " ") : "-"}
                 </span>
-                <button
+                <button /* @uxid frontend/src/auth/Settings::SettingsKeys.button */
                   type="button"
                   onClick={() => remove(k.provider)}
                   className="text-seal text-xs hover:underline justify-self-end"
@@ -601,7 +607,7 @@ function SettingsKeys() {
         </div>
       )}
 
-      <form className="flex flex-col gap-6 pt-8" onSubmit={submit}>
+      <form /* @uxid frontend/src/auth/Settings::SettingsKeys.form */ className="flex flex-col gap-6 pt-8" onSubmit={submit}>
         <SectionRule label="Add or replace a key" />
         <p className="text-xs text-muted -mt-3">
           Saving a key writes a <span className="tech-token">user.key.configured</span> audit
@@ -611,18 +617,18 @@ function SettingsKeys() {
           label="Provider"
           hint="Anthropic key is used by Claude models; OpenAI key by GPT models; an OpenRouter key runs the (via OpenRouter) models"
         >
-          <select
+          <select /* @uxid frontend/src/auth/Settings::SettingsKeys.select */
             value={provider}
             onChange={(e: ChangeEvent<HTMLSelectElement>) => setProvider(e.target.value as "anthropic" | "openai" | "openrouter")}
             className={inputCls}
           >
-            <option value="anthropic">Anthropic — used by Claude models</option>
-            <option value="openai">OpenAI — used by GPT models</option>
-            <option value="openrouter">OpenRouter - one key, many models</option>
+            <option /* @uxid frontend/src/auth/Settings::SettingsKeys.option */ value="anthropic">Anthropic — used by Claude models</option>
+            <option /* @uxid frontend/src/auth/Settings::SettingsKeys.option-2 */ value="openai">OpenAI — used by GPT models</option>
+            <option /* @uxid frontend/src/auth/Settings::SettingsKeys.option-3 */ value="openrouter">OpenRouter - one key, many models</option>
           </select>
         </Field>
         <Field label="API key" hint="stored encrypted; the full key is never shown after submission">
-          <input
+          <input /* @uxid frontend/src/auth/Settings::SettingsKeys.password */
             type="password"
             autoComplete="off"
             value={apiKey}
@@ -632,7 +638,7 @@ function SettingsKeys() {
           />
         </Field>
         {error && <ErrorCallout message={error} />}
-        <button type="submit" disabled={busy || !apiKey} className={primaryBtn + " self-start"}>
+        <button /* @uxid frontend/src/auth/Settings::SettingsKeys.button-2 */ type="submit" disabled={busy || !apiKey} className={primaryBtn + " self-start"}>
           {busy ? "Saving" : "Save key"}
         </button>
       </form>
@@ -644,6 +650,7 @@ function SettingsKeys() {
 // claim a key is *valid* (no provider test-call endpoint exists; that's
 // a filed, deferred backend gap). Presence on file = "configured, not
 // tested"; absence = keyless demo model.
+// @uxid frontend/src/auth/Settings::ProviderStatus
 function ProviderStatus({ hasKey }: { hasKey: boolean }) {
   if (!hasKey) {
     return (
@@ -669,6 +676,7 @@ function ProviderStatus({ hasKey }: { hasKey: boolean }) {
   );
 }
 
+// @uxid frontend/src/auth/Settings::SettingsPreferences
 function SettingsPreferences() {
   return (
     <div className="flex flex-col gap-6">

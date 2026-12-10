@@ -26,6 +26,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { navigate } from "../lib/route";
 import { HOSTED_AUTH_HREF } from "../lib/access";
 
+// @uxid frontend/src/app/AuthGate::AuthGate
 export function AuthGate() {
   const auth = useAuth();
 
@@ -45,6 +46,7 @@ export function AuthGate() {
   return <Outlet />;
 }
 
+// @uxid frontend/src/app/AuthGate::AuthGateLoader
 function AuthGateLoader() {
   return (
     <div className="flex min-h-[40vh] items-center justify-center text-muted text-sm">

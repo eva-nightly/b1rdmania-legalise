@@ -128,6 +128,7 @@ async function sha256Hex(text: string): Promise<string | null> {
     .join("");
 }
 
+// @uxid frontend/src/matter/DocumentDetail::WorkbenchTab
 function WorkbenchTab({
   active,
   children,
@@ -138,7 +139,7 @@ function WorkbenchTab({
   onClick: () => void;
 }) {
   return (
-    <button
+    <button /* @uxid frontend/src/matter/DocumentDetail::WorkbenchTab.button */
       type="button"
       onClick={onClick}
       className={`min-h-[34px] rounded-item border px-3 text-[13px] transition-colors ${
@@ -196,6 +197,7 @@ function artifactReferencesDocument(artifact: ArtifactRead, documentId: string):
   );
 }
 
+// @uxid frontend/src/matter/DocumentDetail::DocumentDetail
 export function DocumentDetail({
   slug,
   documentId,
@@ -947,7 +949,7 @@ export function DocumentDetail({
           >
             {backLabel}
           </Link>
-          <a
+          <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link */
             href={recordHref}
             className="text-[13px] text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
           >
@@ -1022,26 +1024,26 @@ export function DocumentDetail({
               aria-label="Document workspace views"
               data-testid="document-workbench-tabs"
             >
-              <WorkbenchTab
+              <WorkbenchTab /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.workbenchtab */
                 active={workbenchView === "editor"}
                 onClick={() => openWorkbenchView("editor")}
               >
                 Read
               </WorkbenchTab>
-              <WorkbenchTab
+              <WorkbenchTab /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.workbenchtab-2 */
                 active={workbenchView === "original"}
                 onClick={() => openWorkbenchView("original")}
               >
                 Original
               </WorkbenchTab>
-              <WorkbenchTab
+              <WorkbenchTab /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.workbenchtab-3 */
                 active={workbenchView === "versions"}
                 onClick={() => openWorkbenchView("versions")}
               >
                 Versions
               </WorkbenchTab>
               {activeEditResult && (
-                <WorkbenchTab
+                <WorkbenchTab /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.workbenchtab-4 */
                   active={workbenchView === "redlines"}
                   onClick={() => openWorkbenchView("redlines")}
                 >
@@ -1078,14 +1080,14 @@ export function DocumentDetail({
             </Link>
             {selectedResolvedVersion && (
               <>
-                <a
+                <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-2 */
                   href={documentVersionDocxUrl(documentId, selectedResolvedVersion.id)}
                   className="inline-flex min-h-[34px] items-center rounded-item border border-rule bg-paper px-3 text-ink hover:border-ink"
                   data-testid="document-download-edited-docx"
                 >
                   Download edited DOCX
                 </a>
-                <a
+                <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-3 */
                   href={documentVersionPdfUrl(documentId, selectedResolvedVersion.id)}
                   className="inline-flex min-h-[34px] items-center rounded-item border border-rule bg-paper px-3 text-ink hover:border-ink"
                   data-testid="document-download-edited-pdf"
@@ -1094,7 +1096,7 @@ export function DocumentDetail({
                 </a>
               </>
             )}
-            <button
+            <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button */
               type="button"
               onClick={() => setShowPanel((v) => !v)}
               aria-expanded={showPanel}
@@ -1103,13 +1105,13 @@ export function DocumentDetail({
             >
               {showPanel ? "Hide panel" : "Panel"}
             </button>
-            <details className="rounded-item border border-rule bg-paper-sunken px-3 py-1.5">
-              <summary className="cursor-pointer text-[13px] text-ink">
+            <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details */ className="rounded-item border border-rule bg-paper-sunken px-3 py-1.5">
+              <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary */ className="cursor-pointer text-[13px] text-ink">
                 More actions
               </summary>
               <div className="mt-3 grid min-w-48 gap-2">
                 {primaryDocumentSkill && (
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-2 */
                     type="button"
                     onClick={() => openDocumentSkill(primaryDocumentSkill)}
                     className="inline-flex items-center justify-center rounded-item border border-rule bg-paper px-3 py-2 text-ink hover:border-ink"
@@ -1118,7 +1120,7 @@ export function DocumentDetail({
                     Run skill
                   </button>
                 )}
-                <a
+                <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-4 */
                   href={originalHref}
                   target="_blank"
                   rel="noreferrer"
@@ -1127,20 +1129,20 @@ export function DocumentDetail({
                 >
                   Open original
                 </a>
-                <a
+                <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-5 */
                   href={documentOriginalUrl(documentId, { download: true })}
                   className="inline-flex items-center justify-center rounded-item border border-rule bg-paper px-3 py-2 text-ink hover:border-ink"
                 >
                   Download
                 </a>
-                <button
+                <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-3 */
                   type="button"
                   onClick={() => openWorkbenchView("versions")}
                   className="inline-flex items-center justify-center rounded-item border border-rule bg-paper px-3 py-2 text-ink hover:border-ink"
                 >
                   Compare versions
                 </button>
-                <a
+                <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-6 */
                   href={recordHref}
                   className="inline-flex items-center justify-center rounded-item border border-rule bg-paper px-3 py-2 text-ink hover:border-ink"
                 >
@@ -1162,7 +1164,7 @@ export function DocumentDetail({
             showPanel ? "lg:grid-cols-[minmax(0,1fr)_390px]" : "lg:grid-cols-1"
           }`}
         >
-          <main
+          <main /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.main */
             ref={workbenchRef}
             className="min-w-0"
             onMouseUp={captureWorkbenchSelection}
@@ -1185,7 +1187,7 @@ export function DocumentDetail({
                       Accepting edits creates a new version; rejected edits stay in the record.
                     </p>
                   </div>
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-4 */
                     type="button"
                     onClick={() => {
                       setActiveEditResult(null);
@@ -1196,7 +1198,7 @@ export function DocumentDetail({
                     Hide redlines
                   </button>
                 </div>
-                <TrackedChangesView
+                <TrackedChangesView /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.trackedchangesview */
                   // Re-key when inline (in-editor) resolutions land so the
                   // rail copy of the edit list never goes stale.
                   key={activeEditResult.pending_edits
@@ -1231,7 +1233,7 @@ export function DocumentDetail({
                           {openComments.length === 1 ? "" : "s"} on this file.
                         </p>
                       </div>
-                      <button
+                      <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-5 */
                         type="button"
                         onClick={() => {
                           setShowPanel(true);
@@ -1249,7 +1251,7 @@ export function DocumentDetail({
                     </div>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       {openComments.slice(0, 4).map((comment, index) => (
-                        <button
+                        <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-6 */
                           key={comment.id}
                           type="button"
                           onClick={() => {
@@ -1313,7 +1315,7 @@ export function DocumentDetail({
                     </div>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       {documentArtifacts.slice(0, 4).map((artifact) => (
-                        <a
+                        <a /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.link-7 */
                           key={artifact.id}
                           href={`/matters/${encodeURIComponent(slug)}/artifacts/${encodeURIComponent(artifact.id)}`}
                           className="rounded-item border border-rule bg-paper-sunken px-3 py-2 text-sm hover:border-ink"
@@ -1343,7 +1345,7 @@ export function DocumentDetail({
                       <LoadingLine label="loading document text" />
                     </div>
                   ) : (
-                    <DocumentRichEditor
+                    <DocumentRichEditor /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.documentricheditor */
                       documentId={documentId}
                       filename={doc.filename}
                       initialText={editorText}
@@ -1386,14 +1388,14 @@ export function DocumentDetail({
                 }
               >
                 {canPreviewOriginal ? (
-                  <PdfDocumentViewer
+                  <PdfDocumentViewer /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.pdfdocumentviewer */
                     fileUrl={originalHref}
                     filename={doc.filename}
                     sourceHighlight={currentReaderQuote}
                     onQuoteSelected={startQuotedNote}
                   />
                 ) : canPreviewDocx ? (
-                  <DocxOriginalPreview
+                  <DocxOriginalPreview /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.docxoriginalpreview */
                     documentId={documentId}
                     filename={doc.filename}
                     sourceHighlight={currentReaderQuote}
@@ -1434,7 +1436,7 @@ export function DocumentDetail({
                       Replace the active original file while keeping this document's version history and review notes together.
                     </p>
                     <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                      <input
+                      <input /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.file */
                         type="file"
                         accept=".pdf,.doc,.docx,.txt,.md,.rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,application/rtf,text/rtf"
                         onChange={(event) =>
@@ -1443,7 +1445,7 @@ export function DocumentDetail({
                         className="w-full rounded-item border border-rule bg-paper px-3 py-2 text-sm"
                         data-testid="document-version-file-input"
                       />
-                      <input
+                      <input /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.input */
                         type="text"
                         value={versionUploadNotes}
                         onChange={(event) => setVersionUploadNotes(event.target.value)}
@@ -1460,7 +1462,7 @@ export function DocumentDetail({
                       <p className="mt-2 text-xs text-red-700">{versionUploadError}</p>
                     )}
                   </div>
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-7 */
                     type="button"
                     disabled={versionUploadBusy}
                     onClick={submitVersionUpload}
@@ -1472,7 +1474,7 @@ export function DocumentDetail({
               </div>
               {resolvedVersions.length > 0 && (
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-8 */
                     type="button"
                     onClick={() => openEditorVersion(EXTRACTED_VERSION_ID)}
                     className={`border px-3 py-2 text-sm ${
@@ -1484,7 +1486,7 @@ export function DocumentDetail({
                     Extracted text
                   </button>
                   {resolvedVersions.map((version) => (
-                    <button
+                    <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-9 */
                       key={version.id}
                       type="button"
                       onClick={() => openEditorVersion(version.id)}
@@ -1499,7 +1501,7 @@ export function DocumentDetail({
                   ))}
                 </div>
               )}
-              <VersionTimeline
+              <VersionTimeline /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.versiontimeline */
                 documentId={documentId}
                 versions={versions}
                 selectedVersionId={selectedResolvedVersion?.id ?? null}
@@ -1510,18 +1512,18 @@ export function DocumentDetail({
               {selectedResolvedVersion?.resolved_text && compareBeforeText && (
                 <>
                   <div className="mt-5 flex flex-wrap items-end gap-3 rounded-card border border-rule bg-paper-sunken p-4">
-                    <label className="grid gap-1 text-xs font-semibold text-muted">
+                    <label /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.label */ className="grid gap-1 text-xs font-semibold text-muted">
                       Compare against
-                      <select
+                      <select /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.select */
                         value={effectiveCompareVersionId}
                         onChange={(event) => setCompareVersionId(event.target.value)}
                         className="min-w-52 rounded-item border border-rule bg-paper px-3 py-2 text-sm font-normal text-ink"
                       >
-                        <option value={EXTRACTED_VERSION_ID}>Extracted text</option>
+                        <option /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.option */ value={EXTRACTED_VERSION_ID}>Extracted text</option>
                         {resolvedVersions
                           .filter((version) => version.id !== selectedResolvedVersion.id)
                           .map((version) => (
-                            <option key={version.id} value={version.id}>
+                            <option /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.option-2 */ key={version.id} value={version.id}>
                               v{version.version_number}
                             </option>
                           ))}
@@ -1560,12 +1562,12 @@ export function DocumentDetail({
               className="rounded-card border border-rule bg-paper p-4"
               data-testid="document-next-step"
             >
-              <details
+              <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-2 */
                 className="mt-3"
                 data-testid="document-review-queue"
                 open={reviewQueueTotal > 0}
               >
-                <summary className="cursor-pointer border-b border-ink pb-2 text-[10px] uppercase tracking-[0.25em] text-muted">
+                <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-2 */ className="cursor-pointer border-b border-ink pb-2 text-[10px] uppercase tracking-[0.25em] text-muted">
                   {reviewQueueTotal === 0
                     ? "Nothing waiting in the review queue"
                     : `${reviewQueueTotal} review item${
@@ -1573,7 +1575,7 @@ export function DocumentDetail({
                       } waiting`}
                 </summary>
                 <div className="mt-1 grid text-sm">
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-10 */
                     type="button"
                     onClick={() => openWorkbenchView(activeEditResult ? "redlines" : "versions")}
                     className="flex items-baseline justify-between border-b border-rule/60 py-2.5 text-left hover:text-seal"
@@ -1581,7 +1583,7 @@ export function DocumentDetail({
                     <span>Proposed redlines</span>
                     <span className="font-semibold text-ink">{pendingEdits}</span>
                   </button>
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-11 */
                     type="button"
                     onClick={() =>
                       notesRef.current?.scrollIntoView?.({ block: "start", behavior: "smooth" })
@@ -1591,7 +1593,7 @@ export function DocumentDetail({
                     <span>Open review notes</span>
                     <span className="font-semibold text-ink">{openComments.length}</span>
                   </button>
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-12 */
                     type="button"
                     onClick={() => openWorkbenchView("versions")}
                     className="flex items-baseline justify-between border-b border-rule/60 py-2.5 text-left hover:text-seal"
@@ -1633,7 +1635,7 @@ export function DocumentDetail({
               </div>
               {activeRunnerSkill ? (
                 <div className="mt-4">
-                  <GenericSkillRunner
+                  <GenericSkillRunner /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.genericskillrunner */
                     key={`${activeRunnerSkill.moduleId}:${activeRunnerSkill.capabilityId}:${
                       runnerInitialInput ?? "document"
                     }`}
@@ -1685,7 +1687,7 @@ export function DocumentDetail({
               ) : (
                 <div className="mt-4 space-y-3">
                   {primaryDocumentSkill && (
-                    <button
+                    <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-13 */
                       type="button"
                       onClick={() => openDocumentSkill(primaryDocumentSkill)}
                       className="w-full rounded-item border border-ink bg-paper px-3 py-3 text-left hover:bg-paper-sunken"
@@ -1713,13 +1715,13 @@ export function DocumentDetail({
                     </button>
                   )}
                   {secondaryDocumentSkills.length > 0 && (
-                    <details>
-                      <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
+                    <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-3 */>
+                      <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-3 */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
                         More document skills ({secondaryDocumentSkills.length})
                       </summary>
                       <div className="mt-1">
                         {secondaryDocumentSkills.map((skill) => (
-                          <button
+                          <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-14 */
                             key={`${skill.moduleId}:${skill.capabilityId}`}
                             type="button"
                             onClick={() => openDocumentSkill(skill)}
@@ -1749,12 +1751,12 @@ export function DocumentDetail({
               )}
             </section>
 
-            <details
+            <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-4 */
               className="rounded-card border border-rule bg-paper p-4"
               open={Boolean(activeEditResult)}
               data-testid="document-suggested-edits"
             >
-              <summary className="cursor-pointer list-none">
+              <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-4 */ className="cursor-pointer list-none">
                 <span className="flex items-start justify-between gap-3">
                   <span>
                     <span className="block text-[10px] uppercase tracking-[0.25em] text-muted">Suggest edits</span>
@@ -1790,7 +1792,7 @@ export function DocumentDetail({
                         </p>
                       )}
                     </div>
-                    <button
+                    <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-15 */
                       type="button"
                       onClick={() => openWorkbenchView("redlines")}
                       className="rounded-item border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-seal"
@@ -1801,7 +1803,7 @@ export function DocumentDetail({
                 </div>
               )}
               <div className="mt-4" data-testid="document-redline-workspace">
-                <EditPanel
+                <EditPanel /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.editpanel */
                   documentId={documentId}
                   filename={doc.filename}
                   showResult={false}
@@ -1820,12 +1822,12 @@ export function DocumentDetail({
               </div>
             </details>
 
-            <details
+            <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-5 */
               className="rounded-card border border-rule bg-paper p-4"
               data-testid="document-state-rail"
               open={hasConcurrentSession}
             >
-              <summary className="cursor-pointer list-none">
+              <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-5 */ className="cursor-pointer list-none">
                 <span className="flex items-start justify-between gap-3">
                   <span>
                     <span className="block text-[10px] uppercase tracking-[0.25em] text-muted">File state</span>
@@ -1853,8 +1855,8 @@ export function DocumentDetail({
                 </div>
               </dl>
               <div className="mt-4 space-y-3 text-sm">
-                <details open={hasConcurrentSession}>
-                  <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
+                <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-6 */ open={hasConcurrentSession}>
+                  <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-6 */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
                     Editing now · {activeEditSessions.length || 1} active
                   </summary>
                   <div className="mt-1">
@@ -1881,8 +1883,8 @@ export function DocumentDetail({
                   </div>
                 </details>
 
-                <details>
-                  <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
+                <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-7 */>
+                  <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-7 */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
                     Redaction
                   </summary>
                   <p className="mt-3 text-sm text-muted">
@@ -1891,7 +1893,7 @@ export function DocumentDetail({
                       : "No redacted body yet."}
                   </p>
                   <div className="mt-3">
-                    <AnonymiseButton
+                    <AnonymiseButton /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.anonymisebutton */
                       documentId={documentId}
                       onResult={(r) => setAnon(r)}
                     />
@@ -1899,7 +1901,7 @@ export function DocumentDetail({
                 </details>
 
                 <div>
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-16 */
                     type="button"
                     onClick={() => setShowDetails((v) => !v)}
                     aria-expanded={showDetails}
@@ -1973,8 +1975,8 @@ export function DocumentDetail({
                   </dd>
                 </div>
               </dl>
-              <details className="mt-4 rounded-card border border-rule bg-paper-sunken p-3" open={Boolean(selectedQuote)}>
-                <summary className="cursor-pointer list-none">
+              <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-8 */ className="mt-4 rounded-card border border-rule bg-paper-sunken p-3" open={Boolean(selectedQuote)}>
+                <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-8 */ className="cursor-pointer list-none">
                   <span className="flex items-start justify-between gap-3">
                     <span>
                       <span className="block text-[10px] uppercase tracking-[0.18em] text-ink">Add note</span>
@@ -2011,7 +2013,7 @@ export function DocumentDetail({
                           : "This passage can be quoted, but its exact text position was not found."}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <button
+                        <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-17 */
                           type="button"
                           onClick={() => setCommentQuote(selectedQuote)}
                           className="rounded-item border border-rule bg-paper px-3 py-2 text-xs font-medium text-ink hover:border-ink"
@@ -2019,7 +2021,7 @@ export function DocumentDetail({
                           Quote this passage
                         </button>
                         {primaryDocumentSkill && (
-                          <button
+                          <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-18 */
                             type="button"
                             onClick={() => openDocumentSkill(primaryDocumentSkill, true)}
                             className="rounded-item border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper hover:bg-seal"
@@ -2030,9 +2032,9 @@ export function DocumentDetail({
                       </div>
                     </div>
                   )}
-                  <label className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
+                  <label /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.label-2 */ className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
                     Quote
-                    <textarea
+                    <textarea /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.textarea */
                       value={commentQuote}
                       onChange={(event) => setCommentQuote(event.target.value)}
                       placeholder="Optional quoted passage"
@@ -2040,9 +2042,9 @@ export function DocumentDetail({
                       className="w-full resize-y rounded-item border border-rule bg-paper px-3 py-2 font-sans text-sm font-normal normal-case tracking-normal text-ink outline-hidden focus:border-ink"
                     />
                   </label>
-                  <label className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
+                  <label /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.label-3 */ className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
                     Note
-                    <textarea
+                    <textarea /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.textarea-2 */
                       value={commentBody}
                       onChange={(event) => setCommentBody(event.target.value)}
                       placeholder="What should be checked before relying on this document?"
@@ -2051,7 +2053,7 @@ export function DocumentDetail({
                     />
                   </label>
                   {commentError && <p className="text-xs text-red-700">{commentError}</p>}
-                  <button
+                  <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-19 */
                     type="button"
                     disabled={commentBusy}
                     onClick={submitComment}
@@ -2088,7 +2090,7 @@ export function DocumentDetail({
                     {comment.quote_text && (
                       <div className="mb-2 border-l-2 border-rule pl-3 text-muted">
                         <blockquote>{comment.quote_text}</blockquote>
-                        <button
+                        <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-20 */
                           type="button"
                           onClick={() => jumpToCommentQuote(comment.quote_text ?? "")}
                           className="mt-2 text-xs font-medium text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
@@ -2099,9 +2101,9 @@ export function DocumentDetail({
                     )}
                     {editingCommentId === comment.id ? (
                       <div className="space-y-2">
-                        <label className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
+                        <label /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.label-4 */ className="grid gap-1 text-[10px] uppercase tracking-[0.18em] text-muted">
                           Edit note
-                          <textarea
+                          <textarea /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.textarea-3 */
                             value={editingCommentBody}
                             onChange={(event) => setEditingCommentBody(event.target.value)}
                             rows={3}
@@ -2109,7 +2111,7 @@ export function DocumentDetail({
                           />
                         </label>
                         <div className="flex flex-wrap gap-2">
-                          <button
+                          <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-21 */
                             type="button"
                             disabled={commentBusy}
                             onClick={() => submitCommentEdit(comment.id)}
@@ -2117,7 +2119,7 @@ export function DocumentDetail({
                           >
                             Save changes
                           </button>
-                          <button
+                          <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-22 */
                             type="button"
                             disabled={commentBusy}
                             onClick={cancelEditingComment}
@@ -2133,7 +2135,7 @@ export function DocumentDetail({
                     <div className="mt-3 flex items-center justify-between gap-3 text-xs text-muted">
                       <span>{comment.created_at.replace("T", " ").slice(0, 16)}</span>
                       <div className="flex items-center gap-3">
-                        <button
+                        <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-23 */
                           type="button"
                           disabled={commentBusy}
                           onClick={() => startEditingComment(comment)}
@@ -2141,7 +2143,7 @@ export function DocumentDetail({
                         >
                           Edit
                         </button>
-                        <button
+                        <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-24 */
                           type="button"
                           disabled={commentBusy}
                           onClick={() => resolveComment(comment.id)}
@@ -2154,8 +2156,8 @@ export function DocumentDetail({
                   </article>
                 ))}
                 {resolvedComments.length > 0 && (
-                  <details>
-                    <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
+                  <details /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.details-9 */>
+                    <summary /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.summary-9 */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink">
                       Resolved notes ({resolvedComments.length})
                     </summary>
                     <div className="mt-3 space-y-2">
@@ -2178,7 +2180,7 @@ export function DocumentDetail({
                                 : "without timestamp"}
                             </span>
                             {comment.quote_text && (
-                              <button
+                              <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-25 */
                                 type="button"
                                 onClick={() => jumpToCommentQuote(comment.quote_text ?? "")}
                                 className="font-medium text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
@@ -2186,7 +2188,7 @@ export function DocumentDetail({
                                 Find in document
                               </button>
                             )}
-                            <button
+                            <button /* @uxid frontend/src/matter/DocumentDetail::DocumentDetail.button-26 */
                               type="button"
                               disabled={commentBusy}
                               onClick={() => reopenComment(comment.id)}

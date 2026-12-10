@@ -81,6 +81,7 @@ const DemoMatter = lazy(() =>
   import("../demo/DemoMatter").then((m) => ({ default: m.DemoMatter })),
 );
 
+// @uxid frontend/src/router/index::RouteFallback
 function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
@@ -91,6 +92,7 @@ function RouteFallback() {
 
 // DemoMatter reads its own route params via hooks, so the three /demo routes
 // share one wrapped component.
+// @uxid frontend/src/router/index::DemoMatterPage
 function DemoMatterPage() {
   return (
     <Suspense fallback={<RouteFallback />}>

@@ -21,6 +21,7 @@ const DECISION_LABEL: Record<string, string> = {
   rejected: "Rejected",
 };
 
+// @uxid frontend/src/matter/SignOffConfirmation::SignOffConfirmation
 export function SignOffConfirmation({
   slug,
   signoffId,

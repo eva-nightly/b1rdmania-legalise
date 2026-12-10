@@ -13,6 +13,7 @@ import { ErrorCallout, inputCls, primaryBtn } from "../ui/primitives";
  * we route to /auth/verify-pending. In dev the backend auto-verifies, so
  * refresh() sets auth.user and the effect below bounces to /matters.
  */
+// @uxid frontend/src/auth/Register::Register
 export function Register() {
   const auth = useAuth();
   const [name, setName] = useState("");
@@ -58,9 +59,9 @@ export function Register() {
       intro="Evaluation access. Bring your own Anthropic, OpenAI, or OpenRouter key, or use the keyless demo model. Not for live client matters."
     >
       <OAuthButtons />
-      <form className="flex flex-col gap-6" onSubmit={submit}>
+      <form /* @uxid frontend/src/auth/Register::Register.form */ className="flex flex-col gap-6" onSubmit={submit}>
         <LedgerField label="Name" htmlFor="reg-name">
-          <input
+          <input /* @uxid frontend/src/auth/Register::Register.name */
             id="reg-name"
             name="name"
             type="text"
@@ -72,7 +73,7 @@ export function Register() {
           />
         </LedgerField>
         <LedgerField label="Email" htmlFor="reg-email">
-          <input
+          <input /* @uxid frontend/src/auth/Register::Register.email */
             id="reg-email"
             name="email"
             type="email"
@@ -84,7 +85,7 @@ export function Register() {
           />
         </LedgerField>
         <LedgerField label="Password" hint="8+ characters" htmlFor="reg-password">
-          <input
+          <input /* @uxid frontend/src/auth/Register::Register.password */
             id="reg-password"
             name="password"
             type="password"
@@ -97,7 +98,7 @@ export function Register() {
           />
         </LedgerField>
         {error && <ErrorCallout message={error} />}
-        <button type="submit" disabled={busy} className={primaryBtn}>
+        <button /* @uxid frontend/src/auth/Register::Register.button */ type="submit" disabled={busy} className={primaryBtn}>
           {busy ? "Creating…" : "Create account"}
         </button>
       </form>
@@ -106,7 +107,7 @@ export function Register() {
       </div>
       <p className="text-sm text-muted mt-6">
         Already have an account?{" "}
-        <a
+        <a /* @uxid frontend/src/auth/Register::Register.link */
           href="/auth/login"
           className="text-ink underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >

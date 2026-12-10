@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { CurrentUser } from "../lib/api";
 
+// @uxid frontend/src/ui/ProfileChip::ProfileChip
 export function ProfileChip({
   user,
   onSignOut,
@@ -33,7 +34,7 @@ export function ProfileChip({
 
   return (
     <div className="relative" data-profile-chip>
-      <button
+      <button /* @uxid frontend/src/ui/ProfileChip::ProfileChip.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 text-ink hover:bg-wash min-h-[44px] px-2 transition-colors"
@@ -49,7 +50,7 @@ export function ProfileChip({
         </svg>
       </button>
       {open && (
-        <div
+        <div /* @uxid frontend/src/ui/ProfileChip::ProfileChip.div */
           role="menu"
         className="absolute right-0 top-full mt-1 w-56 rounded-card bg-paper border border-rule flex flex-col text-sm"
         >
@@ -57,7 +58,7 @@ export function ProfileChip({
             <div className="eyebrow-sm mb-1">Signed in as</div>
             <div className="text-ink truncate">{user.email}</div>
           </div>
-          <a
+          <a /* @uxid frontend/src/ui/ProfileChip::ProfileChip.link */
             href="/settings/profile"
             onClick={() => setOpen(false)}
             className="px-4 py-3 text-ink hover:bg-wash"
@@ -65,7 +66,7 @@ export function ProfileChip({
           >
             Settings
           </a>
-          <button
+          <button /* @uxid frontend/src/ui/ProfileChip::ProfileChip.button-2 */
             type="button"
             onClick={() => {
               setOpen(false);

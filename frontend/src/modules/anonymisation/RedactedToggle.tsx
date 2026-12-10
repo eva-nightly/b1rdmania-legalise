@@ -15,6 +15,7 @@ type Props = {
 
 type Mode = "original" | "redacted";
 
+// @uxid frontend/src/modules/anonymisation/RedactedToggle::RedactedToggle
 export function RedactedToggle({ documentId, originalText, initialResult }: Props) {
   const [mode, setMode] = useState<Mode>("original");
   const [result, setResult] = useState<AnonymisationResult | null>(initialResult ?? null);
@@ -56,8 +57,8 @@ export function RedactedToggle({ documentId, originalText, initialResult }: Prop
 
   return (
     <div>
-      <div role="tablist" style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-        <button
+      <div /* @uxid frontend/src/modules/anonymisation/RedactedToggle::RedactedToggle.div */ role="tablist" style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+        <button /* @uxid frontend/src/modules/anonymisation/RedactedToggle::RedactedToggle.button */
           type="button"
           role="tab"
           aria-selected={mode === "original"}
@@ -65,7 +66,7 @@ export function RedactedToggle({ documentId, originalText, initialResult }: Prop
         >
           Original
         </button>
-        <button
+        <button /* @uxid frontend/src/modules/anonymisation/RedactedToggle::RedactedToggle.button-2 */
           type="button"
           role="tab"
           aria-selected={mode === "redacted"}
@@ -81,7 +82,7 @@ export function RedactedToggle({ documentId, originalText, initialResult }: Prop
         )}
       </div>
       {error && (
-        <p role="alert" style={{ color: "crimson", fontSize: 12 }}>
+        <p /* @uxid frontend/src/modules/anonymisation/RedactedToggle::RedactedToggle.p */ role="alert" style={{ color: "crimson", fontSize: 12 }}>
           {error}
         </p>
       )}

@@ -51,6 +51,7 @@ function outputLabel(kind: string): string {
   }
 }
 
+// @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail
 export function ArtifactDetail({
   slug,
   artifactId,
@@ -238,8 +239,8 @@ export function ArtifactDetail({
       </section>
 
       {REVIEW_ELIGIBLE_KINDS.includes(a.kind) && (
-        <details className="mt-8 border border-rule p-4">
-          <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
+        <details /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.details */ className="mt-8 border border-rule p-4">
+          <summary /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.summary */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
             Optional separate review
           </summary>
           <div className="mt-3">
@@ -262,7 +263,7 @@ export function ArtifactDetail({
                   Your own professional sign-off remains the main route for
                   taking ownership of this output.
                 </p>
-                <button
+                <button /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.button */
                   type="button"
                   onClick={async () => {
                     setReview({ kind: "busy" });
@@ -287,8 +288,8 @@ export function ArtifactDetail({
         </details>
       )}
 
-      <details className="mt-8 border border-line bg-paper-sunken p-4">
-        <summary className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
+      <details /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.details-2 */ className="mt-8 border border-line bg-paper-sunken p-4">
+        <summary /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.summary-2 */ className="cursor-pointer text-[10px] uppercase tracking-[0.18em] text-muted">
           Technical record
         </summary>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
@@ -314,7 +315,7 @@ export function ArtifactDetail({
       </details>
 
       <section className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <a
+        <a /* @uxid frontend/src/matter/ArtifactDetail::ArtifactDetail.link */
           href={auditHref}
           className="text-muted underline underline-offset-4 decoration-rule hover:decoration-seal hover:text-seal"
         >
